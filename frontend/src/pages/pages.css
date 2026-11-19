@@ -1,0 +1,59 @@
+
+.page-space {
+  padding-top: 45px;
+}
+
+.simple-layout {
+  grid-template-columns: 230px 1fr;
+}
+
+.detail-panel {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+}
+
+.detail-panel h1 {
+  margin-bottom: 5px;
+}
+
+.detail-panel h3 {
+  margin-top: 25px;
+}
+
+.detail-panel p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.detail-action {
+  margin-top: 25px;
+}
+
+.dev-search {
+  max-width: 700px;
+  margin: 20px 0;
+}
+
+.developer-list {
+  display: grid;
+  gap: 12px;
+  max-width: 850px;
+}
+
+.not-found {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.not-found h1 {
+  color: var(--purple);
+  font-size: 70px;
+  margin: 0;
+}
+
+@media(max-width:700px) {
+  .simple-layout {
+    grid-template-columns: 1fr;
+  }
+}
