@@ -1,0 +1,94 @@
+package com.devondeck.entity;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "applications")
+public class Application implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idApplication;
+
+    @ManyToOne
+    @JoinColumn(name = "id_developer")
+    private Developer developer;
+
+    @ManyToOne
+    @JoinColumn(name = "id_offer")
+    private Offer offer;
+
+    private String coverLetter;
+
+    private LocalDateTime applicationDate;
+
+    private String status;
+
+    public Application() {
+    }
+
+    public Application(Long idApplication, Developer developer,
+                       Offer offer, String coverLetter,
+                       LocalDateTime applicationDate, String status) {
+        this.idApplication = idApplication;
+        this.developer = developer;
+        this.offer = offer;
+        this.coverLetter = coverLetter;
+        this.applicationDate = applicationDate;
+        this.status = status;
+    }
+
+    public Long getIdApplication() {
+        return idApplication;
+    }
+
+    public void setIdApplication(Long idApplication) {
+        this.idApplication = idApplication;
+    }
+
+    public Developer getDeveloper() {
+        return developer;
+    }
+
+    public void setDeveloper(Developer developer) {
+        this.developer = developer;
+    }
+
+    public Offer getOffer() {
+        return offer;
+    }
+
+    public void setOffer(Offer offer) {
+        this.offer = offer;
+    }
+
+    public String getCoverLetter() {
+        return coverLetter;
+    }
+
+    public void setCoverLetter(String coverLetter) {
+        this.coverLetter = coverLetter;
+    }
+
+    public LocalDateTime getApplicationDate() {
+        return applicationDate;
+    }
+
+    public void setApplicationDate(LocalDateTime applicationDate) {
+        this.applicationDate = applicationDate;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+}
+
