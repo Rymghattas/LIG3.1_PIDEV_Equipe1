@@ -6,7 +6,7 @@ import java.time.LocalDate;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "offers")
+
 public class Offer implements Serializable {
 
     @Id
@@ -14,7 +14,6 @@ public class Offer implements Serializable {
     private Long idOffer;
 
     @ManyToOne
-    @JoinColumn(name = "id_organization")
     private Organization organization;
 
     private String title;

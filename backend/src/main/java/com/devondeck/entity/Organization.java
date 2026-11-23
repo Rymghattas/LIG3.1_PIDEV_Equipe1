@@ -5,7 +5,7 @@ import java.io.Serializable;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "organizations")
+
 public class Organization implements Serializable {
 
     @Id
@@ -13,7 +13,7 @@ public class Organization implements Serializable {
     private Long idOrganization;
 
     @OneToOne
-    @JoinColumn(name = "id_user", unique = true)
+
     private User user;
 
     private String name;
