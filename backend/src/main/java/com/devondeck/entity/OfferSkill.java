@@ -1,5 +1,5 @@
 
-package com.devondeck.backend.entity;
+package com.devondeck.entity;
 
 import java.io.Serializable;
 

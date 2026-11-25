@@ -8,5 +8,5 @@ import java.util.List;
 @Repository
 public interface ExperienceRepository extends JpaRepository<Experience, Long> {
 
-    List<Experience> findByDeveloperId(Long developerId);
+    List<Experience> findByDeveloper_IdDeveloper(Long idDeveloper);
 }

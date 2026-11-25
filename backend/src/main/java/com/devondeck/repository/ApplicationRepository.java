@@ -11,10 +11,10 @@ import com.devondeck.entity.Application;
 public interface ApplicationRepository
         extends JpaRepository<Application, Long> {
 
-    List<Application> findByDeveloperIdDeveloper(Long idDeveloper);
+    List<Application> findByDeveloper_IdDeveloper(Long idDeveloper);
 
-    List<Application> findByOfferIdOffer(Long idOffer);
+    List<Application> findByOffer_IdOffer(Long idOffer);
 
-    boolean existsByDeveloperIdDeveloperAndOfferIdOffer(
+    boolean existsByDeveloper_IdDeveloperAndOffer_IdOffer(
             Long idDeveloper, Long idOffer);
 }

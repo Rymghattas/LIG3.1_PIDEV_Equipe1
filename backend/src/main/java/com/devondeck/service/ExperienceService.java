@@ -30,7 +30,7 @@ public class ExperienceService {
     }
 
     public List<Experience> afficherExperiencesParDeveloper(Long developerId) {
-        return experienceRepository.findByDeveloperId(developerId);
+        return experienceRepository.findByDeveloper_IdDeveloper(developerId);
     }
 
     public Experience modifierExperience(Long id, Experience experience) {

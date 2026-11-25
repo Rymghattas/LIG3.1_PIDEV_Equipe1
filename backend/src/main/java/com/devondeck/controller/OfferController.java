@@ -1,54 +1,47 @@
+
 package com.devondeck.controller;
 
 import java.util.List;
 
-import com.devondeck.entity.Offer;
-import com.devondeck.service.OfferService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import com.devondeck.entity.Offer;
+import com.devondeck.service.OfferService;
 
 @RestController
-
+@RequestMapping("/api/offers")
 public class OfferController {
 
-    @Autowired
-    private OfferService offerService;
+    private final OfferService offerService;
+
+    public OfferController(OfferService offerService) {
+        this.offerService = offerService;
+    }
 
     @PostMapping
-    public Offer addOffer(@RequestBody Offer offer) {
-        return offerService.addOffer(offer);
+    public Offer ajouterOffer(@RequestBody Offer offer) {
+        return offerService.ajouterOffer(offer);
     }
 
     @GetMapping
-    public List<Offer> getAllOffers() {
-        return offerService.getAllOffers();
+    public List<Offer> afficherOffers() {
+        return offerService.afficherOffers();
     }
 
     @GetMapping("/{id}")
-    public Offer getOfferById(@PathVariable Long id) {
-        return offerService.getOfferById(id);
-    }
-
-    @GetMapping("/organization/{idOrganization}")
-    public List<Offer> getOffersByOrganization(
-            @PathVariable Long idOrganization) {
-
-        return offerService.getOffersByOrganization(idOrganization);
+    public Offer afficherOffer(@PathVariable Long id) {
+        return offerService.afficherOffer(id);
     }
 
     @PutMapping("/{id}")
-    public Offer updateOffer(
+    public Offer modifierOffer(
             @PathVariable Long id,
             @RequestBody Offer offer) {
-
-        return offerService.updateOffer(id, offer);
+        return offerService.modifierOffer(id, offer);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteOffer(@PathVariable Long id) {
-        offerService.deleteOffer(id);
+    public void supprimerOffer(@PathVariable Long id) {
+        offerService.supprimerOffer(id);
     }
 }
-
-

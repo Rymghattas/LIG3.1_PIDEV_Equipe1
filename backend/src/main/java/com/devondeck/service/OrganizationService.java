@@ -1,17 +1,49 @@
-package com.devondeck.service;
 
-import com.devondeck.entity.Organization;
+package com.devondeck.service;
 
 import java.util.List;
 
-public interface OrganizationService {
-    Organization addOrganization(Organization organization);
+import org.springframework.stereotype.Service;
 
-    List<Organization> getAllOrganizations();
+import com.devondeck.entity.Organization;
+import com.devondeck.repository.OrganizationRepository;
 
-    Organization getOrganizationById(Long id);
+@Service
+public class OrganizationService {
 
-    Organization updateOrganization(Long id, Organization organization);
+    private final OrganizationRepository organizationRepository;
 
-    void deleteOrganization(Long id);
+    public OrganizationService(OrganizationRepository organizationRepository) {
+        this.organizationRepository = organizationRepository;
+    }
+
+    public Organization ajouterOrganization(Organization organization) {
+        return organizationRepository.save(organization);
+    }
+
+    public List<Organization> afficherOrganizations() {
+        return organizationRepository.findAll();
+    }
+
+    public Organization afficherOrganization(Long id) {
+        return organizationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Organisation introuvable"));
+    }
+
+    public Organization modifierOrganization(Long id, Organization nouvelleOrganization) {
+        Organization organization = afficherOrganization(id);
+
+        organization.setName(nouvelleOrganization.getName());
+        organization.setDescription(nouvelleOrganization.getDescription());
+        organization.setSector(nouvelleOrganization.getSector());
+        organization.setWebsite(nouvelleOrganization.getWebsite());
+        organization.setAddress(nouvelleOrganization.getAddress());
+        organization.setPhone(nouvelleOrganization.getPhone());
+
+        return organizationRepository.save(organization);
+    }
+
+    public void supprimerOrganization(Long id) {
+        organizationRepository.deleteById(id);
+    }
 }

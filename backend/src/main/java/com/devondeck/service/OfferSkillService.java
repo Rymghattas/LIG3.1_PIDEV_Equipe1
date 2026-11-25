@@ -1,13 +1,13 @@
 
-package com.devondeck.backend.service;
+package com.devondeck.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.devondeck.backend.entity.OfferSkill;
-import com.devondeck.backend.entity.OfferSkillId;
-import com.devondeck.backend.repository.OfferSkillRepository;
+import com.devondeck.entity.OfferSkill;
+import com.devondeck.entity.OfferSkillId;
+import com.devondeck.repository.OfferSkillRepository;
 
 @Service
 public class OfferSkillService {

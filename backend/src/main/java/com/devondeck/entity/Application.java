@@ -15,11 +15,11 @@ public class Application implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idApplication;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_developer")
     private Developer developer;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_offer")
     private Offer offer;
 
@@ -28,6 +28,12 @@ public class Application implements Serializable {
     private LocalDateTime applicationDate;
 
     private String status;
+
+    @PrePersist
+    void avantInsertion() {
+        if (applicationDate == null) applicationDate = LocalDateTime.now();
+        if (status == null) status = "EN_ATTENTE";
+    }
 
     public Application() {
     }
@@ -91,4 +97,5 @@ public class Application implements Serializable {
         this.status = status;
     }
 }
+
 

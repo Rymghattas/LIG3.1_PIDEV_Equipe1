@@ -1,11 +1,11 @@
 
-package com.devondeck.backend.repository;
+package com.devondeck.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.devondeck.backend.entity.OfferSkill;
-import com.devondeck.backend.entity.OfferSkillId;
+import com.devondeck.entity.OfferSkill;
+import com.devondeck.entity.OfferSkillId;
 
 @Repository
 public interface OfferSkillRepository

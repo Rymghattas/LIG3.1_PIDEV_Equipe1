@@ -1,13 +1,12 @@
-
-package com.devondeck.backend.controller;
+package com.devondeck.controller;
 
 import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
-import com.devondeck.backend.entity.OfferSkill;
-import com.devondeck.backend.entity.OfferSkillId;
-import com.devondeck.backend.service.OfferSkillService;
+import com.devondeck.entity.OfferSkill;
+import com.devondeck.entity.OfferSkillId;
+import com.devondeck.service.OfferSkillService;
 
 @RestController
 @RequestMapping("/api/offer-skills")

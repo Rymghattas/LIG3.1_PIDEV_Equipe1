@@ -1,21 +1,52 @@
-package com.devondeck.service;
 
-import com.devondeck.entity.Offer;
+package com.devondeck.service;
 
 import java.util.List;
 
-public interface OfferService {
-    Offer addOffer(Offer offer);
+import org.springframework.stereotype.Service;
 
-    List<Offer> getAllOffers();
+import com.devondeck.entity.Offer;
+import com.devondeck.repository.OfferRepository;
 
-    Offer getOfferById(Long id);
+@Service
+public class OfferService {
 
-    List<Offer> getOffersByOrganization(Long idOrganization);
+    private final OfferRepository offerRepository;
 
-    Offer updateOffer(Long id, Offer offer);
+    public OfferService(OfferRepository offerRepository) {
+        this.offerRepository = offerRepository;
+    }
 
-    void deleteOffer(Long id);
+    public Offer ajouterOffer(Offer offer) {
+        return offerRepository.save(offer);
+    }
 
+    public List<Offer> afficherOffers() {
+        return offerRepository.findAll();
+    }
+
+    public Offer afficherOffer(Long id) {
+        return offerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Offre introuvable"));
+    }
+
+    public Offer modifierOffer(Long id, Offer nouvelleOffer) {
+        Offer offer = afficherOffer(id);
+
+        offer.setTitle(nouvelleOffer.getTitle());
+        offer.setDescription(nouvelleOffer.getDescription());
+        offer.setCity(nouvelleOffer.getCity());
+        offer.setContractType(nouvelleOffer.getContractType());
+        offer.setWorkMode(nouvelleOffer.getWorkMode());
+        offer.setStudyLevel(nouvelleOffer.getStudyLevel());
+        offer.setPublicationDate(nouvelleOffer.getPublicationDate());
+        offer.setDeadline(nouvelleOffer.getDeadline());
+        offer.setStatus(nouvelleOffer.getStatus());
+
+        return offerRepository.save(offer);
+    }
+
+    public void supprimerOffer(Long id) {
+        offerRepository.deleteById(id);
+    }
 }
-

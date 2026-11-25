@@ -1,43 +1,47 @@
-package com.devondeck.controller;
 
-import com.devondeck.entity.Organization;
-import com.devondeck.service.OrganizationService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
+package com.devondeck.controller;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.*;
+
+import com.devondeck.entity.Organization;
+import com.devondeck.service.OrganizationService;
+
 @RestController
+@RequestMapping("/api/organizations")
 public class OrganizationController {
-    @Autowired
-    private OrganizationService organizationService;
+
+    private final OrganizationService organizationService;
+
+    public OrganizationController(OrganizationService organizationService) {
+        this.organizationService = organizationService;
+    }
 
     @PostMapping
-    public Organization addOrganization(@RequestBody Organization organization) {
-        return organizationService.addOrganization(organization);
+    public Organization ajouterOrganization(@RequestBody Organization organization) {
+        return organizationService.ajouterOrganization(organization);
     }
 
     @GetMapping
-    public List<Organization> getAllOrganizations() {
-        return organizationService.getAllOrganizations();
+    public List<Organization> afficherOrganizations() {
+        return organizationService.afficherOrganizations();
     }
 
     @GetMapping("/{id}")
-    public Organization getOrganizationById(@PathVariable Long id) {
-        return organizationService.getOrganizationById(id);
+    public Organization afficherOrganization(@PathVariable Long id) {
+        return organizationService.afficherOrganization(id);
     }
 
     @PutMapping("/{id}")
-    public Organization updateOrganization(
+    public Organization modifierOrganization(
             @PathVariable Long id,
             @RequestBody Organization organization) {
-
-        return organizationService.updateOrganization(id, organization);
+        return organizationService.modifierOrganization(id, organization);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteOrganization(@PathVariable Long id) {
-        organizationService.deleteOrganization(id);
+    public void supprimerOrganization(@PathVariable Long id) {
+        organizationService.supprimerOrganization(id);
     }
 }
-
