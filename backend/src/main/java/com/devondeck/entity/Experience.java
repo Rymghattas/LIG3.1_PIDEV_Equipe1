@@ -9,16 +9,20 @@ public class Experience {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_experience")
     private Long id;
 
     @ManyToOne(optional = false)
-    @JoinColumn(name = "developer_id")
+    @JoinColumn(name = "id_developer")
     private Developer developer;
 
     @Column(nullable = false)
     private String title;
 
     private String company;
+
+    @Column(length = 150)
+    private String position;
 
     private LocalDate startDate;
 
@@ -40,6 +44,9 @@ public class Experience {
 
     public String getCompany() { return company; }
     public void setCompany(String company) { this.company = company; }
+
+    public String getPosition() { return position; }
+    public void setPosition(String position) { this.position = position; }
 
     public LocalDate getStartDate() { return startDate; }
     public void setStartDate(LocalDate startDate) { this.startDate = startDate; }
