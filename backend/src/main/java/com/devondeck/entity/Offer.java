@@ -6,21 +6,17 @@ import java.time.LocalDate;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "offers")
+
 public class Offer implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idOffer;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "id_organization")
+    @ManyToOne
     private Organization organization;
 
-    @Column(nullable = false, length = 200)
     private String title;
-
-    @Column(columnDefinition = "TEXT")
     private String description;
     private String city;
     private String contractType;
@@ -29,11 +25,6 @@ public class Offer implements Serializable {
     private LocalDate publicationDate;
     private LocalDate deadline;
     private String status;
-
-    @PrePersist
-    void avantInsertion() {
-        if (publicationDate == null) publicationDate = LocalDate.now();
-    }
 
     public Offer() {
     }

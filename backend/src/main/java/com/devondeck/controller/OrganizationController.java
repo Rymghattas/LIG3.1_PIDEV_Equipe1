@@ -1,14 +1,11 @@
 
-
 package com.devondeck.controller;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import com.devondeck.entity.Organization;
-import com.devondeck.service.AuthService;
 import com.devondeck.service.OrganizationService;
 
 @RestController
@@ -16,19 +13,14 @@ import com.devondeck.service.OrganizationService;
 public class OrganizationController {
 
     private final OrganizationService organizationService;
-    private final AuthService authService;
 
-    public OrganizationController(OrganizationService organizationService, AuthService authService) {
+    public OrganizationController(OrganizationService organizationService) {
         this.organizationService = organizationService;
-        this.authService = authService;
     }
 
-    // Création d'une organisation (compte + profil)
-    // Même corps JSON que POST /api/auth/register/organization
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
     public Organization ajouterOrganization(@RequestBody Organization organization) {
-        return authService.registerOrganization(organization);
+        return organizationService.ajouterOrganization(organization);
     }
 
     @GetMapping

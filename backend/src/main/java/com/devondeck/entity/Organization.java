@@ -2,38 +2,26 @@ package com.devondeck.entity;
 
 import java.io.Serializable;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "organizations")
+
 public class Organization implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idOrganization;
 
-    @OneToOne(optional = false)
-    @JoinColumn(name = "id_user", unique = true)
+    @OneToOne
+
     private User user;
 
-    @Column(nullable = false, length = 200)
     private String name;
-
-    @Column(columnDefinition = "TEXT")
     private String description;
     private String sector;
     private String website;
     private String address;
     private String phone;
-
-    // ---- Champs du formulaire React qui ne sont PAS des colonnes de organizations ----
-    @Transient
-    private String email;       // enregistré dans la table users
-
-    @Transient
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String password;    // hashé puis enregistré dans users
 
     public Organization() {
     }
@@ -50,16 +38,6 @@ public class Organization implements Serializable {
         this.address = address;
         this.phone = phone;
     }
-
-    // Email du compte (stocké dans users) : affiché comme champ de l'organisation
-    public String getEmail() {
-        return email != null ? email : (user != null ? user.getEmail() : null);
-    }
-
-    public void setEmail(String email) { this.email = email; }
-
-    public String getPassword() { return password; }
-    public void setPassword(String password) { this.password = password; }
 
     public Long getIdOrganization() {
         return idOrganization;

@@ -1,28 +1,24 @@
 
-
 package com.devondeck.service;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 import com.devondeck.entity.Organization;
 import com.devondeck.repository.OrganizationRepository;
-import com.devondeck.repository.UserRepository;
 
 @Service
 public class OrganizationService {
 
     private final OrganizationRepository organizationRepository;
-    private final UserRepository userRepository;
 
-    public OrganizationService(OrganizationRepository organizationRepository,
-                               UserRepository userRepository) {
+    public OrganizationService(OrganizationRepository organizationRepository) {
         this.organizationRepository = organizationRepository;
-        this.userRepository = userRepository;
+    }
+
+    public Organization ajouterOrganization(Organization organization) {
+        return organizationRepository.save(organization);
     }
 
     public List<Organization> afficherOrganizations() {
@@ -31,7 +27,7 @@ public class OrganizationService {
 
     public Organization afficherOrganization(Long id) {
         return organizationRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Organisation introuvable"));
+                .orElseThrow(() -> new RuntimeException("Organisation introuvable"));
     }
 
     public Organization modifierOrganization(Long id, Organization nouvelleOrganization) {
@@ -47,13 +43,7 @@ public class OrganizationService {
         return organizationRepository.save(organization);
     }
 
-    // Supprime l'organisation ET son compte utilisateur
-    @Transactional
     public void supprimerOrganization(Long id) {
-        Organization organization = afficherOrganization(id);
-        organizationRepository.delete(organization);
-        if (organization.getUser() != null) {
-            userRepository.delete(organization.getUser());
-        }
+        organizationRepository.deleteById(id);
     }
 }
