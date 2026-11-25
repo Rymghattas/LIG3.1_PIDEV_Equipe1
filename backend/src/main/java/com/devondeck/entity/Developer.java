@@ -1,7 +1,9 @@
 package com.devondeck.entity;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -27,6 +29,24 @@ public class Developer implements Serializable {
     private String linkedin;
     private String github;
 
+    // ---- Champs du formulaire React qui ne sont PAS des colonnes de developers ----
+    // (@Transient = ignorés par la base, utilisés seulement pour l'inscription / l'affichage)
+    @Transient
+    private String email;               // enregistré dans la table users
+
+    @Transient
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private String password;            // hashé puis enregistré dans users
+
+    @Transient
+    private List<String> technologies;  // langages -> skills + developer_skills
+
+    @Transient
+    private String frameworks;          // "React, Spring Boot" -> skills + developer_skills
+
+    @Transient
+    private String experience;          // texte libre -> table experiences
+
     public Developer() {
     }
 
@@ -44,6 +64,36 @@ public class Developer implements Serializable {
         this.cv = cv;
         this.linkedin = linkedin;
         this.github = github;
+    }
+
+    // Email du compte (stocké dans users) : affiché comme champ du développeur, comme dans React
+    public String getEmail() {
+        return email != null ? email : (user != null ? user.getEmail() : null);
+    }
+
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public List<String> getTechnologies() { return technologies; }
+    public void setTechnologies(List<String> technologies) { this.technologies = technologies; }
+
+    public String getFrameworks() { return frameworks; }
+    public void setFrameworks(String frameworks) { this.frameworks = frameworks; }
+
+    public String getExperience() { return experience; }
+    public void setExperience(String experience) { this.experience = experience; }
+
+    // Nom utilisé par React ("education") pour la colonne niveau_etudes
+    @JsonProperty("education")
+    public String getEducation() {
+        return niveauEtudes;
+    }
+
+    @JsonProperty("education")
+    public void setEducation(String education) {
+        this.niveauEtudes = education;
     }
 
     public Long getIdDeveloper() {
