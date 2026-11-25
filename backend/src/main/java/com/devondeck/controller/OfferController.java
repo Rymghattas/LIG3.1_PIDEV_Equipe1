@@ -1,4 +1,5 @@
 
+
 package com.devondeck.controller;
 
 import java.util.List;
@@ -26,6 +27,11 @@ public class OfferController {
     @GetMapping
     public List<Offer> afficherOffers() {
         return offerService.afficherOffers();
+    }
+
+    @GetMapping("/organization/{idOrganization}")
+    public List<Offer> afficherParOrganization(@PathVariable Long idOrganization) {
+        return offerService.afficherOffersParOrganization(idOrganization);
     }
 
     @GetMapping("/{id}")
