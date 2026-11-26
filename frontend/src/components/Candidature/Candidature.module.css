@@ -1,0 +1,47 @@
+.candidature {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0eef6;
+}
+
+.candidature:last-child {
+  border-bottom: none;
+}
+
+.haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.haut small {
+  display: block;
+  margin-top: 4px;
+  color: var(--gris);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lettre {
+  margin-top: 10px;
+  color: var(--gris);
+}
+
+.lettre summary {
+  cursor: pointer;
+  color: var(--violet);
+  font-weight: 600;
+}
+
+.lettre p {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: #faf9ff;
+  border-radius: 10px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
