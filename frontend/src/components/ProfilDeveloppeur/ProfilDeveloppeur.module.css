@@ -1,0 +1,51 @@
+.entete {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.entete h1 {
+  font-size: 28px;
+}
+
+.avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #e9e2ff, #c9bbff);
+  color: var(--violet);
+  font-size: 28px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.niveau {
+  margin-top: 4px;
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.info {
+  margin-bottom: 8px;
+}
+
+.texte {
+  color: var(--gris);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.sousTitre {
+  margin: 14px 0 8px;
+  font-size: 16px;
+  color: var(--gris);
+}
+
+.liens {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
