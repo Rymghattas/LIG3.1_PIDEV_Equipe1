@@ -1,0 +1,81 @@
+.card {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 5px 18px rgba(52, 37, 118, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(52, 37, 118, 0.12);
+}
+
+.haut {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titre {
+  display: block;
+  font-size: 19px;
+  font-weight: 800;
+  color: #22204d;
+}
+
+.organisation {
+  display: block;
+  margin-top: 4px;
+  color: var(--gris);
+}
+
+.favori,
+.favoriActif {
+  border: none;
+  background: none;
+  font-size: 26px;
+  color: #c9c6dd;
+}
+
+.favoriActif {
+  color: #e0364b;
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--gris);
+  font-size: 15px;
+}
+
+.infos span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.infos img {
+  width: 16px;
+  height: 16px;
+}
+
+.description {
+  color: var(--gris);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid #f0eef6;
+  color: var(--gris);
+}

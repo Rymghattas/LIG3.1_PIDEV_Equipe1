@@ -1,0 +1,94 @@
+import { useEffect, useState } from "react";
+import { api } from "../../api";
+import Offre from "../Offre/Offre";
+import { villes, contrats, modes, niveaux } from "../Data/Listes";
+
+function Offres() {
+  const [offres, setOffres] = useState([]);
+  const [chargement, setChargement] = useState(true);
+  const [erreur, setErreur] = useState("");
+
+  // Filtres
+  const [recherche, setRecherche] = useState("");
+  const [ville, setVille] = useState("");
+  const [contrat, setContrat] = useState("");
+  const [mode, setMode] = useState("");
+  const [niveau, setNiveau] = useState("");
+
+  // Chargement des offres depuis le backend
+  useEffect(() => {
+    api("/offers")
+      .then((donnees) => setOffres(donnees))
+      .catch((e) => setErreur(e.message))
+      .finally(() => setChargement(false));
+  }, []);
+
+  // Offres qui correspondent aux filtres
+  const resultats = offres.filter((offre) => {
+    const texte = (offre.title + " " + offre.organization?.name + " " + (offre.skills || []).join(" ")).toLowerCase();
+
+    return (
+      texte.includes(recherche.toLowerCase()) &&
+      (ville === "" || offre.city === ville) &&
+      (contrat === "" || offre.contractType === contrat) &&
+      (mode === "" || offre.workMode === mode) &&
+      (niveau === "" || offre.studyLevel === niveau)
+    );
+  });
+
+  return (
+    <div className="page">
+      <h1 className="titre-page">
+        Trouvez le poste qui vous <span>correspond</span>
+      </h1>
+      <p className="sous-titre-page">Explorez les offres et trouvez votre prochaine aventure professionnelle.</p>
+
+      <div className="filtres">
+        <input
+          value={recherche}
+          onChange={(e) => setRecherche(e.target.value)}
+          placeholder="Rechercher une offre, une organisation, une compétence..."
+        />
+
+        <select value={ville} onChange={(e) => setVille(e.target.value)}>
+          <option value="">Toutes les villes</option>
+          {villes.map((v) => <option key={v}>{v}</option>)}
+        </select>
+
+        <select value={contrat} onChange={(e) => setContrat(e.target.value)}>
+          <option value="">Type de contrat</option>
+          {contrats.map((c) => <option key={c}>{c}</option>)}
+        </select>
+
+        <select value={mode} onChange={(e) => setMode(e.target.value)}>
+          <option value="">Mode de travail</option>
+          {modes.map((m) => <option key={m}>{m}</option>)}
+        </select>
+
+        <select value={niveau} onChange={(e) => setNiveau(e.target.value)}>
+          <option value="">Niveau d'étude</option>
+          {niveaux.map((n) => <option key={n}>{n}</option>)}
+        </select>
+      </div>
+
+      <p className="sous-titre-page" style={{ textAlign: "left" }}>
+        <strong>{resultats.length} opportunité(s)</strong>
+      </p>
+
+      {chargement && <p className="vide">Chargement des offres...</p>}
+      {erreur && <p className="vide erreur">{erreur}</p>}
+
+      <div className="grille">
+        {resultats.map((offre) => (
+          <Offre key={offre.idOffer} offre={offre} />
+        ))}
+      </div>
+
+      {!chargement && !erreur && resultats.length === 0 && (
+        <p className="vide">Aucune offre trouvée. Essayez d'autres critères.</p>
+      )}
+    </div>
+  );
+}
+
+export default Offres;
