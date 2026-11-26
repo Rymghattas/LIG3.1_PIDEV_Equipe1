@@ -1,0 +1,21 @@
+.choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.choix button {
+  padding: 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  background: white;
+  color: var(--gris);
+  font-weight: 700;
+}
+
+.choix .selectionne {
+  border-color: #8e74e3;
+  background: #f4f0ff;
+  color: var(--violet);
+}
