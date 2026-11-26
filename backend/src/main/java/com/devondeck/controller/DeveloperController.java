@@ -36,12 +36,13 @@ public class DeveloperController {
 
     @GetMapping
     public List<Developer> afficherDevelopers() {
-        return developerService.afficherDevelopers();
+        return developerService.afficherDevelopers().stream()
+                .map(authService::completerProfil).toList();
     }
 
     @GetMapping("/{id}")
     public Developer afficherDeveloper(@PathVariable Long id) {
-        return developerService.afficherDeveloper(id);
+        return authService.completerProfil(developerService.afficherDeveloper(id));
     }
 
     @PutMapping("/{id}")

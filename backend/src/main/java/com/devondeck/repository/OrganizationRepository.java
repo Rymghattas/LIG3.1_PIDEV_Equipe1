@@ -1,8 +1,14 @@
 package com.devondeck.repository;
-import com.devondeck.entity.Organization;
+
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import com.devondeck.entity.Organization;
 
-public interface OrganizationRepository extends JpaRepository<Organization, Long>{
+@Repository
+public interface OrganizationRepository extends JpaRepository<Organization, Long> {
+
+    Optional<Organization> findByUser_IdUser(Long idUser);
 }

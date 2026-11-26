@@ -3,27 +3,55 @@ package com.devondeck.service;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.devondeck.entity.Application;
+import com.devondeck.entity.Developer;
+import com.devondeck.entity.Offer;
 import com.devondeck.repository.ApplicationRepository;
+import com.devondeck.repository.DeveloperRepository;
+import com.devondeck.repository.OfferRepository;
 
 @Service
 public class ApplicationService {
 
     private final ApplicationRepository applicationRepository;
 
-    public ApplicationService(ApplicationRepository applicationRepository) {
+    private final DeveloperRepository developerRepository;
+    private final OfferRepository offerRepository;
+
+    public ApplicationService(ApplicationRepository applicationRepository,
+                              DeveloperRepository developerRepository,
+                              OfferRepository offerRepository) {
         this.applicationRepository = applicationRepository;
+        this.developerRepository = developerRepository;
+        this.offerRepository = offerRepository;
     }
 
     public Application ajouterApplication(Application application) {
-        if (applicationRepository.existsByDeveloperIdDeveloperAndOfferIdOffer(
-                application.getDeveloper().getIdDeveloper(),
-                application.getOffer().getIdOffer())) {
-            throw new RuntimeException("Vous avez déjà postulé à cette offre");
+        if (application.getDeveloper() == null || application.getDeveloper().getIdDeveloper() == null
+                || application.getOffer() == null || application.getOffer().getIdOffer() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "developer.idDeveloper et offer.idOffer sont obligatoires");
         }
 
+        Long idDeveloper = application.getDeveloper().getIdDeveloper();
+        Long idOffer = application.getOffer().getIdOffer();
+
+        Developer developer = developerRepository.findById(idDeveloper)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Développeur introuvable"));
+        Offer offer = offerRepository.findById(idOffer)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Offre introuvable"));
+
+        if (applicationRepository.existsByDeveloper_IdDeveloperAndOffer_IdOffer(idDeveloper, idOffer)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Vous avez déjà postulé à cette offre");
+        }
+
+        application.setIdApplication(null);
+        application.setDeveloper(developer);
+        application.setOffer(offer);
         return applicationRepository.save(application);
     }
 
@@ -33,15 +61,15 @@ public class ApplicationService {
 
     public Application afficherApplication(Long id) {
         return applicationRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Candidature introuvable"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Candidature introuvable"));
     }
 
     public List<Application> afficherApplicationsParDeveloper(Long idDeveloper) {
-        return applicationRepository.findByDeveloperIdDeveloper(idDeveloper);
+        return applicationRepository.findByDeveloper_IdDeveloper(idDeveloper);
     }
 
     public List<Application> afficherApplicationsParOffer(Long idOffer) {
-        return applicationRepository.findByOfferIdOffer(idOffer);
+        return applicationRepository.findByOffer_IdOffer(idOffer);
     }
 
     public Application modifierApplication(Long id, Application nouvelleApplication) {

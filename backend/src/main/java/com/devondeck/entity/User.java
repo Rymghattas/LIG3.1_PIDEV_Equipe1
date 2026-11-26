@@ -3,7 +3,10 @@ package com.devondeck.entity;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -21,16 +24,27 @@ public class User implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUser;
 
+    @Column(nullable = false, unique = true)
     private String email;
 
+    // Le mot de passe (hashé) n'est jamais renvoyé dans les réponses JSON
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(nullable = false)
     private String password;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Role role;
 
     private LocalDateTime createdAt;
 
     private Boolean status;
+
+    @PrePersist
+    void avantInsertion() {
+        if (createdAt == null) createdAt = LocalDateTime.now();
+        if (status == null) status = true;
+    }
 
     // Constructeur vide
     public User() {
