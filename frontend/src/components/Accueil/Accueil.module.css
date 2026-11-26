@@ -1,0 +1,92 @@
+.accueil {
+  flex: 1;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 50px 8%;
+  background: radial-gradient(ellipse at 78% 45%, #eee9ff 0%, #f8f7ff 40%, #fff 75%);
+}
+
+.sousTitre {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #eee9ff;
+  color: #5a35bd;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.contenu h1 {
+  font-size: clamp(44px, 6vw, 68px);
+  line-height: 1.05;
+  margin: 20px 0;
+  color: #171746;
+}
+
+.contenu h1 span {
+  color: var(--violet);
+}
+
+.contenu p {
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--gris);
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.image {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.avantages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 50px 8% 70px;
+}
+
+.avantage {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(52, 37, 118, 0.06);
+}
+
+.avantage span {
+  font-size: 38px;
+}
+
+.avantage h3 {
+  margin: 12px 0 8px;
+}
+
+.avantage p {
+  color: var(--gris);
+  line-height: 1.5;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .avantages {
+    grid-template-columns: 1fr;
+  }
+}
