@@ -1,0 +1,59 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import styles from "./Offre.module.css";
+import briefcase from "../../assets/icons/briefcase.svg";
+import pin from "../../assets/icons/pin.svg";
+
+function Offre({ offre }) {
+  const [favori, setFavori] = useState(false);
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.haut}>
+        <div>
+          <Link to={"/offres/" + offre.idOffer} className={styles.titre}>
+            {offre.title}
+          </Link>
+          <span className={styles.organisation}>{offre.organization?.name}</span>
+        </div>
+
+        <button
+          type="button"
+          className={favori ? styles.favoriActif : styles.favori}
+          onClick={() => setFavori(!favori)}
+          aria-label="Ajouter aux favoris"
+        >
+          ♥
+        </button>
+      </div>
+
+      <div className={styles.infos}>
+        <span>
+          <img src={pin} alt="" /> {offre.city || "Non précisée"}
+        </span>
+        <span>
+          <img src={briefcase} alt="" /> {offre.contractType || "Non précisé"}
+        </span>
+      </div>
+
+      <p className={styles.description}>{offre.description}</p>
+
+      <div className="tags">
+        {(offre.skills || []).map((competence) => (
+          <span className="tag" key={competence}>{competence}</span>
+        ))}
+      </div>
+
+      <div className={styles.bas}>
+        <small>
+          {offre.publicationDate && new Date(offre.publicationDate).toLocaleDateString("fr-FR")}
+        </small>
+        <Link to={"/offres/" + offre.idOffer} className="btn btn-petit">
+          Voir l'offre
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export default Offre;

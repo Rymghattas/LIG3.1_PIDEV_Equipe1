@@ -1,0 +1,121 @@
+import { useEffect, useState } from "react";
+import { api } from "../../api";
+import Champ from "../Champ/Champ";
+import { villes, contrats, modes, niveaux } from "../Data/Listes";
+
+const formVide = {
+  title: "", city: "", workMode: "", contractType: "", studyLevel: "", skills: "", description: "",
+};
+
+function PublierOffre({ user }) {
+  const [form, setForm] = useState(formVide);
+  const [erreurs, setErreurs] = useState({});
+  const [message, setMessage] = useState("");
+  const [mesOffres, setMesOffres] = useState([]);
+
+  // Offres déjà publiées par cette organisation
+  useEffect(() => {
+    api("/offers/organization/" + user.idOrganization)
+      .then((donnees) => setMesOffres(donnees))
+      .catch((e) => setMessage(e.message));
+  }, [user]);
+
+  function changer(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  async function publier(e) {
+    e.preventDefault();
+
+    const nouvellesErreurs = {};
+    if (form.title.trim().length < 3) nouvellesErreurs.title = "Le titre est obligatoire.";
+    if (form.city === "") nouvellesErreurs.city = "Choisissez une ville.";
+    if (form.workMode === "") nouvellesErreurs.workMode = "Choisissez un mode de travail.";
+    if (form.contractType === "") nouvellesErreurs.contractType = "Choisissez un type de contrat.";
+    if (form.studyLevel === "") nouvellesErreurs.studyLevel = "Choisissez un niveau.";
+    if (form.description.trim().length < 20) nouvellesErreurs.description = "Au moins 20 caractères.";
+    setErreurs(nouvellesErreurs);
+    if (Object.keys(nouvellesErreurs).length > 0) return;
+
+    try {
+      const offre = await api("/offers", "POST", {
+        title: form.title.trim(),
+        description: form.description.trim(),
+        city: form.city,
+        workMode: form.workMode,
+        contractType: form.contractType,
+        studyLevel: form.studyLevel,
+        skills: form.skills.split(",").map((s) => s.trim()).filter((s) => s !== ""),
+        status: "PUBLIEE",
+        organization: { idOrganization: user.idOrganization },
+      });
+
+      setMesOffres([offre, ...mesOffres]);
+      setForm(formVide);
+      setMessage("Votre offre a été publiée.");
+    } catch (erreur) {
+      setMessage(erreur.message);
+    }
+  }
+
+  async function supprimer(offre) {
+    if (!window.confirm("Voulez-vous vraiment supprimer l'offre « " + offre.title + " » ?")) return;
+
+    try {
+      await api("/offers/" + offre.idOffer, "DELETE");
+      setMesOffres(mesOffres.filter((o) => o.idOffer !== offre.idOffer));
+      setMessage("L'offre a été supprimée.");
+    } catch (erreur) {
+      setMessage(erreur.message);
+    }
+  }
+
+  return (
+    <div className="page page-etroite">
+      <h1 className="titre-page">
+        Publier une <span>offre</span>
+      </h1>
+      <p className="sous-titre-page">Renseignez les informations de votre offre.</p>
+
+      <div className="carte">
+        <form className="formulaire" onSubmit={publier} noValidate>
+          <Champ label="Titre du poste" name="title" valeur={form.title} onChange={changer} erreur={erreurs.title} placeholder="Ex : Développeur React" />
+
+          <div className="deux-colonnes">
+            <Champ label="Ville" name="city" options={villes} valeur={form.city} onChange={changer} erreur={erreurs.city} />
+            <Champ label="Mode de travail" name="workMode" options={modes} valeur={form.workMode} onChange={changer} erreur={erreurs.workMode} />
+            <Champ label="Type de contrat" name="contractType" options={contrats} valeur={form.contractType} onChange={changer} erreur={erreurs.contractType} />
+            <Champ label="Niveau d'étude" name="studyLevel" options={niveaux} valeur={form.studyLevel} onChange={changer} erreur={erreurs.studyLevel} />
+          </div>
+
+          <Champ label="Compétences (séparées par des virgules)" name="skills" valeur={form.skills} onChange={changer} placeholder="React, Node.js, SQL" />
+          <Champ label="Description" name="description" type="textarea" valeur={form.description} onChange={changer} erreur={erreurs.description} />
+
+          {message && <p className="succes">{message}</p>}
+
+          <button type="submit" className="btn">Publier l'offre</button>
+        </form>
+      </div>
+
+      <div className="carte" style={{ marginTop: 25 }}>
+        <h2>Mes offres publiées ({mesOffres.length})</h2>
+
+        {mesOffres.length === 0 && <p className="vide">Vous n'avez publié aucune offre.</p>}
+
+        {mesOffres.map((offre) => (
+          <div className="ligne" key={offre.idOffer}>
+            <div>
+              <strong>{offre.title}</strong>
+              <small>{offre.city} · {offre.contractType}</small>
+            </div>
+            <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
+              Supprimer
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default PublierOffre;
