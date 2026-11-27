@@ -59,8 +59,7 @@ function PublierOffre({ user }) {
   }
 
   async function supprimer(offre) {
-    if (!window.confirm("Voulez-vous vraiment supprimer l'offre « " + offre.title + " » ?")) return;
-
+    setMessage("");
     try {
       await api("/offers/" + offre.idOffer, "DELETE");
       setMesOffres(mesOffres.filter((o) => o.idOffer !== offre.idOffer));

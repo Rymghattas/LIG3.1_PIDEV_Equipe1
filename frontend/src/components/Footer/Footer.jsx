@@ -18,7 +18,7 @@ function Footer() {
         </div>
       </div>
 
-      <div className={styles.copyright}>© 2026 DevOnDeck - Tous droits réservés.</div>
+      <div className={styles.copyright}> 2026 DevOnDeck </div>
     </footer>
   );
 }

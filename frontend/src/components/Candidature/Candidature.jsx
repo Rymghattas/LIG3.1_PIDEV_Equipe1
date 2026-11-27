@@ -6,10 +6,7 @@ function Candidature({ candidature, onChangerStatut }) {
   const developpeur = candidature.developer;
 
   function decider(statut) {
-    const action = statut === "ACCEPTEE" ? "accepter" : "refuser";
-    if (window.confirm("Voulez-vous vraiment " + action + " la candidature de " + developpeur.fullName + " ?")) {
-      onChangerStatut(candidature, statut);
-    }
+    onChangerStatut(candidature, statut);
   }
 
   return (

@@ -8,8 +8,10 @@ function CandidaturesRecues({ user }) {
   const [filtreOffre, setFiltreOffre] = useState("");
   const [filtreStatut, setFiltreStatut] = useState("");
   const [erreur, setErreur] = useState("");
+  const [message, setMessage] = useState("");
 
-  // 1) les offres de l'organisation  2) les candidatures de chaque offre
+  // 1) les offres de l'organisation  
+  // 2) les candidatures de chaque offre
   useEffect(() => {
     async function charger() {
       try {
@@ -28,6 +30,8 @@ function CandidaturesRecues({ user }) {
 
   // Accepter ou refuser une candidature
   async function changerStatut(candidature, statut) {
+    setErreur("");
+    setMessage("");
     try {
       const modifiee = await api("/applications/" + candidature.idApplication, "PUT", {
         coverLetter: candidature.coverLetter,
@@ -36,6 +40,9 @@ function CandidaturesRecues({ user }) {
       setCandidatures(
         candidatures.map((c) => (c.idApplication === modifiee.idApplication ? modifiee : c))
       );
+      setMessage(statut === "ACCEPTEE"
+        ? "La candidature de " + candidature.developer.fullName + " a été acceptée."
+        : "La candidature de " + candidature.developer.fullName + " a été refusée.");
     } catch (e) {
       setErreur(e.message);
     }
@@ -79,6 +86,7 @@ function CandidaturesRecues({ user }) {
           </select>
         </div>
 
+        {message && <p className="succes">{message}</p>}
         {erreur && <p className="erreur">{erreur}</p>}
 
         {affichees.map((c) => (
