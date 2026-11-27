@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7e0ff"/><stop offset="1" stop-color="#c6b9ff"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#24205d"/><stop offset="1" stop-color="#5540bb"/></linearGradient>
+  </defs>
+  <ellipse cx="260" cy="200" rx="235" ry="165" fill="url(#bg)" opacity=".75" transform="rotate(-10 260 200)"/>
+  <ellipse cx="270" cy="205" rx="190" ry="130" fill="#fff" opacity=".6" transform="rotate(12 270 205)"/>
+  <rect x="120" y="95" width="280" height="185" rx="14" fill="#24204d"/>
+  <rect x="132" y="107" width="256" height="161" rx="6" fill="url(#screen)"/>
+  <text x="260" y="175" font-family="Arial, sans-serif" font-size="58" font-weight="800" text-anchor="middle" fill="#bdb0ff">D</text>
+  <text x="260" y="205" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#ffffff">DevOnDeck</text>
+  <text x="260" y="228" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">Connect. Build. Launch.</text>
+  <rect x="225" y="240" width="22" height="4" rx="2" fill="#a79aff"/><rect x="255" y="240" width="22" height="4" rx="2" fill="#a79aff"/><rect x="285" y="240" width="22" height="4" rx="2" fill="#a79aff"/>
+  <path d="M95 280h330l-22 22H117z" fill="#b9b9dd"/>
+  <rect x="60" y="85" width="52" height="52" rx="14" fill="#7447e4" transform="rotate(-8 86 111)"/>
+  <text x="86" y="121" font-family="Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" transform="rotate(-8 86 111)">&lt;/&gt;</text>
+  <rect x="410" y="70" width="52" height="52" rx="14" fill="#fff"/>
+  <circle cx="436" cy="88" r="8" fill="#5d2bd2"/><path d="M420 112c0-8 7-12 16-12s16 4 16 12z" fill="#5d2bd2"/>
+  <rect x="425" y="285" width="52" height="52" rx="14" fill="#fff"/>
+  <rect x="436" y="318" width="6" height="8" fill="#5d2bd2"/><rect x="446" y="306" width="6" height="20" fill="#5d2bd2"/><rect x="456" y="296" width="6" height="30" fill="#5d2bd2"/>
+</svg>
