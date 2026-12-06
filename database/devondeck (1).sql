@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : dim. 06 déc. 2026 à 13:00
+-- Généré le : dim. 06 déc. 2026 à 13:34
 -- Version du serveur : 5.7.24
 -- Version de PHP : 8.3.1
 
@@ -60,7 +60,11 @@ CREATE TABLE `developers` (
 --
 
 INSERT INTO `developers` (`id_developer`, `id_user`, `full_name`, `birth_date`, `phone`, `bio`, `niveau_etudes`, `cv`, `linkedin`, `github`) VALUES
-(1, 1, 'ghattas rim', '2005-10-19', '+216 51358557', 'Etudiante BI', 'licence BI', NULL, '', '');
+(1, 1, 'ghattas rim', '2005-10-19', '+216 51358557', 'Etudiante BI', 'licence BI', NULL, '', ''),
+(2, 3, 'ben selem ahmed', '2001-11-20', '+216 56999875', 'développeur web et mobile', 'ingénieur de developpement', NULL, '', ''),
+(3, 4, 'ben ahmed molka', '1999-12-02', '+216 98774885', 'BI developeur', 'Master en BI', NULL, '', ''),
+(4, 5, 'said rahma', '2005-12-15', '+216 78459230', 'Etudiante BI', 'licence BI', NULL, '', ''),
+(5, 6, 'banasr nada', '2005-06-27', '+216 78564923', '', 'licence BI', NULL, '', '');
 
 -- --------------------------------------------------------
 
@@ -83,7 +87,28 @@ INSERT INTO `developer_skills` (`id_developer`, `id_skill`, `level`) VALUES
 (1, 2, NULL),
 (1, 3, NULL),
 (1, 4, NULL),
-(1, 5, NULL);
+(1, 5, NULL),
+(2, 1, NULL),
+(2, 2, NULL),
+(2, 3, NULL),
+(2, 5, NULL),
+(2, 6, NULL),
+(2, 7, NULL),
+(2, 8, NULL),
+(3, 3, NULL),
+(3, 4, NULL),
+(3, 5, NULL),
+(3, 7, NULL),
+(3, 9, NULL),
+(4, 1, NULL),
+(4, 2, NULL),
+(4, 3, NULL),
+(4, 6, NULL),
+(4, 10, NULL),
+(5, 1, NULL),
+(5, 4, NULL),
+(5, 5, NULL),
+(5, 10, NULL);
 
 -- --------------------------------------------------------
 
@@ -107,7 +132,8 @@ CREATE TABLE `experiences` (
 --
 
 INSERT INTO `experiences` (`id_experience`, `id_developer`, `title`, `company`, `position`, `description`, `start_date`, `end_date`) VALUES
-(1, 1, 'Expérience professionnelle', NULL, NULL, 'stage', NULL, NULL);
+(1, 1, 'Expérience professionnelle', NULL, NULL, 'stage', NULL, NULL),
+(2, 2, 'Expérience professionnelle', NULL, NULL, 'stage d\'été chez EY', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -128,6 +154,13 @@ CREATE TABLE `offers` (
   `deadline` date DEFAULT NULL,
   `status` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `offers`
+--
+
+INSERT INTO `offers` (`id_offer`, `id_organization`, `title`, `description`, `city`, `contract_type`, `work_mode`, `study_level`, `publication_date`, `deadline`, `status`) VALUES
+(1, 1, 'BI developer', 'competent en programmation avec Python', 'Tunis', 'Full-Time', 'Présentiel', 'Master', '2026-12-06', NULL, 'PUBLIEE');
 
 -- --------------------------------------------------------
 
@@ -164,7 +197,7 @@ CREATE TABLE `organizations` (
 --
 
 INSERT INTO `organizations` (`id_organization`, `id_user`, `name`, `description`, `sector`, `website`, `address`, `phone`, `organization_size`) VALUES
-(1, 2, 'Smart', 'Smart est une start up de consulting à tunis', 'Informatique', '', 'lac 1', '+216 71485962', '11-50 employés');
+(1, 2, 'Smart', 'Smart est une start up de consulting à tunis', 'Informatique', '', 'lac 1', '+216 71485962', '51-200 employés');
 
 -- --------------------------------------------------------
 
@@ -187,7 +220,12 @@ INSERT INTO `skills` (`id_skill`, `name`, `category`) VALUES
 (2, 'PHP', 'Langage'),
 (3, 'Java', 'Langage'),
 (4, 'R', 'Langage'),
-(5, 'C', 'Langage');
+(5, 'C', 'Langage'),
+(6, 'Python', 'Langage'),
+(7, 'JavaScript', 'Langage'),
+(8, 'Flutter', 'Framework'),
+(9, 'C++', 'Langage'),
+(10, 'Autre', 'Langage');
 
 -- --------------------------------------------------------
 
@@ -210,7 +248,11 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id_user`, `email`, `password`, `role`, `created_at`, `status`) VALUES
 (1, 'rim.ghattas@isgb.ucar.tn', '$2a$10$/E9QSiUmMEdghVIzCtrGU.ttr.r4nESEyIATP0PSKAQbU.s9ESMVu', 'DEVELOPER', '2026-11-26 12:20:19', 1),
-(2, 'smart@gmail.com', '$2a$10$KsOioY2qGPcI/k7Ev4XuDOvFPcI466Mvay5A.BeS3OFLcvyXGcLby', 'ORGANIZATION', '2026-12-06 13:36:17', 1);
+(2, 'smart@gmail.com', '$2a$10$KsOioY2qGPcI/k7Ev4XuDOvFPcI466Mvay5A.BeS3OFLcvyXGcLby', 'ORGANIZATION', '2026-12-06 13:36:17', 1),
+(3, 'ahmed@gmail.com', '$2a$10$h5R0cca79rRL0b13DsJc/.2P9W/ld9s6hBYoYLQRrE68/Rrqf7LFu', 'DEVELOPER', '2026-12-06 14:27:26', 1),
+(4, 'molka@gmail.com', '$2a$10$bQ0o91/Jvuu8NF2uKwwRse.l39tGPjk5zJ4vlw7ChjzALpK712Wya', 'DEVELOPER', '2026-12-06 14:29:21', 1),
+(5, 'rahma.said@gmail.com', '$2a$10$PJo5.g.K2NgR8CjXwRw1Qeg3N02TAd3X0vCl7NoJ3oUMtoel0/ig2', 'DEVELOPER', '2026-12-06 14:31:22', 1),
+(6, 'nada.banasr@isgb.ucar.tn', '$2a$10$Bi4Ir.RJ9PtzY/HV1FrAneYozn61JxZQotl1uXEz5U4BSw1I4Fsq.', 'DEVELOPER', '2026-12-06 14:32:37', 1);
 
 --
 -- Index pour les tables déchargées
@@ -294,19 +336,19 @@ ALTER TABLE `applications`
 -- AUTO_INCREMENT pour la table `developers`
 --
 ALTER TABLE `developers`
-  MODIFY `id_developer` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_developer` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT pour la table `experiences`
 --
 ALTER TABLE `experiences`
-  MODIFY `id_experience` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_experience` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT pour la table `offers`
 --
 ALTER TABLE `offers`
-  MODIFY `id_offer` bigint(20) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_offer` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `organizations`
@@ -318,13 +360,13 @@ ALTER TABLE `organizations`
 -- AUTO_INCREMENT pour la table `skills`
 --
 ALTER TABLE `skills`
-  MODIFY `id_skill` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_skill` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT pour la table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_user` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Contraintes pour les tables déchargées

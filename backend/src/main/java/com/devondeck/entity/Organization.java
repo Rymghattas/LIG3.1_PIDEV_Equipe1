@@ -23,11 +23,13 @@ public class Organization implements Serializable {
     @Column(columnDefinition = "TEXT")
     private String description;
     private String sector;
+    @Column(name = "organization_size")
+    private String organizationSize;
     private String website;
     private String address;
     private String phone;
 
-    // ---- Champs du formulaire React qui ne sont PAS des colonnes de organizations ----
+    // Champs du formulaire React qui ne sont PAS des colonnes de organizations
     @Transient
     private String email;       // enregistré dans la table users
 
@@ -99,6 +101,14 @@ public class Organization implements Serializable {
 
     public void setSector(String sector) {
         this.sector = sector;
+    }
+
+    public String getOrganizationSize() {
+        return organizationSize;
+    }
+
+    public void setOrganizationSize(String organizationSize) {
+        this.organizationSize = organizationSize;
     }
 
     public String getWebsite() {

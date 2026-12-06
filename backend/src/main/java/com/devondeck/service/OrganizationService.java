@@ -39,6 +39,7 @@ public class OrganizationService {
         organization.setName(nouvelleOrganization.getName());
         organization.setDescription(nouvelleOrganization.getDescription());
         organization.setSector(nouvelleOrganization.getSector());
+        organization.setOrganizationSize(nouvelleOrganization.getOrganizationSize());
         organization.setWebsite(nouvelleOrganization.getWebsite());
         organization.setAddress(nouvelleOrganization.getAddress());
         organization.setPhone(nouvelleOrganization.getPhone());
