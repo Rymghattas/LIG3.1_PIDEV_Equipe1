@@ -1,9 +1,7 @@
 package com.devondeck.service;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -13,17 +11,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.devondeck.entity.Developer;
 import com.devondeck.entity.DeveloperSkill;
-import com.devondeck.entity.DeveloperSkillId;
 import com.devondeck.entity.Experience;
 import com.devondeck.entity.Organization;
 import com.devondeck.entity.Role;
-import com.devondeck.entity.Skill;
 import com.devondeck.entity.User;
 import com.devondeck.repository.DeveloperRepository;
 import com.devondeck.repository.DeveloperSkillRepository;
 import com.devondeck.repository.ExperienceRepository;
 import com.devondeck.repository.OrganizationRepository;
-import com.devondeck.repository.SkillRepository;
 import com.devondeck.repository.UserRepository;
 
 /** Inscription (développeur / organisation) et connexion. */
@@ -38,23 +33,23 @@ public class AuthService {
     private final UserRepository userRepository;
     private final DeveloperRepository developerRepository;
     private final OrganizationRepository organizationRepository;
-    private final SkillRepository skillRepository;
     private final DeveloperSkillRepository developerSkillRepository;
+    private final DeveloperSkillService developerSkillService;
     private final ExperienceRepository experienceRepository;
     private final PasswordEncoder passwordEncoder;
 
     public AuthService(UserRepository userRepository,
                        DeveloperRepository developerRepository,
                        OrganizationRepository organizationRepository,
-                       SkillRepository skillRepository,
                        DeveloperSkillRepository developerSkillRepository,
+                       DeveloperSkillService developerSkillService,
                        ExperienceRepository experienceRepository,
                        PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.developerRepository = developerRepository;
         this.organizationRepository = organizationRepository;
-        this.skillRepository = skillRepository;
         this.developerSkillRepository = developerSkillRepository;
+        this.developerSkillService = developerSkillService;
         this.experienceRepository = experienceRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -184,28 +179,7 @@ public class AuthService {
 
     /** Crée la compétence si elle n'existe pas, puis la lie au développeur. */
     private void lierCompetences(Developer developer, List<String> noms, String categorie) {
-        if (noms == null) return;
-
-        Map<String, String> uniques = new LinkedHashMap<>();   // évite les doublons "java" / "Java"
-        for (String nom : noms) {
-            if (nom != null && !nom.isBlank()) {
-                uniques.putIfAbsent(nom.trim().toLowerCase(), nom.trim());
-            }
-        }
-
-        for (String nom : uniques.values()) {
-            Skill skill = skillRepository.findByNameIgnoreCase(nom).orElseGet(() -> {
-                Skill nouvelle = new Skill();
-                nouvelle.setName(nom);
-                nouvelle.setCategory(categorie);
-                return skillRepository.save(nouvelle);
-            });
-
-            DeveloperSkillId id = new DeveloperSkillId(developer.getIdDeveloper(), skill.getIdSkill());
-            if (!developerSkillRepository.existsById(id)) {
-                developerSkillRepository.save(new DeveloperSkill(id, developer, skill, null));
-            }
-        }
+        developerSkillService.ajouterCompetences(developer, noms, categorie);
     }
 
     /** Remplit les champs React (email, technologies, frameworks, experience) à partir de la base. */
@@ -221,7 +195,8 @@ public class AuthService {
             }
         }
 
-        List<Experience> experiences = experienceRepository.findByDeveloper_IdDeveloper(developer.getIdDeveloper());
+        List<Experience> experiences =
+                experienceRepository.findByDeveloper_IdDeveloperOrderByIdAsc(developer.getIdDeveloper());
 
         developer.setEmail(user.getEmail());
         developer.setPassword(null);
@@ -253,8 +228,11 @@ public class AuthService {
         return liste;
     }
 
+    @Transactional(readOnly = true)
     public Developer completerProfil(Developer developer) {
-
+        if (developer == null || developer.getUser() == null) {
             return developer;
+        }
+        return remplirProfil(developer, developer.getUser());
     }
 }

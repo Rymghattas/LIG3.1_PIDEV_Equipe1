@@ -49,7 +49,7 @@ public class DeveloperController {
     public Developer modifierDeveloper(
             @PathVariable Long id,
             @RequestBody Developer developer) {
-        return developerService.modifierDeveloper(id, developer);
+        return authService.completerProfil(developerService.modifierDeveloper(id, developer));
     }
 
     @DeleteMapping("/{id}")
@@ -61,7 +61,7 @@ public class DeveloperController {
     @PostMapping(value = "/{id}/cv", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public Developer televerserCv(@PathVariable Long id,
                                   @RequestParam("file") MultipartFile file) {
-        return developerService.enregistrerCv(id, file);
+        return authService.completerProfil(developerService.enregistrerCv(id, file));
     }
 
     // Télécharger / afficher le CV

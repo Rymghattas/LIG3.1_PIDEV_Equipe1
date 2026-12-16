@@ -1,0 +1,89 @@
+.formulaire {
+  gap: 20px;
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.section h2 {
+  margin: 0;
+  color: #24204f;
+}
+
+.emailInfo {
+  color: var(--gris);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.competencesSection {
+  display: grid;
+  gap: 12px;
+}
+
+.competencesSection h3 {
+  color: #39345c;
+  font-size: 16px;
+}
+
+.listeCompetences {
+  display: grid;
+  gap: 10px;
+}
+
+.competenceRow,
+.ajoutCompetence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.competenceRow input,
+.ajoutCompetence input {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font: inherit;
+}
+
+.cvActuel {
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.note {
+  color: var(--gris);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.annulerCv {
+  padding: 0;
+  border: 0;
+  color: var(--violet);
+  background: transparent;
+  font-weight: 700;
+}
+
+.formActions {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .competenceRow,
+  .ajoutCompetence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .competenceRow button,
+  .ajoutCompetence button {
+    justify-self: start;
+  }
+}
