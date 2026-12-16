@@ -20,14 +20,14 @@ function Register({ setUser }) {
             className={type === "DEVELOPPEUR" ? styles.selectionne : ""}
             onClick={() => setType("DEVELOPPEUR")}
           >
-            👩‍💻 Développeur
+             Développeur
           </button>
           <button
             type="button"
             className={type === "ORGANISATION" ? styles.selectionne : ""}
             onClick={() => setType("ORGANISATION")}
           >
-            🏢 Organisation
+            Organisation
           </button>
         </div>
 
