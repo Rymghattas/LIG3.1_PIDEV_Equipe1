@@ -79,3 +79,20 @@
   border-top: 1px solid #f0eef6;
   color: var(--gris);
 }
+
+.matchingDetails {
+  border-top: 1px solid #f0eef6;
+  padding-top: 12px;
+  color: var(--gris);
+}
+
+.matchingDetails summary {
+  cursor: pointer;
+  color: #087f8c;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.matchingDetails summary:hover {
+  color: #075e66;
+}

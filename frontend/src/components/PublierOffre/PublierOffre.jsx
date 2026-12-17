@@ -38,6 +38,13 @@ function PublierOffre({ user }) {
     if (Object.keys(nouvellesErreurs).length > 0) return;
 
     try {
+      const nomsSkills = [...new Set(
+        form.skills
+          .split(",")
+          .map((competence) => competence.trim())
+          .filter((competence) => competence !== "")
+      )];
+
       const offre = await api("/offers", "POST", {
         title: form.title.trim(),
         description: form.description.trim(),
@@ -45,12 +52,37 @@ function PublierOffre({ user }) {
         workMode: form.workMode,
         contractType: form.contractType,
         studyLevel: form.studyLevel,
-        skills: form.skills.split(",").map((s) => s.trim()).filter((s) => s !== ""),
         status: "PUBLIEE",
         organization: { idOrganization: user.idOrganization },
       });
 
-      setMesOffres([offre, ...mesOffres]);
+      if (nomsSkills.length > 0) {
+        const toutesLesSkills = await api("/skills");
+
+        for (const nomSkill of nomsSkills) {
+          let skill = toutesLesSkills.find(
+            (element) =>
+              element.name.trim().toLocaleLowerCase("fr") ===
+              nomSkill.toLocaleLowerCase("fr")
+          );
+
+          if (!skill) {
+            skill = await api("/skills", "POST", {
+              name: nomSkill,
+              category: "Compétence",
+            });
+            toutesLesSkills.push(skill);
+          }
+
+          await api("/offer-skills", "POST", {
+            offer: { idOffer: offre.idOffer },
+            skill: { idSkill: skill.idSkill },
+            isRequired: true,
+          });
+        }
+      }
+
+      setMesOffres([{ ...offre, skills: nomsSkills }, ...mesOffres]);
       setForm(formVide);
       setMessage("Votre offre a été publiée.");
     } catch (erreur) {

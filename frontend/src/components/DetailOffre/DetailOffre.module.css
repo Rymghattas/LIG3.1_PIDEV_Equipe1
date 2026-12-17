@@ -32,6 +32,26 @@
   line-height: 1.7;
 }
 
+.matchingPanel {
+  margin-bottom: 25px;
+  border-top: 4px solid #087f8c;
+}
+
+.matchingHeading {
+  margin-bottom: 16px;
+}
+
+.matchingHeading h2 {
+  color: var(--texte);
+  font-size: 22px;
+}
+
+.matchingHeading p {
+  margin-top: 5px;
+  color: var(--gris);
+  line-height: 1.5;
+}
+
 @media (max-width: 850px) {
   .contenu {
     grid-template-columns: 1fr;

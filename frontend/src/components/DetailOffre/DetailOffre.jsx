@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import { statuts } from "../Data/Listes";
 import styles from "./DetailOffre.module.css";
+import MatchingBadge from "../Matching/MatchingBadge";
+import MatchingDetails from "../Matching/MatchingDetails";
 
 function DetailOffre({ user }) {
   const { id } = useParams();
@@ -10,10 +12,29 @@ function DetailOffre({ user }) {
   const [candidature, setCandidature] = useState(null); // candidature déjà envoyée
   const [lettre, setLettre] = useState("");
   const [erreur, setErreur] = useState("");
+  const [matching, setMatching] = useState(undefined);
+  const [erreurMatching, setErreurMatching] = useState("");
+  const [competencesOffre, setCompetencesOffre] = useState([]);
 
   useEffect(() => {
+    setMatching(undefined);
+    setErreurMatching("");
+
     api("/offers/" + id)
       .then((donnees) => setOffre(donnees))
+      .catch((e) => setErreur(e.message));
+
+    api("/offer-skills")
+      .then((associations) =>
+        setCompetencesOffre(
+          associations
+            .filter((association) =>
+              association.offer?.idOffer === Number(id)
+            )
+            .map((association) => association.skill?.name)
+            .filter((skillName) => skillName)
+        )
+      )
       .catch((e) => setErreur(e.message));
 
     // Le développeur a-t-il déjà postulé à cette offre ?
@@ -21,6 +42,12 @@ function DetailOffre({ user }) {
       api("/applications/developer/" + user.idDeveloper)
         .then((liste) => setCandidature(liste.find((c) => c.offer.idOffer === Number(id)) || null))
         .catch(() => {});
+
+      api("/matching/developer/" + user.idDeveloper)
+        .then((resultats) =>
+          setMatching(resultats.find((resultat) => resultat.offerId === Number(id)) || null)
+        )
+        .catch((e) => setErreurMatching(e.message));
     }
   }, [id, user]);
 
@@ -70,9 +97,12 @@ function DetailOffre({ user }) {
 
           <h2>Compétences recherchées</h2>
           <div className="tags">
-            {(offre.skills || []).map((competence) => (
+            {competencesOffre.map((competence) => (
               <span className="tag" key={competence}>{competence}</span>
             ))}
+            {competencesOffre.length === 0 && (
+              <p className={styles.texte}>Aucune compétence recherchée renseignée.</p>
+            )}
           </div>
         </article>
 
@@ -115,6 +145,27 @@ function DetailOffre({ user }) {
           )}
         </aside>
       </div>
+
+      {user?.role === "DEVELOPPEUR" && (
+        <section className={`carte ${styles.matchingPanel}`}>
+          <div className={styles.matchingHeading}>
+            <h2>Votre compatibilité avec cette offre</h2>
+            <p>Analyse basée sur les compétences de votre profil et celles exigées par l'offre.</p>
+          </div>
+          {erreurMatching ? (
+            <p className="erreur">{erreurMatching}</p>
+          ) : matching === undefined ? (
+            <MatchingBadge result={null} />
+          ) : matching ? (
+            <>
+              <MatchingBadge result={matching} />
+              <MatchingDetails result={matching} />
+            </>
+          ) : (
+            <p className="vide">Aucun résultat de matching n'est disponible pour cette offre.</p>
+          )}
+        </section>
+      )}
     </div>
   );
 }
