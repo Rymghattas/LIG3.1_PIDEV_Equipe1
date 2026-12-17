@@ -71,7 +71,9 @@ function Login({ setUser }) {
         <p className="sous-titre-page" style={{ marginTop: 20, marginBottom: 0 }}>
           Pas encore de compte ? <Link to="/register" className="lien">Créer un compte</Link>
         </p>
-        
+        <p className="sous-titre-page" style={{ marginTop: 8, marginBottom: 0 }}>
+          <Link to="/admin/login" className="lien">Espace administrateur</Link>
+        </p>
       </div>
     </div>
   );
