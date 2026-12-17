@@ -1,6 +1,7 @@
 // Adresse du backend Spring Boot 
 export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/api";
-
+// ken fama VITE_API_URL fel fichier .env, ye5ouha
+// sinon (||) yesta3mel localhost:8080
 // Appel simple vers le backend.
 // api("/offers")                      -> GET
 // api("/offers", "POST", {...})       -> POST avec un corps JSON

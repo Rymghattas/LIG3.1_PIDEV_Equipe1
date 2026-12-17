@@ -4,26 +4,40 @@ import { api } from "../../api";
 import { statuts } from "../Data/Listes";
 import styles from "./DetailOffre.module.css";
 
-function DetailOffre({ user }) {
+/*usestat nestaamlouha wakt bech nkhazou l maaloumet ki tetbadel l page*/
+/*netaamlouha bech nafdhou code wakt l page tethal aw baadh l les donne ttbadel*/
+function DetailOffre({ user })
+/*user eli houwa l props ynajem ykoun dev ou org ou admin ou null idha mouch connecte*/
+ {
   const { id } = useParams();
+  /*useParams() tjib l maaloumet eli fi path ken l id=5 midhel */
   const [offre, setOffre] = useState(null);
   const [candidature, setCandidature] = useState(null); // candidature déjà envoyée
   const [lettre, setLettre] = useState("");
+  /*ken l utilisateur kteb twali l kima l jdid hey setlettre*/
   const [erreur, setErreur] = useState("");
 
   useEffect(() => {
-    api("/offers/" + id)
-      .then((donnees) => setOffre(donnees))
-      .catch((e) => setErreur(e.message));
+    api("/offers/" + id)/*tetsel bel backend*/
+      .then((donnees) => setOffre(donnees))/* cv l backend rajaa*/
+      .catch((e) => setErreur(e.message));/*ken fama ghalta */
 
     // Le développeur a-t-il déjà postulé à cette offre ?
-    if (user?.role === "DEVELOPPEUR") {
-      api("/applications/developer/" + user.idDeveloper)
+    if (user?.role === "DEVELOPPEUR") {/*estce que l utilisateur dawrou (role) dev*/
+      api("/applications/developer/" + user.idDeveloper)/*notlbou l id mte3ou*/
         .then((liste) => setCandidature(liste.find((c) => c.offer.idOffer === Number(id)) || null))
-        .catch(() => {});
-    }
-  }, [id, user]);
+        /*- find() تلوّج على candidature معيّنة داخل القائمة.
+          - c تمثّل candidature واحدة.
+          - c.offer.idOffer هو ID متاع الـ offre اللي ترشّحلها.
+          - Number(id) تحوّل الـ ID من نصّ إلى عدد.*/
 
+          /*trajaa null ken mouch mkadem aaliha */
+        .catch(() => {});/*erreur backend*/
+    }
+  }, [id, user]);/*hedhi l useeffect yaany yaawed yekhdem ki ybadel 
+   id aw l user*/
+
+   /*hedh tetnafedh ki nenzlou aal postuler*/
   async function postuler(e) {
     e.preventDefault();
 
@@ -31,6 +45,10 @@ function DetailOffre({ user }) {
       setErreur("Veuillez écrire votre lettre de motivation.");
       return;
     }
+
+    /*evvoeyer l condidature lel backend w nestaamlou l 
+    POST bech nzidou bel BD*/
+    /*await maaneha nestanew l bakend yjewbna */
 
     try {
       const nouvelle = await api("/applications", "POST", {
@@ -40,14 +58,15 @@ function DetailOffre({ user }) {
         status: "EN_ATTENTE",
       });
       setCandidature(nouvelle);
-      setErreur("");
+      setErreur("");/*nfarghou l les error*/
     } catch (err) {
-      setErreur(err.message);
+      setErreur(err.message);/*nwariw l error eli jetna mel backend*/
     }
   }
 
   if (!offre) {
     return <p className="page vide">{erreur || "Chargement de l'offre..."}</p>;
+    /*idha l maaloumet mezelt ma jetech mel backend*/
   }
 
   return (
@@ -70,6 +89,7 @@ function DetailOffre({ user }) {
 
           <h2>Compétences recherchées</h2>
           <div className="tags">
+            /*idha l skills fergha wala undediend nestaamlou liste fergha bech map trajaadh error*/
             {(offre.skills || []).map((competence) => (
               <span className="tag" key={competence}>{competence}</span>
             ))}
@@ -78,7 +98,7 @@ function DetailOffre({ user }) {
 
         <aside className="carte">
           <h2>Cette opportunité vous intéresse ?</h2>
-
+          /*idha l utilisateur mouch de type dev*/
           {user?.role !== "DEVELOPPEUR" && (
             <p className={styles.texte}>
               {user
@@ -88,6 +108,11 @@ function DetailOffre({ user }) {
             </p>
           )}
 
+
+          /*hne aana zouz chourout */
+          /*1 iedha l utlisateur dev*/
+          /*2 idha ma ykounetch aandou candicateurre kbal fi nafes l aardh*/
+          /*idhan zouz shah  yafichi l formulaire*/
           {user?.role === "DEVELOPPEUR" && !candidature && (
             <form className="formulaire" onSubmit={postuler}>
               <label>

@@ -2,67 +2,69 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import Champ from "../Champ/Champ";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
-
+/*page fiha organisation tpublié offre, tchouf el offres mte3ha w tfasakhhom.*/
 const formVide = {
   title: "", city: "", workMode: "", contractType: "", studyLevel: "", skills: "", description: "",
 };
 
-function PublierOffre({ user }) {
-  const [form, setForm] = useState(formVide);
-  const [erreurs, setErreurs] = useState({});
-  const [message, setMessage] = useState("");
-  const [mesOffres, setMesOffres] = useState([]);
+function PublierOffre({ user }) {                // el component, ye5ou el user el connecté
+  const [form, setForm] = useState(formVide);    // valeurs mta3 el formulaire
+  const [erreurs, setErreurs] = useState({});    // erreurs mta3 validation
+  const [message, setMessage] = useState("");    // message lel user
+  const [mesOffres, setMesOffres] = useState([]); // liste mta3 offres, fergha fel bidaya
 
   // Offres déjà publiées par cette organisation
-  useEffect(() => {
-    api("/offers/organization/" + user.idOrganization)
-      .then((donnees) => setMesOffres(donnees))
-      .catch((e) => setMessage(e.message));
-  }, [user]);
+    useEffect(() => {                                   // tekhdem ki tet7all el page
+    api("/offers/organization/" + user.idOrganization) // notlbou offres mta3 el organisation
+      .then((donnees) => setMesOffres(donnees))        // ken nej7et, n7otouhom fel state
+      .catch((e) => setMessage(e.message));            // ken fchlet, nwarriw el erreur
+  }, [user]);                                          // t3awed ken user tbaddel
 
   function changer(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
+  /*Tkhalli el champs lkol kima homa (...form) w tbaddel ken el champ eli tekteb fih.*/
 
-  async function publier(e) {
-    e.preventDefault();
+    async function publier(e) {          // async khater fiha await
+    e.preventDefault();                // nmen3ou el page tet7all men jdid
 
-    const nouvellesErreurs = {};
-    if (form.title.trim().length < 3) nouvellesErreurs.title = "Le titre est obligatoire.";
-    if (form.city === "") nouvellesErreurs.city = "Choisissez une ville.";
-    if (form.workMode === "") nouvellesErreurs.workMode = "Choisissez un mode de travail.";
-    if (form.contractType === "") nouvellesErreurs.contractType = "Choisissez un type de contrat.";
-    if (form.studyLevel === "") nouvellesErreurs.studyLevel = "Choisissez un niveau.";
-    if (form.description.trim().length < 20) nouvellesErreurs.description = "Au moins 20 caractères.";
-    setErreurs(nouvellesErreurs);
-    if (Object.keys(nouvellesErreurs).length > 0) return;
-
-    try {
-      const offre = await api("/offers", "POST", {
-        title: form.title.trim(),
-        description: form.description.trim(),
-        city: form.city,
-        workMode: form.workMode,
-        contractType: form.contractType,
-        studyLevel: form.studyLevel,
-        skills: form.skills.split(",").map((s) => s.trim()).filter((s) => s !== ""),
-        status: "PUBLIEE",
-        organization: { idOrganization: user.idOrganization },
+    const nouvellesErreurs = {};       // objet fergh lel erreurs
+    if (form.title.trim().length < 3) nouvellesErreurs.title = "Le titre est obligatoire."; // trim tna7i el espaces
+    if (form.city === "") nouvellesErreurs.city = "Choisissez une ville.";                  // ma5tarch ville
+    if (form.workMode === "") nouvellesErreurs.workMode = "Choisissez un mode de travail."; // ma5tarch mode
+    if (form.contractType === "") nouvellesErreurs.contractType = "Choisissez un type de contrat."; // ma5tarch contrat
+    if (form.studyLevel === "") nouvellesErreurs.studyLevel = "Choisissez un niveau.";      // ma5tarch niveau
+    if (form.description.trim().length < 20) nouvellesErreurs.description = "Au moins 20 caractères."; // description 9sira
+    setErreurs(nouvellesErreurs);                              // nwarriw el erreurs
+    if (Object.keys(nouvellesErreurs).length > 0) return;      // ken fama erreur, nwa9fou
+    
+    /*njarbou l envoi lel backend*/
+        try {                                              // njarrbou
+      const offre = await api("/offers", "POST", {     // neb3thou el offre w nestannaw el rad
+        title: form.title.trim(),                      // titre
+        description: form.description.trim(),          // description
+        city: form.city,                               // ville
+        workMode: form.workMode,                       // mode de travail
+        contractType: form.contractType,               // type de contrat
+        studyLevel: form.studyLevel,                   // niveau
+        skills: form.skills.split(",").map((s) => s.trim()).filter((s) => s !== ""), // texte -> tableau, bla cases fergha
+        status: "PUBLIEE",                             // statut: publiée
+        organization: { idOrganization: user.idOrganization }, // chkoun publiaha
       });
 
-      setMesOffres([offre, ...mesOffres]);
-      setForm(formVide);
+      setMesOffres([offre, ...mesOffres]);   // el offre el jdida fi awel el liste
+      setForm(formVide);                     // nfarghou el formulaire
       setMessage("Votre offre a été publiée.");
-    } catch (erreur) {
+    } catch (erreur) {                       // ken saret mochkla
       setMessage(erreur.message);
     }
   }
 
-  async function supprimer(offre) {
-    setMessage("");
+    async function supprimer(offre) {                    // te5ou el offre eli bech titfasa5
+    setMessage("");                                    // nfas5ou el message el 9dim
     try {
-      await api("/offers/" + offre.idOffer, "DELETE");
-      setMesOffres(mesOffres.filter((o) => o.idOffer !== offre.idOffer));
+      await api("/offers/" + offre.idOffer, "DELETE"); // nfas5ouha men el backend
+      setMesOffres(mesOffres.filter((o) => o.idOffer !== offre.idOffer)); // nkhalliw el offres lo5rin
       setMessage("L'offre a été supprimée.");
     } catch (erreur) {
       setMessage(erreur.message);
