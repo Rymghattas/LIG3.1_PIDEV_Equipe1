@@ -96,3 +96,7 @@
 .matchingDetails summary:hover {
   color: #075e66;
 }
+
+.badgeLigne {
+  margin-bottom: 8px;
+}

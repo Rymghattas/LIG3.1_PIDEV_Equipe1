@@ -86,7 +86,9 @@ function DetailOffre({ user }) {
           <span className={styles.organisation}>
             <Link to={"/organisations/" + offre.organization.idOrganization}>{offre.organization.name}</Link>
           </span>
-          <h1>{offre.title}</h1>
+          <h1>
+            {offre.title} {offre.urgent && <span className="badge-urgent">Urgent</span>}
+          </h1>
 
           <p className={styles.infos}>
             📍 {offre.city} · 💼 {offre.contractType} · 🏠 {offre.workMode} · 🎓 {offre.studyLevel}
