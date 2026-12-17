@@ -1,4 +1,3 @@
-
 package com.devondeck.service;
 
 import java.util.List;
@@ -21,13 +20,16 @@ public class ApplicationService {
 
     private final DeveloperRepository developerRepository;
     private final OfferRepository offerRepository;
+    private final NotificationService notificationService;
 
     public ApplicationService(ApplicationRepository applicationRepository,
                               DeveloperRepository developerRepository,
-                              OfferRepository offerRepository) {
+                              OfferRepository offerRepository,
+                              NotificationService notificationService) {
         this.applicationRepository = applicationRepository;
         this.developerRepository = developerRepository;
         this.offerRepository = offerRepository;
+        this.notificationService = notificationService;
     }
 
     public Application ajouterApplication(Application application) {
@@ -52,7 +54,16 @@ public class ApplicationService {
         application.setIdApplication(null);
         application.setDeveloper(developer);
         application.setOffer(offer);
-        return applicationRepository.save(application);
+        Application saved = applicationRepository.save(application);
+
+        // Notification à l'ORGANISATION qui a publié l'offre
+        notificationService.creer(
+                offer.getOrganization().getUser().getIdUser(),
+                "NOUVELLE_CANDIDATURE",
+                developer.getFullName() + " a postulé à votre offre : " + offer.getTitle()
+        );
+
+        return saved;
     }
 
     public List<Application> afficherApplications() {
@@ -75,14 +86,40 @@ public class ApplicationService {
     public Application modifierApplication(Long id, Application nouvelleApplication) {
         Application application = afficherApplication(id);
 
+        String ancienStatut = application.getStatus();
+
         application.setCoverLetter(nouvelleApplication.getCoverLetter());
         application.setStatus(nouvelleApplication.getStatus());
 
-        return applicationRepository.save(application);
+        Application saved = applicationRepository.save(application);
+
+        // Notification au DÉVELOPPEUR seulement si le statut a changé
+        String nouveauStatut = saved.getStatus();
+        boolean change = nouveauStatut != null && !nouveauStatut.equals(ancienStatut);
+
+        if (change) {
+            Long idUserDeveloper = saved.getDeveloper().getUser().getIdUser();
+            String titreOffre = saved.getOffer().getTitle();
+
+            if (nouveauStatut.equalsIgnoreCase("ACCEPTEE")) {
+                notificationService.creer(
+                        idUserDeveloper,
+                        "CANDIDATURE_ACCEPTEE",
+                        "Votre candidature pour « " + titreOffre + " » a été acceptée."
+                );
+            } else if (nouveauStatut.equalsIgnoreCase("REFUSEE")) {
+                notificationService.creer(
+                        idUserDeveloper,
+                        "CANDIDATURE_REFUSEE",
+                        "Votre candidature pour « " + titreOffre + " » a été refusée."
+                );
+            }
+        }
+
+        return saved;
     }
 
     public void supprimerApplication(Long id) {
         applicationRepository.deleteById(id);
     }
 }
-
