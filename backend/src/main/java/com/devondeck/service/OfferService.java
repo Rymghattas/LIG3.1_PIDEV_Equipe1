@@ -77,6 +77,7 @@ public class OfferService {
         offerRepository.deleteById(id);
     }
 
+
     public Offer changerUrgence(Long id, boolean urgent) {
         Offer offer = afficherOffer(id);
         offer.setUrgent(urgent);

@@ -1,6 +1,6 @@
 
 package com.devondeck.controller;
-
+import java.util.Map;
 import java.util.List;
 
 import java.security.Principal;
@@ -16,7 +16,6 @@ import com.devondeck.entity.User;
 import com.devondeck.repository.OrganizationRepository;
 import com.devondeck.repository.UserRepository;
 import com.devondeck.service.OfferService;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/offers")
@@ -95,6 +94,7 @@ public class OfferController {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Utilisateur authentifié introuvable."));
     }
+
     @PutMapping("/{id}/urgent")
     public Offer changerUrgence(@PathVariable Long id,
                                 @RequestBody Map<String, Boolean> corps,
