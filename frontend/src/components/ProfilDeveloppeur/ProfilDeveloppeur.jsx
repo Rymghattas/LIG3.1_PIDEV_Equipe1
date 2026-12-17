@@ -95,6 +95,12 @@ function ProfilDeveloppeur({ user }) {
           )}
         </div>
       </div>
+
+      {user && user.idDeveloper === dev.idDeveloper && (
+        <Link to="/modifier-developer" className="btn" style={{ marginTop: 20 }}>
+          Modifier mon profil
+        </Link>
+      )}
     </div>
   );
 }

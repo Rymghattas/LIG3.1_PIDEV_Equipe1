@@ -3,9 +3,11 @@ import { api } from "../../api";
 import Offre from "../Offre/Offre";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
 
-function Offres() {
+function Offres({ user }) {
   const [offres, setOffres] = useState([]);
+  const [matching, setMatching] = useState({});
   const [chargement, setChargement] = useState(true);
+  const [chargementMatching, setChargementMatching] = useState(false);
   const [erreur, setErreur] = useState("");
 
   // Filtres
@@ -17,11 +19,51 @@ function Offres() {
 
   // Chargement des offres depuis le backend
   useEffect(() => {
-    api("/offers")
-      .then((donnees) => setOffres(donnees))
-      .catch((e) => setErreur(e.message))
-      .finally(() => setChargement(false));
-  }, []);
+    async function chargerOffres() {
+      try {
+        const donnees = await api("/offers");
+        const associations = await api("/offer-skills");
+        const competencesParOffre = {};
+
+        associations.forEach((association) => {
+          const offerId = association.offer?.idOffer;
+          const skillName = association.skill?.name;
+          if (!offerId || !skillName) return;
+          if (!competencesParOffre[offerId]) competencesParOffre[offerId] = [];
+          if (!competencesParOffre[offerId].includes(skillName)) {
+            competencesParOffre[offerId].push(skillName);
+          }
+        });
+
+        setOffres(donnees.map((offre) => ({
+          ...offre,
+          skills: competencesParOffre[offre.idOffer] || [],
+        })));
+
+        if (user?.role === "DEVELOPPEUR" && user.idDeveloper) {
+          setChargementMatching(true);
+          try {
+            const resultats = await api(
+              "/matching/developer/" + user.idDeveloper
+            );
+            setMatching(Object.fromEntries(
+              resultats.map((resultat) => [resultat.offerId, resultat])
+            ));
+          } catch (e) {
+            setErreur(e.message);
+          } finally {
+            setChargementMatching(false);
+          }
+        }
+      } catch (e) {
+        setErreur(e.message);
+      } finally {
+        setChargement(false);
+      }
+    }
+
+    chargerOffres();
+  }, [user]);
 
   // Offres qui correspondent aux filtres
   const resultats = offres.filter((offre) => {
@@ -80,7 +122,12 @@ function Offres() {
 
       <div className="grille">
         {resultats.map((offre) => (
-          <Offre key={offre.idOffer} offre={offre} />
+          <Offre
+            key={offre.idOffer}
+            offre={offre}
+            matching={matching[offre.idOffer]}
+            chargementMatching={chargementMatching}
+          />
         ))}
       </div>
 

@@ -7,7 +7,10 @@ export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/ap
 // api("/offers", "POST", {...})       -> POST avec un corps JSON
 
 export async function api(chemin, methode = "GET", donnees) {
-  const options = { method: methode };
+  const options = {
+    method: methode,
+    credentials: "include",
+  };
 
   if (donnees instanceof FormData) {
     options.body = donnees;

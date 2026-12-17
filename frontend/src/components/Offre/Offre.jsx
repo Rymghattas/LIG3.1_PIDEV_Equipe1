@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import styles from "./Offre.module.css";
 import briefcase from "../../assets/icons/briefcase.svg";
 import pin from "../../assets/icons/pin.svg";
+import MatchingBadge from "../Matching/MatchingBadge";
+import MatchingDetails from "../Matching/MatchingDetails";
 
-function Offre({ offre }) {
+function Offre({ offre, matching, chargementMatching }) {
   const [favori, setFavori] = useState(false);
 
   return (
@@ -43,6 +45,18 @@ function Offre({ offre }) {
           <span className="tag" key={competence}>{competence}</span>
         ))}
       </div>
+
+      {chargementMatching ? (
+        <MatchingBadge result={null} />
+      ) : matching ? (
+        <>
+          <MatchingBadge result={matching} />
+          <details className={styles.matchingDetails}>
+            <summary>Voir le matching</summary>
+            <MatchingDetails result={matching} />
+          </details>
+        </>
+      ) : null}
 
       <div className={styles.bas}>
         <small>

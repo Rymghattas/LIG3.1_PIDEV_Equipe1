@@ -37,23 +37,58 @@ function PublierOffre({ user }) {                // el component, ye5ou el user 
     if (form.description.trim().length < 20) nouvellesErreurs.description = "Au moins 20 caractères."; // description 9sira
     setErreurs(nouvellesErreurs);                              // nwarriw el erreurs
     if (Object.keys(nouvellesErreurs).length > 0) return;      // ken fama erreur, nwa9fou
-    
+
     /*njarbou l envoi lel backend*/
-        try {                                              // njarrbou
-      const offre = await api("/offers", "POST", {     // neb3thou el offre w nestannaw el rad
-        title: form.title.trim(),                      // titre
-        description: form.description.trim(),          // description
-        city: form.city,                               // ville
-        workMode: form.workMode,                       // mode de travail
-        contractType: form.contractType,               // type de contrat
-        studyLevel: form.studyLevel,                   // niveau
-        skills: form.skills.split(",").map((s) => s.trim()).filter((s) => s !== ""), // texte -> tableau, bla cases fergha
-        status: "PUBLIEE",                             // statut: publiée
-        organization: { idOrganization: user.idOrganization }, // chkoun publiaha
+    try {
+      // texte "React, SQL" -> tableau de noms, bla doublons w bla cases fergha
+      const nomsSkills = [...new Set(
+        form.skills
+          .split(",")
+          .map((competence) => competence.trim())
+          .filter((competence) => competence !== "")
+      )];
+
+      // 1) nesna3ou el offre
+      const offre = await api("/offers", "POST", {
+        title: form.title.trim(),
+        description: form.description.trim(),
+        city: form.city,
+        workMode: form.workMode,
+        contractType: form.contractType,
+        studyLevel: form.studyLevel,
+        status: "PUBLIEE",
+        organization: { idOrganization: user.idOrganization },
       });
 
-      setMesOffres([offre, ...mesOffres]);   // el offre el jdida fi awel el liste
-      setForm(formVide);                     // nfarghou el formulaire
+      // 2) kol compétence: ken mawjouda nesta3mlouha, sinon nécriouha, w nrabtouha bel offre
+      if (nomsSkills.length > 0) {
+        const toutesLesSkills = await api("/skills");
+
+        for (const nomSkill of nomsSkills) {
+          let skill = toutesLesSkills.find(
+            (element) =>
+              element.name.trim().toLocaleLowerCase("fr") ===
+              nomSkill.toLocaleLowerCase("fr")
+          );
+
+          if (!skill) {
+            skill = await api("/skills", "POST", {
+              name: nomSkill,
+              category: "Compétence",
+            });
+            toutesLesSkills.push(skill);
+          }
+
+          await api("/offer-skills", "POST", {
+            offer: { idOffer: offre.idOffer },
+            skill: { idSkill: skill.idSkill },
+            isRequired: true,
+          });
+        }
+      }
+
+      setMesOffres([{ ...offre, skills: nomsSkills }, ...mesOffres]); // el offre el jdida fi awel el liste
+      setForm(formVide);                                              // nfarghou el formulaire
       setMessage("Votre offre a été publiée.");
     } catch (erreur) {                       // ken saret mochkla
       setMessage(erreur.message);

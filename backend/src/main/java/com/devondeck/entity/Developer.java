@@ -29,8 +29,7 @@ public class Developer implements Serializable {
     private String linkedin;
     private String github;
 
-    // ---- Champs du formulaire React qui ne sont PAS des colonnes de developers ----
-    // (@Transient = ignorés par la base, utilisés seulement pour l'inscription / l'affichage)
+    // ---- Champs React transitoires : reçus ou reconstruits pour les formulaires et l'affichage ----
     @Transient
     private String email;               // enregistré dans la table users
 

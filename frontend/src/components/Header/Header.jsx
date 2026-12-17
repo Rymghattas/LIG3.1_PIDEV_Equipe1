@@ -70,7 +70,10 @@ function Header({ user, setUser }) {
       {user ? (
         <button className={style.bouton} onClick={deconnexion}>Se déconnecter</button>
       ) : (
-        <Link to="/register" className={style.bouton}>Créer un compte</Link>
+        <div className={style.actions}>
+          <Link to="/login" className={style.boutonSecondaire}>Se connecter</Link>
+          <Link to="/register" className={style.bouton}>Créer un compte</Link>
+        </div>
       )}
     </header>
   );

@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import { statuts } from "../Data/Listes";
 import styles from "./DetailOffre.module.css";
+import MatchingBadge from "../Matching/MatchingBadge";
+import MatchingDetails from "../Matching/MatchingDetails";
 
 /*usestat nestaamlouha wakt bech nkhazou l maaloumet ki tetbadel l page*/
 /*netaamlouha bech nafdhou code wakt l page tethal aw baadh l les donne ttbadel*/
@@ -16,26 +18,45 @@ function DetailOffre({ user })
   const [lettre, setLettre] = useState("");
   /*ken l utilisateur kteb twali l kima l jdid hey setlettre*/
   const [erreur, setErreur] = useState("");
+  const [matching, setMatching] = useState(undefined);
+  const [erreurMatching, setErreurMatching] = useState("");
+  const [competencesOffre, setCompetencesOffre] = useState([]);
 
   useEffect(() => {
-    api("/offers/" + id)/*tetsel bel backend*/
-      .then((donnees) => setOffre(donnees))/* cv l backend rajaa*/
-      .catch((e) => setErreur(e.message));/*ken fama ghalta */
+    setMatching(undefined);
+    setErreurMatching("");
+
+    api("/offers/" + id) /*tetsel bel backend*/
+      .then((donnees) => setOffre(donnees)) /* cv l backend rajaa*/
+      .catch((e) => setErreur(e.message)); /*ken fama ghalta */
+
+    api("/offer-skills")
+      .then((associations) =>
+        setCompetencesOffre(
+          associations
+            .filter((association) =>
+              association.offer?.idOffer === Number(id)
+            )
+            .map((association) => association.skill?.name)
+            .filter((skillName) => skillName)
+        )
+      )
+      .catch((e) => setErreur(e.message));
 
     // Le développeur a-t-il déjà postulé à cette offre ?
     if (user?.role === "DEVELOPPEUR") {/*estce que l utilisateur dawrou (role) dev*/
       api("/applications/developer/" + user.idDeveloper)/*notlbou l id mte3ou*/
         .then((liste) => setCandidature(liste.find((c) => c.offer.idOffer === Number(id)) || null))
-        /*- find() تلوّج على candidature معيّنة داخل القائمة.
-          - c تمثّل candidature واحدة.
-          - c.offer.idOffer هو ID متاع الـ offre اللي ترشّحلها.
-          - Number(id) تحوّل الـ ID من نصّ إلى عدد.*/
+        /*find() tlawwej 3la candidature mou3ayna fel liste, trajaa null ken mouch mawjouda*/
+        .catch(() => {});
 
-          /*trajaa null ken mouch mkadem aaliha */
-        .catch(() => {});/*erreur backend*/
+      api("/matching/developer/" + user.idDeveloper)
+        .then((resultats) =>
+          setMatching(resultats.find((resultat) => resultat.offerId === Number(id)) || null)
+        )
+        .catch((e) => setErreurMatching(e.message));
     }
-  }, [id, user]);/*hedhi l useeffect yaany yaawed yekhdem ki ybadel 
-   id aw l user*/
+  }, [id, user]);/*yaawed yekhdem ki ybadel id aw l user*/
 
    /*hedh tetnafedh ki nenzlou aal postuler*/
   async function postuler(e) {
@@ -89,16 +110,18 @@ function DetailOffre({ user })
 
           <h2>Compétences recherchées</h2>
           <div className="tags">
-            /*idha l skills fergha wala undediend nestaamlou liste fergha bech map trajaadh error*/
-            {(offre.skills || []).map((competence) => (
+            {competencesOffre.map((competence) => (
               <span className="tag" key={competence}>{competence}</span>
             ))}
+            {competencesOffre.length === 0 && (
+              <p className={styles.texte}>Aucune compétence recherchée renseignée.</p>
+            )}
           </div>
         </article>
 
         <aside className="carte">
           <h2>Cette opportunité vous intéresse ?</h2>
-          /*idha l utilisateur mouch de type dev*/
+          {/*idha l utilisateur mouch de type dev*/}
           {user?.role !== "DEVELOPPEUR" && (
             <p className={styles.texte}>
               {user
@@ -108,11 +131,7 @@ function DetailOffre({ user })
             </p>
           )}
 
-
-          /*hne aana zouz chourout */
-          /*1 iedha l utlisateur dev*/
-          /*2 idha ma ykounetch aandou candicateurre kbal fi nafes l aardh*/
-          /*idhan zouz shah  yafichi l formulaire*/
+          {/*zouz chourout: 1) l utilisateur dev, 2) ma aandouch candidature déjà*/}
           {user?.role === "DEVELOPPEUR" && !candidature && (
             <form className="formulaire" onSubmit={postuler}>
               <label>
@@ -140,6 +159,27 @@ function DetailOffre({ user })
           )}
         </aside>
       </div>
+
+      {user?.role === "DEVELOPPEUR" && (
+        <section className={`carte ${styles.matchingPanel}`}>
+          <div className={styles.matchingHeading}>
+            <h2>Votre compatibilité avec cette offre</h2>
+            <p>Analyse basée sur les compétences de votre profil et celles exigées par l'offre.</p>
+          </div>
+          {erreurMatching ? (
+            <p className="erreur">{erreurMatching}</p>
+          ) : matching === undefined ? (
+            <MatchingBadge result={null} />
+          ) : matching ? (
+            <>
+              <MatchingBadge result={matching} />
+              <MatchingDetails result={matching} />
+            </>
+          ) : (
+            <p className="vide">Aucun résultat de matching n'est disponible pour cette offre.</p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

@@ -9,4 +9,6 @@ import java.util.List;
 public interface ExperienceRepository extends JpaRepository<Experience, Long> {
 
     List<Experience> findByDeveloper_IdDeveloper(Long idDeveloper);
+
+    List<Experience> findByDeveloper_IdDeveloperOrderByIdAsc(Long idDeveloper);
 }
