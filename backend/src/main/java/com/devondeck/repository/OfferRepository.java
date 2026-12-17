@@ -8,6 +8,7 @@ import java.util.List;
 public interface OfferRepository extends JpaRepository<Offer, Long>{
 
     List<Offer> findByOrganization_IdOrganization(Long idOrganization);
+    List<Offer> findAllByOrderByUrgentDescPublicationDateDesc();
 
 
 }
