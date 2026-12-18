@@ -94,6 +94,12 @@ public class EvaluationController {
         return evaluationService.afficherEvaluationsEnAttente();
     }
 
+    // Afficher toutes les évaluations publiées (ADMIN)
+    @GetMapping("/admin/approved")
+    public List<Evaluation> afficherEvaluationsApprouveesAdmin() {
+        return evaluationService.afficherEvaluationsApprouveesAdmin();
+    }
+
     // Approuver une évaluation (ADMIN)
     @PutMapping("/admin/{id}/approve")
     public Evaluation approuverEvaluation(@PathVariable Long id) {
