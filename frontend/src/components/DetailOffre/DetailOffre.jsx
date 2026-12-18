@@ -6,27 +6,21 @@ import styles from "./DetailOffre.module.css";
 import MatchingBadge from "../Matching/MatchingBadge";
 import MatchingDetails from "../Matching/MatchingDetails";
 
-<<<<<<< HEAD
 /*usestat nestaamlouha wakt bech nkhazou l maaloumet ki tetbadel l page*/
 /*netaamlouha bech nafdhou code wakt l page tethal aw baadh l les donne ttbadel*/
 function DetailOffre({ user })
 /*user eli houwa l props ynajem ykoun dev ou org ou admin ou null idha mouch connecte*/
  {
-=======
 const TAILLE_MAX_LETTRE = 5 * 1024 * 1024;
-
+ }
 function DetailOffre({ user }) {
->>>>>>> af41cfd4be49ec52570255b71138213486d818e9
   const { id } = useParams();
   /*useParams() tjib l maaloumet eli fi path ken l id=5 midhel */
   const [offre, setOffre] = useState(null);
   const [candidature, setCandidature] = useState(null); // candidature déjà envoyée
-<<<<<<< HEAD
   const [lettre, setLettre] = useState("");
   /*ken l utilisateur kteb twali l kima l jdid hey setlettre*/
-=======
   const [fichierLettre, setFichierLettre] = useState(null);
->>>>>>> af41cfd4be49ec52570255b71138213486d818e9
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
   const [matching, setMatching] = useState(undefined);
@@ -70,15 +64,12 @@ function DetailOffre({ user }) {
     }
   }, [id, user]);/*yaawed yekhdem ki ybadel id aw l user*/
 
-<<<<<<< HEAD
    /*hedh tetnafedh ki nenzlou aal postuler*/
   async function postuler(e) {
     e.preventDefault();
-=======
   function selectionnerLettre(e) {
     const fichier = e.target.files?.[0];
     if (!fichier) return;
->>>>>>> af41cfd4be49ec52570255b71138213486d818e9
 
     setErreur("");
     const estPdf = fichier.name.toLowerCase().endsWith(".pdf");
@@ -101,12 +92,10 @@ function DetailOffre({ user }) {
       return;
     }
 
-<<<<<<< HEAD
     /*evvoeyer l condidature lel backend w nestaamlou l 
     POST bech nzidou bel BD*/
     /*await maaneha nestanew l bakend yjewbna */
 
-=======
     setFichierLettre(fichier);
   }
 
@@ -126,7 +115,6 @@ function DetailOffre({ user }) {
 
     setErreur("");
     setEnvoi(true);
->>>>>>> af41cfd4be49ec52570255b71138213486d818e9
     try {
       const donnees = new FormData();
       donnees.append("developerId", String(user.idDeveloper));
@@ -137,13 +125,10 @@ function DetailOffre({ user }) {
       setCandidature(nouvelle);
       setErreur("");/*nfarghou l les error*/
     } catch (err) {
-<<<<<<< HEAD
       setErreur(err.message);/*nwariw l error eli jetna mel backend*/
-=======
       setErreur(err.message);
     } finally {
       setEnvoi(false);
->>>>>>> af41cfd4be49ec52570255b71138213486d818e9
     }
   }
 
@@ -151,6 +136,7 @@ function DetailOffre({ user }) {
     return <p className="page vide">{erreur || "Chargement de l'offre..."}</p>;
     /*idha l maaloumet mezelt ma jetech mel backend*/
   }
+}
 
   return (
     <div className="page">
