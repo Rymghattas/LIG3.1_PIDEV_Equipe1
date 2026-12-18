@@ -32,6 +32,10 @@ public class SecurityConfig {
         http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
+
+                // Sauvegarde du contexte d'authentification dans la session
+                .securityContext(context -> context.requireExplicitSave(false))
+
                 .authorizeHttpRequests(auth -> auth
 
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
