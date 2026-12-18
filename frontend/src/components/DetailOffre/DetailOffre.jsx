@@ -8,11 +8,9 @@ import MatchingDetails from "../Matching/MatchingDetails";
 
 /*usestat nestaamlouha wakt bech nkhazou l maaloumet ki tetbadel l page*/
 /*netaamlouha bech nafdhou code wakt l page tethal aw baadh l les donne ttbadel*/
-function DetailOffre({ user })
-/*user eli houwa l props ynajem ykoun dev ou org ou admin ou null idha mouch connecte*/
- {
+
 const TAILLE_MAX_LETTRE = 5 * 1024 * 1024;
- }
+ 
 function DetailOffre({ user }) {
   const { id } = useParams();
   /*useParams() tjib l maaloumet eli fi path ken l id=5 midhel */
