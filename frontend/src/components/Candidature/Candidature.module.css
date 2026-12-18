@@ -43,26 +43,46 @@
 
 .compatibilite {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 12px;
   width: fit-content;
-  padding: 8px 12px;
-  border: 1px solid #ded7f8;
-  border-radius: 10px;
+  padding: 7px 9px 7px 13px;
+  border: 1px solid #dcd3ff;
+  border-radius: 12px;
   color: #55419d;
-  background: #f0edff;
+  background: linear-gradient(135deg, #f8f6ff, #eeebff);
+  box-shadow: 0 2px 8px rgb(85 65 157 / 10%);
   font-size: 13px;
 }
 
+.compatibilite span {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .compatibilite strong {
+  display: inline-flex;
+  min-width: 46px;
+  justify-content: center;
+  padding: 4px 8px;
+  border: 1px solid #e4defb;
+  border-radius: 8px;
+  color: #5d2bd2;
+  background: #fff;
   font-size: 14px;
+  font-weight: 800;
 }
 
 .compatibiliteIndisponible {
   border-color: #e5e2f1;
   color: #6b6c85;
   background: #f4f3f8;
+  box-shadow: 0 2px 8px rgb(107 108 133 / 8%);
+}
+
+.compatibiliteIndisponible strong {
+  border-color: #e5e2f1;
+  color: #6b6c85;
 }
 
 .lettre {
