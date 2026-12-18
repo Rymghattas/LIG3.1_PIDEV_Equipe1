@@ -12,3 +12,7 @@ public interface OfferRepository extends JpaRepository<Offer, Long>{
 
 
 }
+List<Offer> findByOrganization_IdOrganizationAndStatus(
+        Long idOrganization, String status);
+List<Offer> findByOrganization_IdOrganizationAndStatus(
+        Long idOrganization, String status);
