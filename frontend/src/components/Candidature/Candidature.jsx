@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./Candidature.module.css";
 import { statuts } from "../Data/Listes";
+import { API_URL } from "../../api";
 
 function Candidature({ candidature, onChangerStatut }) {
   const developpeur = candidature.developer;
@@ -35,10 +36,23 @@ function Candidature({ candidature, onChangerStatut }) {
       </div>
 
       <div className={styles.bas}>
-        <details className={styles.lettre}>
-          <summary>Lire la lettre de motivation</summary>
-          <p>{candidature.coverLetter || "Aucune lettre de motivation."}</p>
-        </details>
+        {candidature.hasCoverLetterPdf ? (
+          <a
+            className="btn btn-petit btn-secondaire"
+            href={`${API_URL}/applications/${candidature.idApplication}/cover-letter`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consulter la lettre de motivation
+          </a>
+        ) : candidature.coverLetter ? (
+          <details className={styles.lettre}>
+            <summary>Lire la lettre de motivation</summary>
+            <p>{candidature.coverLetter}</p>
+          </details>
+        ) : (
+          <p className={styles.lettreIndisponible}>Aucune lettre de motivation.</p>
+        )}
         <div
           className={`${styles.compatibilite} ${
             candidature.compatibilityScore == null ? styles.compatibiliteIndisponible : ""

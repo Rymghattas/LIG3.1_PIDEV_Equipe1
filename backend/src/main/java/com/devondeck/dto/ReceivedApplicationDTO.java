@@ -10,6 +10,7 @@ public record ReceivedApplicationDTO(
         Developer developer,
         Offer offer,
         String coverLetter,
+        boolean hasCoverLetterPdf,
         LocalDateTime applicationDate,
         String status,
         Integer compatibilityScore) {

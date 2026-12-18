@@ -39,12 +39,13 @@ function CandidaturesRecues({ user }) {
     setMessage("");
     try {
       const modifiee = await api("/applications/" + candidature.idApplication, "PUT", {
-        coverLetter: candidature.coverLetter,
         status: statut,
       });
       const candidatureMiseAJour = {
         ...modifiee,
         compatibilityScore: candidature.compatibilityScore,
+        hasCoverLetterPdf: candidature.hasCoverLetterPdf,
+        coverLetter: candidature.coverLetter,
       };
       setGroupes(
         groupes.map((g) => ({
