@@ -42,11 +42,15 @@ function CandidaturesRecues({ user }) {
         coverLetter: candidature.coverLetter,
         status: statut,
       });
+      const candidatureMiseAJour = {
+        ...modifiee,
+        compatibilityScore: candidature.compatibilityScore,
+      };
       setGroupes(
         groupes.map((g) => ({
           ...g,
           candidatures: g.candidatures.map((c) =>
-            c.idApplication === modifiee.idApplication ? modifiee : c
+            c.idApplication === candidatureMiseAJour.idApplication ? candidatureMiseAJour : c
           ),
         }))
       );

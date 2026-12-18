@@ -27,15 +27,31 @@ function Candidature({ candidature, onChangerStatut }) {
         </span>
 
         <div className={styles.actions}>
-          <button className="btn btn-petit btn-vert" onClick={() => decider("ACCEPTEE")}>Accepter</button>
-          <button className="btn btn-petit btn-danger" onClick={() => decider("REFUSEE")}>Refuser</button>
+          <div className={styles.actionButtons}>
+            <button className="btn btn-petit btn-vert" onClick={() => decider("ACCEPTEE")}>Accepter</button>
+            <button className="btn btn-petit btn-danger" onClick={() => decider("REFUSEE")}>Refuser</button>
+          </div>
         </div>
       </div>
 
-      <details className={styles.lettre}>
-        <summary>Lire la lettre de motivation</summary>
-        <p>{candidature.coverLetter || "Aucune lettre de motivation."}</p>
-      </details>
+      <div className={styles.bas}>
+        <details className={styles.lettre}>
+          <summary>Lire la lettre de motivation</summary>
+          <p>{candidature.coverLetter || "Aucune lettre de motivation."}</p>
+        </details>
+        <div
+          className={`${styles.compatibilite} ${
+            candidature.compatibilityScore == null ? styles.compatibiliteIndisponible : ""
+          }`}
+        >
+          <span>Compatibilité selon compétences</span>
+          <strong>
+            {candidature.compatibilityScore == null
+              ? "Non disponible"
+              : `${candidature.compatibilityScore} %`}
+          </strong>
+        </div>
+      </div>
     </div>
   );
 }

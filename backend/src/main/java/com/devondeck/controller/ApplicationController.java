@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
+import com.devondeck.dto.ReceivedApplicationDTO;
 import com.devondeck.entity.Application;
 import com.devondeck.service.ApplicationService;
 
@@ -39,8 +40,8 @@ public class ApplicationController {
     }
 
     @GetMapping("/offer/{idOffer}")
-    public List<Application> afficherParOffer(@PathVariable Long idOffer) {
-        return applicationService.afficherApplicationsParOffer(idOffer);
+    public List<ReceivedApplicationDTO> afficherParOffer(@PathVariable Long idOffer) {
+        return applicationService.afficherCandidaturesRecuesParOffer(idOffer);
     }
 
     @PutMapping("/{id}")

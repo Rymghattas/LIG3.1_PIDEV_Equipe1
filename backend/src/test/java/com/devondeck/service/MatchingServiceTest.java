@@ -144,6 +144,31 @@ class MatchingServiceTest {
     }
 
     @Test
+    void compatibilityScoreIncludesAllOfferSkillsAndIgnoresCaseSpacesAndDuplicates() {
+        when(offerSkillRepository.findByOffer_IdOffer(10L)).thenReturn(List.of(
+                offerSkill(" Java ", true),
+                offerSkill("spring   boot", false),
+                offerSkill("SPRING BOOT", true),
+                offerSkill("SQL", true)));
+        when(developerSkillRepository.findByDeveloper_IdDeveloper(5L)).thenReturn(List.of(
+                developerSkill("JAVA"),
+                developerSkill(" Spring Boot ")));
+
+        Integer score = matchingService.calculateCompatibilityScore(offer, developer);
+
+        assertEquals(67, score);
+    }
+
+    @Test
+    void compatibilityScoreIsUnavailableWhenOfferHasNoSkills() {
+        when(offerSkillRepository.findByOffer_IdOffer(10L)).thenReturn(List.of());
+
+        Integer score = matchingService.calculateCompatibilityScore(offer, developer);
+
+        assertNull(score);
+    }
+
+    @Test
     void offerResultsHaveNoDuplicateDeveloperAndAreSortedByScore() {
         Developer first = developer(1L, "First");
         Developer second = developer(2L, "Second");

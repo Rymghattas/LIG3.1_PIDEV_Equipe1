@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.devondeck.dto.ReceivedApplicationDTO;
 import com.devondeck.entity.Application;
 import com.devondeck.entity.Developer;
 import com.devondeck.entity.Offer;
@@ -21,13 +22,16 @@ public class ApplicationService {
 
     private final DeveloperRepository developerRepository;
     private final OfferRepository offerRepository;
+    private final MatchingService matchingService;
 
     public ApplicationService(ApplicationRepository applicationRepository,
                               DeveloperRepository developerRepository,
-                              OfferRepository offerRepository) {
+                              OfferRepository offerRepository,
+                              MatchingService matchingService) {
         this.applicationRepository = applicationRepository;
         this.developerRepository = developerRepository;
         this.offerRepository = offerRepository;
+        this.matchingService = matchingService;
     }
 
     public Application ajouterApplication(Application application) {
@@ -70,6 +74,20 @@ public class ApplicationService {
 
     public List<Application> afficherApplicationsParOffer(Long idOffer) {
         return applicationRepository.findByOffer_IdOffer(idOffer);
+    }
+
+    public List<ReceivedApplicationDTO> afficherCandidaturesRecuesParOffer(Long idOffer) {
+        return afficherApplicationsParOffer(idOffer).stream()
+                .map(application -> new ReceivedApplicationDTO(
+                        application.getIdApplication(),
+                        application.getDeveloper(),
+                        application.getOffer(),
+                        application.getCoverLetter(),
+                        application.getApplicationDate(),
+                        application.getStatus(),
+                        matchingService.calculateCompatibilityScore(
+                                application.getOffer(), application.getDeveloper())))
+                .toList();
     }
 
     public Application modifierApplication(Long id, Application nouvelleApplication) {

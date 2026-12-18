@@ -23,11 +23,50 @@
 
 .actions {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
 }
 
-.lettre {
+.actionButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
   margin-top: 10px;
+}
+
+.compatibilite {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 8px 12px;
+  border: 1px solid #ded7f8;
+  border-radius: 10px;
+  color: #55419d;
+  background: #f0edff;
+  font-size: 13px;
+}
+
+.compatibilite strong {
+  font-size: 14px;
+}
+
+.compatibiliteIndisponible {
+  border-color: #e5e2f1;
+  color: #6b6c85;
+  background: #f4f3f8;
+}
+
+.lettre {
+  flex: 1;
   color: var(--gris);
 }
 
@@ -44,4 +83,11 @@
   border-radius: 10px;
   line-height: 1.6;
   white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .bas {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
 }

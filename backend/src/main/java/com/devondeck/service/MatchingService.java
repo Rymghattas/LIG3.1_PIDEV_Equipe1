@@ -158,6 +158,37 @@ public class MatchingService {
                 recommendations);
     }
 
+    @Transactional(readOnly = true)
+    public Integer calculateCompatibilityScore(Offer offer, Developer developer) {
+        Set<String> soughtSkills = new LinkedHashSet<>();
+        for (OfferSkill offerSkill : offerSkillRepository.findByOffer_IdOffer(offer.getIdOffer())) {
+            Skill skill = offerSkill.getSkill();
+            if (skill != null && skill.getName() != null && !skill.getName().isBlank()) {
+                soughtSkills.add(normalize(skill.getName()));
+            }
+        }
+
+        if (soughtSkills.isEmpty()) {
+            return null;
+        }
+
+        Set<String> developerSkills = new LinkedHashSet<>();
+        if (developer != null) {
+            for (DeveloperSkill developerSkill :
+                    developerSkillRepository.findByDeveloper_IdDeveloper(developer.getIdDeveloper())) {
+                Skill skill = developerSkill.getSkill();
+                if (skill != null && skill.getName() != null && !skill.getName().isBlank()) {
+                    developerSkills.add(normalize(skill.getName()));
+                }
+            }
+        }
+
+        long matchingSkills = soughtSkills.stream()
+                .filter(developerSkills::contains)
+                .count();
+        return (int) Math.round((matchingSkills * 100.0) / soughtSkills.size());
+    }
+
     public static String normalize(String value) {
         if (value == null) return "";
         return value.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
