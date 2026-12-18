@@ -1,29 +1,57 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Champ from "../Champ/Champ";
-
-// ATTENTION : le backend n'a pas de compte administrateur.
-// Ces identifiants sont vérifiés dans le front seulement (démonstration).
-const ADMIN_EMAIL = "admin@devondeck.com";
-const ADMIN_PASSWORD = "Admin@123";
+import { api } from "../../api";
 
 function AdminLogin({ setUser }) {
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
   const [message, setMessage] = useState("");
+  const [chargement, setChargement] = useState(false);
+
   const navigate = useNavigate();
 
   function changer(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
   }
 
-  function envoyer(e) {
+  async function envoyer(e) {
     e.preventDefault();
 
-    if (form.email.trim().toLowerCase() === ADMIN_EMAIL && form.password === ADMIN_PASSWORD) {
-      setUser({ role: "ADMIN", email: ADMIN_EMAIL });
+    setMessage("");
+
+    if (!form.email.trim() || !form.password) {
+      setMessage("Veuillez remplir tous les champs.");
+      return;
+    }
+
+    try {
+      setChargement(true);
+
+      const utilisateur = await api("/auth/login", "POST", {
+        email: form.email.trim().toLowerCase(),
+        password: form.password
+      });
+
+      if (utilisateur.role !== "ADMIN") {
+        setMessage("Ce compte n'est pas un compte administrateur.");
+        return;
+      }
+
+      setUser(utilisateur);
       navigate("/admin");
-    } else {
-      setMessage("Email ou mot de passe incorrect.");
+
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setChargement(false);
     }
   }
 
@@ -31,15 +59,38 @@ function AdminLogin({ setUser }) {
     <div className="page page-etroite">
       <div className="carte">
         <h1 className="titre-page">Administration</h1>
-        <p className="sous-titre-page">Connectez-vous pour accéder à l'espace administrateur.</p>
+
+        <p className="sous-titre-page">
+          Connectez-vous pour accéder à l'espace administrateur.
+        </p>
 
         <form className="formulaire" onSubmit={envoyer}>
-          <Champ label="Email administrateur" name="email" valeur={form.email} onChange={changer} />
-          <Champ label="Mot de passe" name="password" type="password" valeur={form.password} onChange={changer} />
+          <Champ
+            label="Email administrateur"
+            name="email"
+            valeur={form.email}
+            onChange={changer}
+          />
 
-          {message && <p className="erreur">{message}</p>}
+          <Champ
+            label="Mot de passe"
+            name="password"
+            type="password"
+            valeur={form.password}
+            onChange={changer}
+          />
 
-          <button type="submit" className="btn">Se connecter</button>
+          {message && (
+            <p className="erreur">{message}</p>
+          )}
+
+          <button
+            type="submit"
+            className="btn"
+            disabled={chargement}
+          >
+            {chargement ? "Connexion..." : "Se connecter"}
+          </button>
         </form>
       </div>
     </div>

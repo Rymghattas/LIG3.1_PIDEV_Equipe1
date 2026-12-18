@@ -1,3 +1,4 @@
+
 package com.devondeck.config;
 
 import java.util.List;
@@ -32,8 +33,17 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
+
                         .requestMatchers("/api/matching/**").authenticated()
+
+                        // Protection des évaluations réservées à l'ADMIN
+                        .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
+
+                        // Les autres opérations nécessitent une authentification
+                        .requestMatchers("/api/evaluations/**").authenticated()
+
                         .anyRequest().permitAll()
                 );
 
@@ -54,30 +64,43 @@ public class SecurityConfig {
                         .authorities("ROLE_" + user.getRole().name())
                         .disabled(Boolean.FALSE.equals(user.getStatus()))
                         .build())
-                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur introuvable"));
+                .orElseThrow(() ->
+                        new UsernameNotFoundException("Utilisateur introuvable"));
     }
 
     @Bean
     public AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
             PasswordEncoder passwordEncoder) {
+
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(userDetailsService);
+
         provider.setPasswordEncoder(passwordEncoder);
+
         return new ProviderManager(provider);
     }
 
     // Autorise le front React (Vite : 5173, Create React App : 3000)
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("http://localhost:*", "http://127.0.0.1:*"));
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+
+        config.setAllowedOriginPatterns(
+                List.of("http://localhost:*", "http://127.0.0.1:*"));
+
+        config.setAllowedMethods(
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", config);
+
         return source;
     }
 }
