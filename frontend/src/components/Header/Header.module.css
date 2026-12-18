@@ -119,4 +119,26 @@
     padding-right: 16px;
     padding-left: 16px;
   }
+  /* A AJOUTER A LA FIN DE Header.module.css */
+.cloche {
+  position: relative;
+  display: inline-block;
+  font-size: 1.1rem;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #e53935;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
 }

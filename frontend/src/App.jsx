@@ -1,7 +1,7 @@
 import "./App.css";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
+import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import Accueil from "./components/Accueil/Accueil";
@@ -42,6 +42,18 @@ function App() {
           <Route path="/developpeurs" element={<Developpeurs />} />
           <Route path="/developpeurs/:id" element={<ProfilDeveloppeur user={user} />} />
           <Route path="/organisations/:id" element={<ProfilOrganisation user={user} />} />
+
+          {/* Notifications : développeur et organisation */}
+          <Route
+            path="/notifications"
+            element={
+              role === "DEVELOPPEUR" || role === "ORGANISATION" ? (
+                <Notifications user={user} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
 
           {/* Espace développeur */}
           <Route

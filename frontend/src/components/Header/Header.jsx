@@ -1,4 +1,3 @@
-
 /*houwa la barre de navigation elli tal9aha fou9 fel site.*/
 /*Fi projet DevOnDeck, fih:
 - Logo DevOnDeck.
@@ -6,21 +5,42 @@
 - Opportunités.
 - Développeurs.
 - Mes candidatures.
+- Notifications (cloche + compteur).
 - Profil.
 - Bouton déconnexion.
 Ama moch kol utilisateur ychouf nafs les liens. Kol rôle 3andou navigation spéciale*/
 
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 /*page l page o5ra sans actualiser toute la page.*/
 import style from "./Header.module.css";
 import logo from "../../assets/logos/logo.svg";
+import { api } from "../../api";
 /*image */
 
 function Header({ user, setUser }) {
   const navigate = useNavigate();
+  const location = useLocation();
   /*Hedhi nesta3mlouha fi React Router bech neta7akkmou fel navigation bin les pages bel code.*/
   const role = user?.role;
   /*ken l user mawjoud ya9ra l role ken mouch mawjoud yrajaa edefault undefiend*/
+
+  // Les notifications sont liées à l'id de la table users (pas idDeveloper / idOrganization)
+  const idUser = user?.idUser ?? user?.id ?? user?.user?.idUser;
+  const peutVoirNotifications = role === "DEVELOPPEUR" || role === "ORGANISATION";
+
+  const [nonLues, setNonLues] = useState(0); // nombre de notifications non lues
+
+  // On recharge le compteur quand l'utilisateur change ou quand il change de page
+  useEffect(() => {
+    if (!peutVoirNotifications || !idUser) {
+      setNonLues(0);
+      return;
+    }
+    api("/notifications/user/" + idUser + "/non-lues")
+      .then((reponse) => setNonLues(reponse.count))
+      .catch(() => setNonLues(0));
+  }, [idUser, peutVoirNotifications, location.pathname]);
 
   function actif({ isActive }) {
     return isActive ? style.active : "";
@@ -59,14 +79,23 @@ function Header({ user, setUser }) {
           <NavLink to="/candidatures-recues" className={actif}>Candidatures reçues</NavLink>
         )}
 
+        {peutVoirNotifications && (
+          <NavLink to="/notifications" className={actif} aria-label="Notifications">
+            <span className={style.cloche}>
+              🔔
+              {nonLues > 0 && <span className={style.badge}>{nonLues}</span>}
+            </span>
+          </NavLink>
+        )}
+
         {(role === "DEVELOPPEUR" || role === "ORGANISATION") && (
           <NavLink to={lienProfil} className={actif}>Profil</NavLink>
         )}
 
         {role === "ADMIN" && <NavLink to="/admin" className={actif}>Espace admin</NavLink>}
       </nav>
-      /*- Ken user mawjoud → affiche bouton Se déconnecter./*
-      /*- Ken user null → affiche bouton Créer un compte.*/
+      {/* Ken user mawjoud → affiche bouton Se déconnecter. */}
+      {/* Ken user null → affiche bouton Créer un compte. */}
       {user ? (
         <button className={style.bouton} onClick={deconnexion}>Se déconnecter</button>
       ) : (
