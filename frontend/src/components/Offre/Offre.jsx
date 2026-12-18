@@ -10,9 +10,14 @@ function Offre({ offre, matching, chargementMatching }) {
   const [favori, setFavori] = useState(false);
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card + (offre.urgent ? " carte-urgente" : "")}>
       <div className={styles.haut}>
         <div>
+          {offre.urgent && (
+            <div className={styles.badgeLigne}>
+              <span className="badge-urgent">Urgent</span>
+            </div>
+          )}
           <Link to={"/offres/" + offre.idOffer} className={styles.titre}>
             {offre.title}
           </Link>

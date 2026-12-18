@@ -121,6 +121,24 @@
   font-weight: 700;
 }
 
+/* Badge « Urgent » */
+
+.badge-urgent {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(110deg, #e0364b, #bd3544);
+  vertical-align: middle;
+}
+
+.carte-urgente {
+  border-color: #f2b8bf;
+  box-shadow: 0 8px 25px rgba(224, 54, 75, 0.12);
+}
+
 /* Formulaires                   */
 
 .formulaire {
@@ -181,6 +199,18 @@
 
 .cases input {
   width: auto;
+}
+
+.case-urgent {
+  display: flex !important;
+  align-items: center;
+  grid-template-columns: none;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.case-urgent input {
+  width: auto !important;
 }
 
 .erreur {
@@ -258,6 +288,11 @@
   display: block;
   color: var(--gris);
   margin-top: 3px;
+}
+
+.actions-ligne {
+  display: flex;
+  gap: 8px;
 }
 
 .filtres {

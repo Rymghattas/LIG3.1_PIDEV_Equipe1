@@ -66,7 +66,8 @@ function Offres({ user }) {
   }, [user]);
 
   // Offres qui correspondent aux filtres
-  const resultats = offres.filter((offre) => {
+  const resultats = offres
+    .filter((offre) => {
     const texte = (offre.title + " " + offre.organization?.name + " " + (offre.skills || []).join(" ")).toLowerCase();
 
     return (
@@ -76,7 +77,9 @@ function Offres({ user }) {
       (mode === "" || offre.workMode === mode) &&
       (niveau === "" || offre.studyLevel === niveau)
     );
-  });
+  })
+    // Les offres urgentes apparaissent en premier
+    .sort((a, b) => Number(b.urgent) - Number(a.urgent));
 
   return (
     <div className="page">

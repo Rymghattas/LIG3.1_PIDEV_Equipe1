@@ -32,6 +32,68 @@
   line-height: 1.7;
 }
 
+.uploadField {
+  display: grid;
+  gap: 8px;
+}
+
+.uploadField > label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.fileInput {
+  cursor: pointer;
+  color: var(--gris);
+}
+
+.uploadField .fileInput {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.fileInput::file-selector-button {
+  margin-right: 8px;
+  padding: 5px 9px;
+  border: 1px solid #d8d6dd;
+  border-radius: 6px;
+  color: #45434b;
+  background: #f3f2f5;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.selectedFile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #e5e2e8;
+  border-radius: 8px;
+  color: var(--gris);
+  background: #fafafa;
+}
+
+.fileName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.removeFileButton {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  border: 0;
+  color: var(--gris);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .matchingPanel {
   margin-bottom: 25px;
   border-top: 4px solid #087f8c;
@@ -55,5 +117,10 @@
 @media (max-width: 850px) {
   .contenu {
     grid-template-columns: 1fr;
+  }
+
+  .selectedFile {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

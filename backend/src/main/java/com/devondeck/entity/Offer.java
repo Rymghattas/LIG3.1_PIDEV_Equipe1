@@ -29,7 +29,8 @@ public class Offer implements Serializable {
     private LocalDate publicationDate;
     private LocalDate deadline;
     private String status;
-
+    @Column(nullable = false, columnDefinition = "boolean default false")
+    private boolean urgent = false;
     @PrePersist
     void avantInsertion() {
         if (publicationDate == null) publicationDate = LocalDate.now();
@@ -143,6 +144,9 @@ public class Offer implements Serializable {
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public boolean isUrgent() { return urgent; }
+    public void setUrgent(boolean urgent) { this.urgent = urgent; }
 }
 
 

@@ -1,6 +1,6 @@
 
 package com.devondeck.controller;
-
+import java.util.Map;
 import java.util.List;
 
 import java.security.Principal;
@@ -93,5 +93,24 @@ public class OfferController {
         return userRepository.findByEmail(principal.getName().trim().toLowerCase())
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "Utilisateur authentifié introuvable."));
+    }
+
+    @PutMapping("/{id}/urgent")
+    public Offer changerUrgence(@PathVariable Long id,
+                                @RequestBody Map<String, Boolean> corps,
+                                Principal principal) {
+        User authenticatedUser = getAuthenticatedUser(principal);
+        Offer offer = offerService.afficherOffer(id);
+
+        Organization organization = organizationRepository
+                .findByUser_IdUser(authenticatedUser.getIdUser())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.FORBIDDEN, "Cette action est réservée aux organisations."));
+
+        if (!offer.getOrganization().getIdOrganization().equals(organization.getIdOrganization())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN, "Vous ne pouvez modifier que vos propres offres.");
+        }
+        return offerService.changerUrgence(id, Boolean.TRUE.equals(corps.get("urgent")));
     }
 }

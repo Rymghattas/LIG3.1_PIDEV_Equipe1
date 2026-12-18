@@ -3,6 +3,7 @@ package com.devondeck.entity;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -24,6 +25,9 @@ public class Application implements Serializable {
     private Offer offer;
 
     private String coverLetter;
+
+    @Column(name = "cover_letter_file")
+    private String coverLetterFile;
 
     private LocalDateTime applicationDate;
 
@@ -79,6 +83,15 @@ public class Application implements Serializable {
 
     public void setCoverLetter(String coverLetter) {
         this.coverLetter = coverLetter;
+    }
+
+    @JsonIgnore
+    public String getCoverLetterFile() {
+        return coverLetterFile;
+    }
+
+    public void setCoverLetterFile(String coverLetterFile) {
+        this.coverLetterFile = coverLetterFile;
     }
 
     public LocalDateTime getApplicationDate() {

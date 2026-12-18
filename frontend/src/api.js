@@ -34,7 +34,7 @@ export async function api(chemin, methode = "GET", donnees) {
   }
 
   if (!reponse.ok) {
-    throw new Error(resultat?.message || "Erreur " + reponse.status);
+    throw new Error(resultat?.message || resultat?.detail || "Erreur " + reponse.status);
   }
   return resultat;
 }

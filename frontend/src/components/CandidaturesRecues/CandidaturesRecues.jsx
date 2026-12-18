@@ -3,26 +3,31 @@ import { api } from "../../api";
 import Candidature from "../Candidature/Candidature";
 
 function CandidaturesRecues({ user }) {
-  const [candidatures, setCandidatures] = useState([]);
-  const [offres, setOffres] = useState([]);
+  // Chaque élément : { offre, candidatures: [...] }
+  const [groupes, setGroupes] = useState([]);
   const [filtreOffre, setFiltreOffre] = useState("");
   const [filtreStatut, setFiltreStatut] = useState("");
+  const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
 
-  // 1) les offres de l'organisation  
+  // 1) les offres de l'organisation
   // 2) les candidatures de chaque offre
   useEffect(() => {
     async function charger() {
       try {
         const mesOffres = await api("/offers/organization/" + user.idOrganization);
-        const groupes = await Promise.all(
-          mesOffres.map((offre) => api("/applications/offer/" + offre.idOffer))
+        const resultat = await Promise.all(
+          mesOffres.map(async (offre) => ({
+            offre,
+            candidatures: await api("/applications/offer/" + offre.idOffer),
+          }))
         );
-        setOffres(mesOffres);
-        setCandidatures(groupes.flat());
+        setGroupes(resultat);
       } catch (e) {
         setErreur(e.message);
+      } finally {
+        setChargement(false);
       }
     }
     charger();
@@ -34,67 +39,98 @@ function CandidaturesRecues({ user }) {
     setMessage("");
     try {
       const modifiee = await api("/applications/" + candidature.idApplication, "PUT", {
-        coverLetter: candidature.coverLetter,
         status: statut,
       });
-      setCandidatures(
-        candidatures.map((c) => (c.idApplication === modifiee.idApplication ? modifiee : c))
+      const candidatureMiseAJour = {
+        ...modifiee,
+        compatibilityScore: candidature.compatibilityScore,
+        hasCoverLetterPdf: candidature.hasCoverLetterPdf,
+        coverLetter: candidature.coverLetter,
+      };
+      setGroupes(
+        groupes.map((g) => ({
+          ...g,
+          candidatures: g.candidatures.map((c) =>
+            c.idApplication === candidatureMiseAJour.idApplication ? candidatureMiseAJour : c
+          ),
+        }))
       );
-      setMessage(statut === "ACCEPTEE"
-        ? "La candidature de " + candidature.developer.fullName + " a été acceptée."
-        : "La candidature de " + candidature.developer.fullName + " a été refusée.");
+      setMessage(
+        "La candidature de " + candidature.developer.fullName +
+        (statut === "ACCEPTEE" ? " a été acceptée." : " a été refusée.")
+      );
     } catch (e) {
       setErreur(e.message);
     }
   }
 
-  const affichees = candidatures.filter(
-    (c) =>
-      (filtreOffre === "" || String(c.offer.idOffer) === filtreOffre) &&
-      (filtreStatut === "" || c.status === filtreStatut)
-  );
-  const compter = (statut) => candidatures.filter((c) => c.status === statut).length;
+  const toutes = groupes.flatMap((g) => g.candidatures);
+  const compter = (statut) => toutes.filter((c) => c.status === statut).length;
+
+  // Offres à afficher (filtre par offre) avec leurs candidatures (filtre par statut)
+  const groupesAffiches = groupes
+    .filter((g) => filtreOffre === "" || String(g.offre.idOffer) === filtreOffre)
+    .map((g) => ({
+      ...g,
+      candidatures: g.candidatures.filter((c) => filtreStatut === "" || c.status === filtreStatut),
+    }));
 
   return (
     <div className="page">
       <h1 className="titre-page">
-        Gestion des <span>candidatures</span>
+        Candidatures <span>reçues</span>
       </h1>
-      <p className="sous-titre-page">Consultez les candidatures reçues pour vos offres.</p>
+      <p className="sous-titre-page">
+        Consultez les candidatures reçues pour chacune de vos offres et examinez les profils.
+      </p>
 
       <div className="stats">
-        <div><strong>{candidatures.length}</strong>Total</div>
+        <div><strong>{toutes.length}</strong>Total</div>
         <div><strong>{compter("EN_ATTENTE")}</strong>En attente</div>
         <div><strong>{compter("ACCEPTEE")}</strong>Acceptées</div>
         <div><strong>{compter("REFUSEE")}</strong>Refusées</div>
       </div>
 
-      <div className="carte">
-        <div className="filtres">
-          <select value={filtreOffre} onChange={(e) => setFiltreOffre(e.target.value)}>
-            <option value="">Toutes les offres</option>
-            {offres.map((offre) => (
-              <option key={offre.idOffer} value={offre.idOffer}>{offre.title}</option>
-            ))}
-          </select>
+      <div className="filtres">
+        <select value={filtreOffre} onChange={(e) => setFiltreOffre(e.target.value)}>
+          <option value="">Toutes les offres</option>
+          {groupes.map((g) => (
+            <option key={g.offre.idOffer} value={g.offre.idOffer}>{g.offre.title}</option>
+          ))}
+        </select>
 
-          <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
-            <option value="">Tous les statuts</option>
-            <option value="EN_ATTENTE">En attente</option>
-            <option value="ACCEPTEE">Acceptées</option>
-            <option value="REFUSEE">Refusées</option>
-          </select>
-        </div>
-
-        {message && <p className="succes">{message}</p>}
-        {erreur && <p className="erreur">{erreur}</p>}
-
-        {affichees.map((c) => (
-          <Candidature key={c.idApplication} candidature={c} onChangerStatut={changerStatut} />
-        ))}
-
-        {affichees.length === 0 && !erreur && <p className="vide">Aucune candidature trouvée.</p>}
+        <select value={filtreStatut} onChange={(e) => setFiltreStatut(e.target.value)}>
+          <option value="">Tous les statuts</option>
+          <option value="EN_ATTENTE">En attente</option>
+          <option value="ACCEPTEE">Acceptées</option>
+          <option value="REFUSEE">Refusées</option>
+        </select>
       </div>
+
+      {message && <p className="succes">{message}</p>}
+      {erreur && <p className="erreur">{erreur}</p>}
+      {chargement && <p className="vide">Chargement des candidatures...</p>}
+
+      {/* Une carte par offre */}
+      {groupesAffiches.map((g) => (
+        <div className="carte" key={g.offre.idOffer} style={{ marginBottom: 20 }}>
+          <h2>
+            {g.offre.title}{" "}
+            {g.offre.urgent && <span className="badge-urgent">Urgent</span>}{" "}
+            <small>({g.candidatures.length} candidature(s))</small>
+          </h2>
+
+          {g.candidatures.map((c) => (
+            <Candidature key={c.idApplication} candidature={c} onChangerStatut={changerStatut} />
+          ))}
+
+          {g.candidatures.length === 0 && <p className="vide">Aucune candidature pour cette offre.</p>}
+        </div>
+      ))}
+
+      {!chargement && !erreur && groupes.length === 0 && (
+        <p className="vide">Vous n'avez publié aucune offre.</p>
+      )}
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./Candidature.module.css";
 import { statuts } from "../Data/Listes";
+import { API_URL } from "../../api";
 
 function Candidature({ candidature, onChangerStatut }) {
   const developpeur = candidature.developer;
@@ -27,15 +28,44 @@ function Candidature({ candidature, onChangerStatut }) {
         </span>
 
         <div className={styles.actions}>
-          <button className="btn btn-petit btn-vert" onClick={() => decider("ACCEPTEE")}>Accepter</button>
-          <button className="btn btn-petit btn-danger" onClick={() => decider("REFUSEE")}>Refuser</button>
+          <div className={styles.actionButtons}>
+            <button className="btn btn-petit btn-vert" onClick={() => decider("ACCEPTEE")}>Accepter</button>
+            <button className="btn btn-petit btn-danger" onClick={() => decider("REFUSEE")}>Refuser</button>
+          </div>
         </div>
       </div>
 
-      <details className={styles.lettre}>
-        <summary>Lire la lettre de motivation</summary>
-        <p>{candidature.coverLetter || "Aucune lettre de motivation."}</p>
-      </details>
+      <div className={styles.bas}>
+        {candidature.hasCoverLetterPdf ? (
+          <a
+            className="btn btn-petit btn-secondaire"
+            href={`${API_URL}/applications/${candidature.idApplication}/cover-letter`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consulter la lettre de motivation
+          </a>
+        ) : candidature.coverLetter ? (
+          <details className={styles.lettre}>
+            <summary>Lire la lettre de motivation</summary>
+            <p>{candidature.coverLetter}</p>
+          </details>
+        ) : (
+          <p className={styles.lettreIndisponible}>Aucune lettre de motivation.</p>
+        )}
+        <div
+          className={`${styles.compatibilite} ${
+            candidature.compatibilityScore == null ? styles.compatibiliteIndisponible : ""
+          }`}
+        >
+          <span>Compatibilité selon compétences</span>
+          <strong>
+            {candidature.compatibilityScore == null
+              ? "Non disponible"
+              : `${candidature.compatibilityScore} %`}
+          </strong>
+        </div>
+      </div>
     </div>
   );
 }

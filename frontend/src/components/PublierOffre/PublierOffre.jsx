@@ -4,7 +4,7 @@ import Champ from "../Champ/Champ";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
 /*page fiha organisation tpublié offre, tchouf el offres mte3ha w tfasakhhom.*/
 const formVide = {
-  title: "", city: "", workMode: "", contractType: "", studyLevel: "", skills: "", description: "",
+  title: "", city: "", workMode: "", contractType: "", studyLevel: "", skills: "", description: "", urgent: false,
 };
 
 function PublierOffre({ user }) {                // el component, ye5ou el user el connecté
@@ -25,8 +25,31 @@ function PublierOffre({ user }) {                // el component, ye5ou el user 
   }
   /*Tkhalli el champs lkol kima homa (...form) w tbaddel ken el champ eli tekteb fih.*/
 
+<<<<<<< HEAD
     async function publier(e) {          // async khater fiha await
     e.preventDefault();                // nmen3ou el page tet7all men jdid
+=======
+  // Marquer / démarquer une offre comme « Urgent »
+  async function changerUrgence(offre) {
+    setMessage("");
+    try {
+      const modifiee = await api("/offers/" + offre.idOffer + "/urgent", "PUT", {
+        urgent: !offre.urgent,
+      });
+      setMesOffres(
+        mesOffres.map((o) => (o.idOffer === offre.idOffer ? { ...o, urgent: modifiee.urgent } : o))
+      );
+      setMessage(modifiee.urgent
+        ? "L'offre est maintenant signalée comme urgente."
+        : "La mention « Urgent » a été retirée.");
+    } catch (erreur) {
+      setMessage(erreur.message);
+    }
+  }
+
+  async function publier(e) {
+    e.preventDefault();
+>>>>>>> af41cfd4be49ec52570255b71138213486d818e9
 
     const nouvellesErreurs = {};       // objet fergh lel erreurs
     if (form.title.trim().length < 3) nouvellesErreurs.title = "Le titre est obligatoire."; // trim tna7i el espaces
@@ -57,6 +80,7 @@ function PublierOffre({ user }) {                // el component, ye5ou el user 
         contractType: form.contractType,
         studyLevel: form.studyLevel,
         status: "PUBLIEE",
+        urgent: form.urgent,
         organization: { idOrganization: user.idOrganization },
       });
 
@@ -127,6 +151,15 @@ function PublierOffre({ user }) {                // el component, ye5ou el user 
           <Champ label="Compétences (séparées par des virgules)" name="skills" valeur={form.skills} onChange={changer} placeholder="React, Node.js, SQL" />
           <Champ label="Description" name="description" type="textarea" valeur={form.description} onChange={changer} erreur={erreurs.description} />
 
+          <label className="case-urgent">
+            <input
+              type="checkbox"
+              checked={form.urgent}
+              onChange={(e) => setForm({ ...form, urgent: e.target.checked })}
+            />
+            Signaler cette offre comme urgente
+          </label>
+
           {message && <p className="succes">{message}</p>}
 
           <button type="submit" className="btn">Publier l'offre</button>
@@ -141,12 +174,18 @@ function PublierOffre({ user }) {                // el component, ye5ou el user 
         {mesOffres.map((offre) => (
           <div className="ligne" key={offre.idOffer}>
             <div>
-              <strong>{offre.title}</strong>
+              <strong>{offre.title}</strong>{" "}
+              {offre.urgent && <span className="badge-urgent">Urgent</span>}
               <small>{offre.city} · {offre.contractType}</small>
             </div>
-            <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
-              Supprimer
-            </button>
+            <div className="actions-ligne">
+              <button className="btn btn-petit btn-secondaire" onClick={() => changerUrgence(offre)}>
+                {offre.urgent ? "Retirer « Urgent »" : "Marquer urgent"}
+              </button>
+              <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
+                Supprimer
+              </button>
+            </div>
           </div>
         ))}
       </div>

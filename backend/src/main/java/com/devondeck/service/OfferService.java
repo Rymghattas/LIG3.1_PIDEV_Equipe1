@@ -48,7 +48,7 @@ public class OfferService {
     }
 
     public List<Offer> afficherOffers() {
-        return offerRepository.findAll();
+        return offerRepository.findAllByOrderByUrgentDescPublicationDateDesc();
     }
 
     public Offer afficherOffer(Long id) {
@@ -68,11 +68,19 @@ public class OfferService {
         offer.setPublicationDate(nouvelleOffer.getPublicationDate());
         offer.setDeadline(nouvelleOffer.getDeadline());
         offer.setStatus(nouvelleOffer.getStatus());
+        offer.setUrgent(nouvelleOffer.isUrgent());
 
         return offerRepository.save(offer);
     }
 
     public void supprimerOffer(Long id) {
         offerRepository.deleteById(id);
+    }
+
+
+    public Offer changerUrgence(Long id, boolean urgent) {
+        Offer offer = afficherOffer(id);
+        offer.setUrgent(urgent);
+        return offerRepository.save(offer);
     }
 }

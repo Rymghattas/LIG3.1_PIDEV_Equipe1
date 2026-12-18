@@ -32,6 +32,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/applications/*/cover-letter").authenticated()
                         .requestMatchers("/api/matching/**").authenticated()
                         .anyRequest().permitAll()
                 );
