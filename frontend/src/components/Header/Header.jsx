@@ -81,6 +81,10 @@ function Header({ user, setUser }) {
           </NavLink>
         )}
 
+        <NavLink to="/organisations" className={actif}>
+          Organisations
+        </NavLink>
+
         {role === "DEVELOPPEUR" && (
           <NavLink to="/candidatures" className={actif}>
             Mes candidatures

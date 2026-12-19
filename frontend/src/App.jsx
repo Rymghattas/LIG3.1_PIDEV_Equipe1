@@ -15,6 +15,7 @@ import PublierOffre from "./components/PublierOffre/PublierOffre";
 import MesCandidatures from "./components/MesCandidatures/MesCandidatures";
 import CandidaturesRecues from "./components/CandidaturesRecues/CandidaturesRecues";
 import Developpeurs from "./components/Developpeurs/Developpeurs";
+import Organisations from "./components/Organisations/Organisations";
 import ProfilDeveloppeur from "./components/ProfilDeveloppeur/ProfilDeveloppeur";
 import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisation";
 import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
@@ -60,6 +61,7 @@ function App() {
           <Route path="/offres" element={<Offres user={user} />} />
           <Route path="/offres/:id" element={<DetailOffre user={user} />} />
           <Route path="/developpeurs" element={<Developpeurs />} />
+          <Route path="/organisations" element={<Organisations />} />
           <Route path="/developpeurs/:id" element={<ProfilDeveloppeur user={user} />} />
           <Route path="/organisations/:id" element={<ProfilOrganisation user={user} />} />
 
