@@ -1,7 +1,8 @@
 
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { api } from "./api";
 import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -20,9 +21,31 @@ import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper"
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
 import Admin from "./components/Admin/Admin";
 
+function avecRole(r) {
+  if (r.role === "ADMIN") return { ...r, role: "ADMIN" };
+  if (r.idOrganization) return { ...r, role: "ORGANISATION" };
+  if (r.idDeveloper) return { ...r, role: "DEVELOPPEUR" };
+  return null;
+}
+
+
+
 function App() {
   const [user, setUser] = useState(null);
+  const [chargement, setChargement] = useState(true);
   const role = user?.role;
+
+
+  useEffect(() => {
+    api("/auth/me")
+      .then((r) => setUser(avecRole(r)))
+      .catch(() => setUser(null))
+      .finally(() => setChargement(false));
+  }, []);
+
+  if (chargement) {
+    return <p className="page vide">Chargement...</p>;
+  }
 
   return (
     <BrowserRouter>

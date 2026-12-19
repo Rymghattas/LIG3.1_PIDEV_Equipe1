@@ -38,33 +38,31 @@ function Admin() {
   }, []);
 
   async function supprimerDeveloppeur(dev) {
-    setErreur("");
-    setMessage("");
+    if (!window.confirm("Supprimer définitivement le compte de " + dev.fullName + " ?")) return;
 
-    try {
-      await api("/developers/" + dev.idDeveloper, "DELETE");
+      setErreur("");
+      setMessage("");
 
-      setDeveloppeurs((liste) =>
-        liste.filter((d) => d.idDeveloper !== dev.idDeveloper)
-      );
-
-      setMessage("Le compte de " + dev.fullName + " a été supprimé.");
-    } catch (e) {
-      setErreur(e.message);
-    }
-  }
+      try {
+        await api("/admin/developers/" + dev.idDeveloper, "DELETE");
+        await chargerDonnees();   // recharge aussi les compteurs
+        setMessage("Le compte de " + dev.fullName + " a été supprimé.");
+      } catch (e) {
+        setErreur(e.message);
+      }
+      }
 
   async function supprimerOrganisation(org) {
+    if (!window.confirm(
+    "Supprimer définitivement " + org.name + " ainsi que toutes ses offres ?"
+     )) return;
+
     setErreur("");
     setMessage("");
 
     try {
-      await api("/organizations/" + org.idOrganization, "DELETE");
-
-      setOrganisations((liste) =>
-        liste.filter((o) => o.idOrganization !== org.idOrganization)
-      );
-
+      await api("/admin/organizations/" + org.idOrganization, "DELETE");
+      await chargerDonnees();   // les offres de l'organisation ont disparu aussi
       setMessage("Le compte de " + org.name + " a été supprimé.");
     } catch (e) {
       setErreur(e.message);

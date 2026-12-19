@@ -99,6 +99,12 @@ function Header({ user, setUser }) {
           </NavLink>
         )}
 
+        {role === "ADMIN" && (
+          <NavLink to="/admin" className={actif}>
+            Espace admin
+          </NavLink>
+        )}
+
         {peutVoirNotifications && (
           <NavLink
             to="/notifications"
