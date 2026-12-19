@@ -13,4 +13,14 @@ public interface OfferRepository extends JpaRepository<Offer, Long> {
     List<Offer> findByOrganization_IdOrganization(Long idOrganization);
 
     List<Offer> findAllByOrderByUrgentDescPublicationDateDesc();
+
+
+
+
+    List<Offer> findByOrganization_IdOrganizationAndStatus(
+            Long idOrganization, String status);
+
+    List<Offer> findByStatusOrderByUrgentDescPublicationDateDesc(String status);
+
+
 }

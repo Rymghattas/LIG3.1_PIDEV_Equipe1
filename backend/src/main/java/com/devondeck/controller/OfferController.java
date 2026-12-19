@@ -113,4 +113,10 @@ public class OfferController {
         }
         return offerService.changerUrgence(id, Boolean.TRUE.equals(corps.get("urgent")));
     }
+
+    @GetMapping("/publiees")
+    public List<Offer> afficherOffresPubliees() {
+        return offerService.afficherOffresPubliees();
+    }
+
 }

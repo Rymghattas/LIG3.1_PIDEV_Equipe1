@@ -77,6 +77,13 @@ public class EvaluationService {
                 EvaluationStatus.EN_ATTENTE
         );
     }
+    // Afficher toutes les évaluations approuvées pour l'administrateur
+    public List<Evaluation> afficherEvaluationsApprouveesAdmin() {
+
+        return evaluationRepository.findByStatus(
+                EvaluationStatus.APPROUVEE
+        );
+    }
 
     // Approuver une évaluation
     public Evaluation approuverEvaluation(Long id) {

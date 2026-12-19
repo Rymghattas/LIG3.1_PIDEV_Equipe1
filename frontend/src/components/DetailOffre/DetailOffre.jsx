@@ -16,8 +16,6 @@ function DetailOffre({ user }) {
   /*useParams() tjib l maaloumet eli fi path ken l id=5 midhel */
   const [offre, setOffre] = useState(null);
   const [candidature, setCandidature] = useState(null); // candidature déjà envoyée
-  const [lettre, setLettre] = useState("");
-  /*ken l utilisateur kteb twali l kima l jdid hey setlettre*/
   const [fichierLettre, setFichierLettre] = useState(null);
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
@@ -63,8 +61,6 @@ function DetailOffre({ user }) {
   }, [id, user]);/*yaawed yekhdem ki ybadel id aw l user*/
 
    /*hedh tetnafedh ki nenzlou aal postuler*/
-  async function postuler(e) {
-    e.preventDefault();
   function selectionnerLettre(e) {
     const fichier = e.target.files?.[0];
     if (!fichier) return;
@@ -123,7 +119,6 @@ function DetailOffre({ user }) {
       setCandidature(nouvelle);
       setErreur("");/*nfarghou l les error*/
     } catch (err) {
-      setErreur(err.message);/*nwariw l error eli jetna mel backend*/
       setErreur(err.message);
     } finally {
       setEnvoi(false);
@@ -134,7 +129,6 @@ function DetailOffre({ user }) {
     return <p className="page vide">{erreur || "Chargement de l'offre..."}</p>;
     /*idha l maaloumet mezelt ma jetech mel backend*/
   }
-}
 
   return (
     <div className="page">

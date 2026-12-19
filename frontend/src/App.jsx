@@ -1,3 +1,4 @@
+
 import "./App.css";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
@@ -16,14 +17,10 @@ import Developpeurs from "./components/Developpeurs/Developpeurs";
 import ProfilDeveloppeur from "./components/ProfilDeveloppeur/ProfilDeveloppeur";
 import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisation";
 import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
-
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
-import AdminLogin from "./components/AdminLogin/AdminLogin";
 import Admin from "./components/Admin/Admin";
 
 function App() {
-  // Utilisateur connecté (réponse du backend + son rôle).
-  // null = personne n'est connecté.
   const [user, setUser] = useState(null);
   const role = user?.role;
 
@@ -58,18 +55,38 @@ function App() {
           {/* Espace développeur */}
           <Route
             path="/candidatures"
-            element={role === "DEVELOPPEUR" ? <MesCandidatures user={user} /> : <Navigate to="/login" />}
+            element={
+              role === "DEVELOPPEUR" ? (
+                <MesCandidatures user={user} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
           />
 
           {/* Espace organisation */}
           <Route
             path="/publier"
-            element={role === "ORGANISATION" ? <PublierOffre user={user} /> : <Navigate to="/login" />}
+            element={
+              role === "ORGANISATION" ? (
+                <PublierOffre user={user} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
           />
+
           <Route
             path="/candidatures-recues"
-            element={role === "ORGANISATION" ? <CandidaturesRecues user={user} /> : <Navigate to="/login" />}
+            element={
+              role === "ORGANISATION" ? (
+                <CandidaturesRecues user={user} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
           />
+
           <Route
             path="/modifier-organisation"
             element={
@@ -80,6 +97,7 @@ function App() {
               )
             }
           />
+
           <Route
             path="/modifier-developer"
             element={
@@ -91,9 +109,17 @@ function App() {
             }
           />
 
-          {/* Espace administrateur */}
-          <Route path="/admin/login" element={<AdminLogin setUser={setUser} />} />
-          <Route path="/admin" element={role === "ADMIN" ? <Admin /> : <Navigate to="/admin/login" />} />
+          {/* Espace administrateur : accès après authentification */}
+          <Route
+            path="/admin"
+            element={
+              role === "ADMIN" ? (
+                <Admin />
+              ) : (
+                <Navigate to="/login" replace />
+              )
+            }
+          />
 
           <Route path="*" element={<p className="page vide">Page introuvable</p>} />
         </Routes>
