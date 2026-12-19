@@ -78,7 +78,11 @@ function Header({ user, setUser }) {
         {role === "ORGANISATION" && (
           <NavLink to="/candidatures-recues" className={actif}>Candidatures reçues</NavLink>
         )}
-
+        {(role === "ORGANISATION" || role === "DEVELOPPEUR") && (
+          <NavLink to="/messagerie" className={actif}>
+            Messagerie
+          </NavLink>
+        )}
         {peutVoirNotifications && (
           <NavLink to="/notifications" className={actif} aria-label="Notifications">
             <span className={style.cloche}>

@@ -16,7 +16,7 @@ import Developpeurs from "./components/Developpeurs/Developpeurs";
 import ProfilDeveloppeur from "./components/ProfilDeveloppeur/ProfilDeveloppeur";
 import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisation";
 import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
-
+import Messagerie from "./components/Messagerie/Messagerie";
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
 import AdminLogin from "./components/AdminLogin/AdminLogin";
 import Admin from "./components/Admin/Admin";
@@ -85,6 +85,16 @@ function App() {
             element={
               role === "DEVELOPPEUR" ? (
                 <ModifierDeveloper user={user} setUser={setUser} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/messagerie"
+            element={
+              role === "ORGANISATION" || role === "DEVELOPPEUR" ?  (
+                <Messagerie user={user} />
               ) : (
                 <Navigate to="/login" />
               )

@@ -34,6 +34,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
                         .requestMatchers("/api/matching/**").authenticated()
+                        .requestMatchers("/api/messages/**").authenticated()
                         .anyRequest().permitAll()
                 );
 
