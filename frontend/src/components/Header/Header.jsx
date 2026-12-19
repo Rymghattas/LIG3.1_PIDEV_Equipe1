@@ -102,15 +102,13 @@ function Header({ user, setUser }) {
         {peutVoirNotifications && (
           <NavLink
             to="/notifications"
-            className={actif}
+            className={({ isActive }) =>
+              `${actif({ isActive })} ${style.notificationLink}`
+            }
             aria-label="Notifications"
           >
-            <span className={style.cloche}>
-              🔔
-              {nonLues > 0 && (
-                <span className={style.badge}>{nonLues}</span>
-              )}
-            </span>
+            Notifications
+            {nonLues > 0 && <span className={style.badge}>{nonLues}</span>}
           </NavLink>
         )}
 
