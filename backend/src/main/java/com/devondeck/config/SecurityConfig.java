@@ -53,9 +53,9 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
                         .requestMatchers("/api/matching/**").authenticated()
+                        .requestMatchers("/api/messages/**").authenticated()
                         .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/evaluations/**").authenticated()
-
                         .anyRequest().permitAll()
                 );
 
