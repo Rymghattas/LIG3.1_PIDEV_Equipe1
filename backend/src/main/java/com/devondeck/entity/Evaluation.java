@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "evaluations")
@@ -41,6 +42,15 @@ public class Evaluation implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EvaluationStatus status;
+
+    @Column(name = "motif_refus", length = 500)
+    private String motifRefus;
+
+    @Column(name = "date_moderation")
+    private LocalDateTime dateModeration;
+
+    @Transient
+    private List<String> alertes;
 
     // Initialisation automatique
     @PrePersist
@@ -112,6 +122,15 @@ public class Evaluation implements Serializable {
     public void setStatus(EvaluationStatus status) {
         this.status = status;
     }
+
+    public String getMotifRefus() { return motifRefus; }
+    public void setMotifRefus(String motifRefus) { this.motifRefus = motifRefus; }
+
+    public LocalDateTime getDateModeration() { return dateModeration; }
+    public void setDateModeration(LocalDateTime dateModeration) { this.dateModeration = dateModeration; }
+
+    public List<String> getAlertes() { return alertes; }
+    public void setAlertes(List<String> alertes) { this.alertes = alertes; }
 
     public enum EvaluationStatus {
         EN_ATTENTE,

@@ -21,6 +21,8 @@ import com.devondeck.repository.DeveloperSkillRepository;
 import com.devondeck.repository.ExperienceRepository;
 import com.devondeck.repository.OrganizationRepository;
 import com.devondeck.repository.UserRepository;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 @Service
 public class AuthService {
@@ -159,35 +161,45 @@ public class AuthService {
         User user = userRepository.findByEmail(email.trim().toLowerCase())
                 .filter(u -> passwordEncoder.matches(motDePasse, u.getPassword()))
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Email ou mot de passe incorrect."));
+                        HttpStatus.UNAUTHORIZED, "Email ou mot de passe incorrect."));
 
         if (Boolean.FALSE.equals(user.getStatus())) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Ce compte est désactivé.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Ce compte est désactivé.");
         }
 
-        if (user.getRole() == Role.DEVELOPER) {
+        return profilPour(user);
+    }
 
+    @Transactional(readOnly = true)
+    public Object profilParEmail(String email) {
+        User user = userRepository.findByEmail(email.trim().toLowerCase())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED, "Session invalide."));
+        return profilPour(user);
+    }
+
+    private Object profilPour(User user) {
+
+        if (user.getRole() == Role.DEVELOPER) {
             Developer developer = developerRepository.findByUser_IdUser(user.getIdUser())
                     .orElseThrow(() -> new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
-                            "Profil développeur introuvable."));
-
+                            HttpStatus.NOT_FOUND, "Profil développeur introuvable."));
             return remplirProfil(developer, user);
         }
 
         if (user.getRole() == Role.ADMIN) {
-            user.setPassword(null);
-            return user;
+            // Objet séparé : on ne touche pas à l'entité User
+            Map<String, Object> admin = new LinkedHashMap<>();
+            admin.put("idUser", user.getIdUser());
+            admin.put("email", user.getEmail());
+            admin.put("role", "ADMIN");
+            admin.put("status", user.getStatus());
+            return admin;
         }
 
         Organization organization = organizationRepository.findByUser_IdUser(user.getIdUser())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Profil organisation introuvable."));
-
+                        HttpStatus.NOT_FOUND, "Profil organisation introuvable."));
         organization.setEmail(user.getEmail());
         return organization;
     }
