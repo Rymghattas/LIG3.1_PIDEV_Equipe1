@@ -23,9 +23,6 @@ public class EvaluationService {
 
     private static final int COMMENTAIRE_MIN = 10;
     private static final int COMMENTAIRE_MAX = 1000;
-    private static final int MOTIF_MIN = 10;
-    private static final int MOTIF_MAX = 500;
-
     private static final Pattern LIEN =
             Pattern.compile("(https?://|www\\.)\\S+", Pattern.CASE_INSENSITIVE);
     private static final Pattern EMAIL =
@@ -135,20 +132,11 @@ public class EvaluationService {
         return evaluationRepository.save(evaluation);
     }
 
-    public Evaluation refuserEvaluation(Long id, String motif) {
-
-        String motifNettoye = motif == null ? "" : motif.trim();
-
-        if (motifNettoye.length() < MOTIF_MIN || motifNettoye.length() > MOTIF_MAX) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "Le motif de refus est obligatoire (" + MOTIF_MIN
-                            + " à " + MOTIF_MAX + " caractères).");
-        }
-
+    public Evaluation refuserEvaluation(Long id) {
         Evaluation evaluation = trouverEnAttente(id);
 
         evaluation.setStatus(EvaluationStatus.REFUSEE);
-        evaluation.setMotifRefus(motifNettoye);
+        evaluation.setMotifRefus(null);
         evaluation.setDateModeration(LocalDateTime.now());
 
         return evaluationRepository.save(evaluation);

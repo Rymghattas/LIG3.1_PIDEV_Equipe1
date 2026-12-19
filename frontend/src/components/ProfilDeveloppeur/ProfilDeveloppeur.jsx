@@ -52,7 +52,7 @@ function ProfilDeveloppeur({ user }) {
     user.role !== "ADMIN";
 
   return (
-    <div className="page page-etroite">
+    <div className={`page ${styles.profilPage}`}>
 
       <Link to="/developpeurs" className="retour">
         ← Retour aux développeurs
@@ -69,135 +69,138 @@ function ProfilDeveloppeur({ user }) {
         </div>
       </div>
 
-      {coordonneesVisibles && (
-        <div className="carte" style={{ marginTop: 20 }}>
-          <h2>Informations personnelles</h2>
+      <div className={styles.profileLayout}>
+        <main className={styles.profileDetails}>
+          {coordonneesVisibles && (
+            <div className="carte">
+              <h2>Informations personnelles</h2>
 
-          <p className={styles.info}>📧 {dev.email}</p>
-          <p className={styles.info}>📞 {dev.phone}</p>
+              <p className={styles.info}>📧 {dev.email}</p>
+              <p className={styles.info}>📞 {dev.phone}</p>
 
-          {dev.birthDate && (
-            <p className={styles.info}>
-              🎂 {new Date(dev.birthDate).toLocaleDateString("fr-FR")}
+              {dev.birthDate && (
+                <p className={styles.info}>
+                  🎂 {new Date(dev.birthDate).toLocaleDateString("fr-FR")}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="carte">
+            <h2>Présentation</h2>
+            <p className={styles.texte}>
+              {dev.bio || "Aucune présentation renseignée."}
             </p>
-          )}
-        </div>
-      )}
+          </div>
 
-      <div className="carte" style={{ marginTop: 20 }}>
-        <h2>Présentation</h2>
-        <p className={styles.texte}>
-          {dev.bio || "Aucune présentation renseignée."}
-        </p>
-      </div>
+          <div className="carte">
+            <h2>Expériences</h2>
+            <p className={styles.texte}>
+              {dev.experience || "Aucune expérience renseignée."}
+            </p>
+          </div>
 
-      <div className="carte" style={{ marginTop: 20 }}>
-        <h2>Expériences</h2>
-        <p className={styles.texte}>
-          {dev.experience || "Aucune expérience renseignée."}
-        </p>
-      </div>
+          <div className="carte">
+            <h2>Compétences</h2>
 
-      <div className="carte" style={{ marginTop: 20 }}>
-        <h2>Compétences</h2>
+            <h3 className={styles.sousTitre}>Langages</h3>
 
-        <h3 className={styles.sousTitre}>Langages</h3>
+            <div className="tags">
+              {(dev.technologies || []).map((t) => (
+                <span className="tag" key={t}>
+                  {t}
+                </span>
+              ))}
+            </div>
 
-        <div className="tags">
-          {(dev.technologies || []).map((t) => (
-            <span className="tag" key={t}>
-              {t}
-            </span>
-          ))}
-        </div>
+            <h3 className={styles.sousTitre}>Frameworks</h3>
 
-        <h3 className={styles.sousTitre}>Frameworks</h3>
+            <div className="tags">
+              {frameworks.map((f) => (
+                <span className="tag" key={f}>
+                  {f}
+                </span>
+              ))}
 
-        <div className="tags">
-          {frameworks.map((f) => (
-            <span className="tag" key={f}>
-              {f}
-            </span>
-          ))}
+              {frameworks.length === 0 && (
+                <span className={styles.texte}>
+                  Aucun framework renseigné.
+                </span>
+              )}
+            </div>
+          </div>
 
-          {frameworks.length === 0 && (
-            <span className={styles.texte}>
-              Aucun framework renseigné.
-            </span>
-          )}
-        </div>
-      </div>
+          <div className="carte">
+            <h2>CV et liens</h2>
 
-      <div className="carte" style={{ marginTop: 20 }}>
-        <h2>CV et liens</h2>
+            <div className={styles.liens}>
+              {dev.cv ? (
+                <a
+                  className="btn btn-petit"
+                  href={
+                    API_URL +
+                    "/developers/" +
+                    dev.idDeveloper +
+                    "/cv"
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  📄 Télécharger le CV
+                </a>
+              ) : (
+                <span className={styles.texte}>
+                  Aucun CV ajouté.
+                </span>
+              )}
 
-        <div className={styles.liens}>
-          {dev.cv ? (
-            <a
-              className="btn btn-petit"
-              href={
-                API_URL +
-                "/developers/" +
-                dev.idDeveloper +
-                "/cv"
-              }
-              target="_blank"
-              rel="noreferrer"
+              {dev.linkedin && (
+                <a
+                  className="btn btn-petit btn-secondaire"
+                  href={dev.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                </a>
+              )}
+
+              {dev.github && (
+                <a
+                  className="btn btn-petit btn-secondaire"
+                  href={dev.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>
+              )}
+            </div>
+          </div>
+
+          {/* Modification du profil par son propriétaire */}
+          {user && user.idDeveloper === dev.idDeveloper && (
+            <Link
+              to="/modifier-developer"
+              className={`btn btn-petit ${styles.editProfileButton}`}
             >
-              📄 Télécharger le CV
-            </a>
-          ) : (
-            <span className={styles.texte}>
-              Aucun CV ajouté.
-            </span>
+              Modifier mon profil
+            </Link>
           )}
 
-          {dev.linkedin && (
-            <a
-              className="btn btn-petit btn-secondaire"
-              href={dev.linkedin}
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
+          {/* Formulaire d'évaluation */}
+          {peutEvaluer && (
+            <div className={`carte ${styles.formCarte}`}>
+              <EvaluationForm developerId={dev.idDeveloper} />
+            </div>
           )}
+        </main>
 
-          {dev.github && (
-            <a
-              className="btn btn-petit btn-secondaire"
-              href={dev.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
-          )}
-        </div>
+        {/* Liste des évaluations approuvées */}
+        <aside className="carte">
+          <EvaluationList developerId={dev.idDeveloper} />
+        </aside>
       </div>
-
-      {/* Modification du profil par son propriétaire */}
-      {user && user.idDeveloper === dev.idDeveloper && (
-        <Link
-          to="/modifier-developer"
-          className="btn"
-          style={{ marginTop: 20 }}
-        >
-          Modifier mon profil
-        </Link>
-      )}
-
-      {/* Liste des évaluations approuvées */}
-      <div className="carte" style={{ marginTop: 20 }}>
-        <EvaluationList developerId={dev.idDeveloper} />
-      </div>
-
-      {/* Formulaire d'évaluation */}
-      {peutEvaluer && (
-        <div className="carte" style={{ marginTop: 20 }}>
-          <EvaluationForm developerId={dev.idDeveloper} />
-        </div>
-      )}
 
     </div>
   );

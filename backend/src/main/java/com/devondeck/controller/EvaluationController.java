@@ -15,7 +15,6 @@ import com.devondeck.dto.EvaluationRequestDTO;
 import com.devondeck.repository.DeveloperRepository;
 import com.devondeck.repository.UserRepository;
 import com.devondeck.service.EvaluationService;
-import com.devondeck.dto.ModerationRequestDTO;
 
 @RestController
 @RequestMapping("/api/evaluations")
@@ -108,12 +107,9 @@ public class EvaluationController {
     }
 
     // Refuser une évaluation (ADMIN)
-    // Refuser une évaluation (ADMIN) : motif obligatoire
     @PutMapping("/admin/{id}/reject")
-    public Evaluation refuserEvaluation(
-            @PathVariable Long id,
-            @RequestBody ModerationRequestDTO request) {
-        return evaluationService.refuserEvaluation(id, request.getMotif());
+    public Evaluation refuserEvaluation(@PathVariable Long id) {
+        return evaluationService.refuserEvaluation(id);
     }
 
     // Afficher les évaluations refusées (ADMIN)

@@ -1,29 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api";
-
-const MOTIFS = [
-    {
-        id: "injure",
-        label: "Propos injurieux ou diffamatoires (R3)",
-        texte: "Le commentaire contient des propos injurieux ou diffamatoires."
-    },
-    {
-        id: "coordonnees",
-        label: "Coordonnées personnelles ou liens (R2)",
-        texte: "Le commentaire contient des coordonnées personnelles ou des liens externes."
-    },
-    {
-        id: "horsSujet",
-        label: "Hors sujet, non professionnel (R4)",
-        texte: "Le commentaire ne porte pas sur le travail ou le comportement professionnel du développeur."
-    },
-    {
-        id: "insuffisant",
-        label: "Avis non justifié (R4)",
-        texte: "L'avis n'est pas suffisamment justifié pour être publié."
-    },
-    { id: "autre", label: "Autre motif", texte: "" }
-];
+import styles from "./EvaluationsAdmin.module.css";
 
 function EvaluationsAdmin() {
     const [evaluationsEnAttente, setEvaluationsEnAttente] = useState([]);
@@ -33,11 +10,6 @@ function EvaluationsAdmin() {
     const [message, setMessage] = useState("");
     const [chargement, setChargement] = useState(true);
     const [enCours, setEnCours] = useState(null);
-
-    // Formulaire de refus
-    const [refusId, setRefusId] = useState(null);
-    const [motifChoisi, setMotifChoisi] = useState("injure");
-    const [motifTexte, setMotifTexte] = useState(MOTIFS[0].texte);
 
     async function chargerEvaluations() {
         try {
@@ -95,35 +67,14 @@ function EvaluationsAdmin() {
         }
     }
 
-    function ouvrirRefus(evaluation) {
+    async function refuser(id) {
         reinitialiser();
-        setRefusId(evaluation.idEvaluation);
-        setMotifChoisi(MOTIFS[0].id);
-        setMotifTexte(MOTIFS[0].texte);
-    }
-
-    function changerMotif(id) {
-        setMotifChoisi(id);
-        setMotifTexte(MOTIFS.find((m) => m.id === id).texte);
-    }
-
-    // R6 : refus motivé obligatoire
-    async function confirmerRefus(id) {
-        const motif = motifTexte.trim();
-
-        if (motif.length < 10) {
-            setErreur("Le motif de refus est obligatoire (10 caractères minimum).");
-            return;
-        }
-
-        setErreur("");
         setMessage("");
         setEnCours(id);
 
         try {
-            await api(`/evaluations/admin/${id}/reject`, "PUT", { motif });
-            setMessage("Évaluation refusée. Le motif a été enregistré.");
-            setRefusId(null);
+            await api(`/evaluations/admin/${id}/reject`, "PUT");
+            setMessage("Évaluation refusée.");
             await chargerEvaluations();
         } catch (error) {
             setErreur(error.message);
@@ -246,60 +197,6 @@ function EvaluationsAdmin() {
                     </div>
                 )}
 
-                {/* Formulaire de refus */}
-                {type === "pending" && refusId === id && (
-                    <div
-                        style={{
-                            background: "#f6f5fa",
-                            borderRadius: "8px",
-                            padding: "14px",
-                            margin: "12px 0"
-                        }}
-                    >
-                        <label style={{ fontSize: "13px", fontWeight: "600" }}>
-                            Règle non respectée
-                        </label>
-                        <select
-                            value={motifChoisi}
-                            onChange={(e) => changerMotif(e.target.value)}
-                            style={{ display: "block", width: "100%", margin: "6px 0 10px", padding: "8px" }}
-                        >
-                            {MOTIFS.map((m) => (
-                                <option key={m.id} value={m.id}>
-                                    {m.label}
-                                </option>
-                            ))}
-                        </select>
-
-                        <label style={{ fontSize: "13px", fontWeight: "600" }}>
-                            Motif du refus (obligatoire)
-                        </label>
-                        <textarea
-                            value={motifTexte}
-                            onChange={(e) => setMotifTexte(e.target.value)}
-                            rows={3}
-                            maxLength={500}
-                            style={{ display: "block", width: "100%", margin: "6px 0 10px", padding: "8px" }}
-                        />
-
-                        <div style={{ display: "flex", gap: "9px" }}>
-                            <button
-                                disabled={occupe}
-                                onClick={() => confirmerRefus(id)}
-                                style={{ ...styleBouton, background: "#984747", color: "white" }}
-                            >
-                                Confirmer le refus
-                            </button>
-                            <button
-                                onClick={() => setRefusId(null)}
-                                style={{ ...styleBouton, background: "#eeeef2", color: "#444" }}
-                            >
-                                Annuler
-                            </button>
-                        </div>
-                    </div>
-                )}
-
                 <div
                     style={{
                         display: "flex",
@@ -308,7 +205,7 @@ function EvaluationsAdmin() {
                         marginTop: "15px"
                     }}
                 >
-                    {type === "pending" && refusId !== id && (
+                    {type === "pending" && (
                         <>
                             <button
                                 disabled={occupe}
@@ -320,7 +217,7 @@ function EvaluationsAdmin() {
 
                             <button
                                 disabled={occupe}
-                                onClick={() => ouvrirRefus(evaluation)}
+                                onClick={() => refuser(id)}
                                 style={{ ...styleBouton, background: "#eeeef2", color: "#444" }}
                             >
                                 Refuser
@@ -359,36 +256,14 @@ function EvaluationsAdmin() {
     }
 
     if (chargement) {
-        return <p>Chargement des évaluations...</p>;
+        return <p className={styles.chargement}>Chargement des évaluations...</p>;
     }
 
     return (
-        <div>
+        <div className={styles.evaluations}>
             <h2 style={{ color: "#29263d", marginBottom: "15px" }}>
                 Gestion des évaluations
             </h2>
-
-            {/* Règles de modération */}
-            <details
-                style={{
-                    background: "#f6f5fa",
-                    borderRadius: "10px",
-                    padding: "12px 16px",
-                    marginBottom: "15px"
-                }}
-            >
-                <summary style={{ cursor: "pointer", fontWeight: "600", color: "#29263d" }}>
-                    Règles de modération
-                </summary>
-                <ul style={{ margin: "10px 0 0", paddingLeft: "20px", color: "#555", lineHeight: 1.7 }}>
-                    <li><strong>R1</strong> : commentaire de 10 à 1000 caractères.</li>
-                    <li><strong>R2</strong> : aucun lien, email ni numéro de téléphone.</li>
-                    <li><strong>R3</strong> : aucun propos injurieux ou diffamatoire.</li>
-                    <li><strong>R4</strong> : avis professionnel et justifié.</li>
-                    <li><strong>R5</strong> : seule une évaluation en attente peut être modérée.</li>
-                    <li><strong>R6</strong> : tout refus doit être motivé.</li>
-                </ul>
-            </details>
 
             {erreur && <p style={{ color: "#984747" }}>{erreur}</p>}
             {message && <p style={{ color: "#5146a5" }}>{message}</p>}
