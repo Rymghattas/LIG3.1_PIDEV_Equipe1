@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.2
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Hôte : localhost:3306
--- Généré le : jeu. 17 déc. 2026 à 20:12
--- Version du serveur : 5.7.24
--- Version de PHP : 8.3.1
+-- Host: 127.0.0.1
+-- Generation Time: Dec 19, 2026 at 03:36 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,52 +18,55 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Base de données : `devondeck`
+-- Database: `devondeck`
 --
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `applications`
+-- Table structure for table `applications`
 --
 
 CREATE TABLE `applications` (
   `id_application` bigint(20) NOT NULL,
   `id_developer` bigint(20) NOT NULL,
   `id_offer` bigint(20) NOT NULL,
-  `cover_letter` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `application_date` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `status` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `cover_letter` varchar(255) DEFAULT NULL,
+  `application_date` datetime NOT NULL DEFAULT current_timestamp(),
+  `status` varchar(255) DEFAULT NULL,
+  `cover_letter_file` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `applications`
+-- Dumping data for table `applications`
 --
 
-INSERT INTO `applications` (`id_application`, `id_developer`, `id_offer`, `cover_letter`, `application_date`, `status`) VALUES
-(1, 6, 2, 'je veut postuler sur ce poste', '2026-12-17 19:19:45', 'EN_ATTENTE');
+INSERT INTO `applications` (`id_application`, `id_developer`, `id_offer`, `cover_letter`, `application_date`, `status`, `cover_letter_file`) VALUES
+(1, 6, 2, 'je veut postuler sur ce poste', '2026-12-17 19:19:45', 'EN_ATTENTE', NULL),
+(2, 8, 1, 'Bonjour, je suis très intéressé(e) par cette offre. Mes compétences correspondent au profil recherché et je serais ravi(e) de contribuer à votre équipe. Je reste disponible pour un entretien. Cordialement.', '2026-12-17 23:02:56', 'EN_ATTENTE', NULL),
+(3, 8, 6, 'Bonjour, je suis très intéressé(e) par cette offre. Mes compétences correspondent au profil recherché et je serais ravi(e) de contribuer à votre équipe. Je reste disponible pour un entretien. Cordialement.', '2026-12-17 23:15:35', 'ACCEPTEE', NULL);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `developers`
+-- Table structure for table `developers`
 --
 
 CREATE TABLE `developers` (
   `id_developer` bigint(20) NOT NULL,
   `id_user` bigint(20) NOT NULL,
-  `full_name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `full_name` varchar(255) DEFAULT NULL,
   `birth_date` date DEFAULT NULL,
-  `phone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `bio` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `niveau_etudes` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `cv` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `linkedin` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `github` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `phone` varchar(255) DEFAULT NULL,
+  `bio` varchar(255) DEFAULT NULL,
+  `niveau_etudes` varchar(255) DEFAULT NULL,
+  `cv` varchar(255) DEFAULT NULL,
+  `linkedin` varchar(255) DEFAULT NULL,
+  `github` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `developers`
+-- Dumping data for table `developers`
 --
 
 INSERT INTO `developers` (`id_developer`, `id_user`, `full_name`, `birth_date`, `phone`, `bio`, `niveau_etudes`, `cv`, `linkedin`, `github`) VALUES
@@ -79,17 +82,17 @@ INSERT INTO `developers` (`id_developer`, `id_user`, `full_name`, `birth_date`, 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `developer_skills`
+-- Table structure for table `developer_skills`
 --
 
 CREATE TABLE `developer_skills` (
   `id_developer` bigint(20) NOT NULL,
   `id_skill` bigint(20) NOT NULL,
-  `level` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `level` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `developer_skills`
+-- Dumping data for table `developer_skills`
 --
 
 INSERT INTO `developer_skills` (`id_developer`, `id_skill`, `level`) VALUES
@@ -145,22 +148,47 @@ INSERT INTO `developer_skills` (`id_developer`, `id_skill`, `level`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `experiences`
+-- Table structure for table `evaluations`
+--
+
+CREATE TABLE `evaluations` (
+  `id_evaluation` bigint(20) NOT NULL,
+  `comment` varchar(1000) NOT NULL,
+  `date_evaluation` datetime(6) DEFAULT NULL,
+  `rating` int(11) NOT NULL,
+  `status` enum('APPROUVEE','EN_ATTENTE','REFUSEE') NOT NULL,
+  `developer_id` bigint(20) NOT NULL,
+  `reviewer_id` bigint(20) NOT NULL,
+  `motif_refus` varchar(500) DEFAULT NULL,
+  `date_moderation` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `evaluations`
+--
+
+INSERT INTO `evaluations` (`id_evaluation`, `comment`, `date_evaluation`, `rating`, `status`, `developer_id`, `reviewer_id`, `motif_refus`, `date_moderation`) VALUES
+(2, 'hhhhhhhhhh hhhhhhhhhhhh hhhhhhhhh', '2026-12-19 15:32:07.000000', 5, 'REFUSEE', 1, 5, 'Le commentaire contient des propos injurieux ou diffamatoires.', '2026-12-19 15:33:11');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `experiences`
 --
 
 CREATE TABLE `experiences` (
   `id_experience` bigint(20) NOT NULL,
   `id_developer` bigint(20) NOT NULL,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `company` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `position` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `description` varchar(2000) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `company` varchar(255) DEFAULT NULL,
+  `position` varchar(150) DEFAULT NULL,
+  `description` varchar(2000) DEFAULT NULL,
   `start_date` date DEFAULT NULL,
   `end_date` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `experiences`
+-- Dumping data for table `experiences`
 --
 
 INSERT INTO `experiences` (`id_experience`, `id_developer`, `title`, `company`, `position`, `description`, `start_date`, `end_date`) VALUES
@@ -170,49 +198,75 @@ INSERT INTO `experiences` (`id_experience`, `id_developer`, `title`, `company`, 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `offers`
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `id_notification` bigint(20) NOT NULL,
+  `date_creation` datetime(6) NOT NULL,
+  `id_user` bigint(20) NOT NULL,
+  `lue` bit(1) NOT NULL,
+  `message` varchar(255) NOT NULL,
+  `type` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`id_notification`, `date_creation`, `id_user`, `lue`, `message`, `type`) VALUES
+(1, '2026-12-17 22:49:56.000000', 1, b'0', 'Ceci est un test', 'TEST'),
+(2, '2026-12-17 23:02:55.789395', 2, b'0', 'yekken mariem a postulé à votre offre : BI developer', 'NOUVELLE_CANDIDATURE'),
+(3, '2026-12-17 23:15:34.547272', 13, b'0', 'yekken mariem a postulé à votre offre : Développeur Full Stack', 'NOUVELLE_CANDIDATURE'),
+(4, '2026-12-17 23:17:12.144173', 12, b'1', 'Votre candidature pour « Développeur Full Stack » a été acceptée.', 'CANDIDATURE_ACCEPTEE');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `offers`
 --
 
 CREATE TABLE `offers` (
   `id_offer` bigint(20) NOT NULL,
   `id_organization` bigint(20) NOT NULL,
-  `title` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
-  `city` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `contract_type` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `work_mode` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `study_level` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(200) NOT NULL,
+  `description` text DEFAULT NULL,
+  `city` varchar(255) DEFAULT NULL,
+  `contract_type` varchar(255) DEFAULT NULL,
+  `work_mode` varchar(255) DEFAULT NULL,
+  `study_level` varchar(255) DEFAULT NULL,
   `publication_date` date DEFAULT NULL,
   `deadline` date DEFAULT NULL,
-  `status` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `status` varchar(255) DEFAULT NULL,
+  `urgent` tinyint(1) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `offers`
+-- Dumping data for table `offers`
 --
 
-INSERT INTO `offers` (`id_offer`, `id_organization`, `title`, `description`, `city`, `contract_type`, `work_mode`, `study_level`, `publication_date`, `deadline`, `status`) VALUES
-(1, 1, 'BI developer', 'competent en programmation avec Python', 'Tunis', 'Full-Time', 'Présentiel', 'Master', '2026-12-06', NULL, 'PUBLIEE'),
-(2, 3, 'Chargé(e) de Developpement (H/F)', 'Missions principales:\n-Analyser les ventes, les performances commerciales et le comportement des clients.\n-Concevoir et automatiser les tableaux de bord et les reportings (KPI).\n-Identifier les tendances, les écarts et les opportunités d\'amélioration\nExigences de l\'emploi:\n-Maîtrise des outils d\'analyse statistique.\n-Connaissances en Intelligence Artificielle et automatisation.', 'Tunis', 'Full-Time', 'Présentiel', 'Master', '2026-12-07', NULL, 'PUBLIEE'),
-(3, 4, 'Stagiaire PFE développement mobile', 'Infoprodigital propose un stage PFE portant sur la conception et le développement d\'une application mobile intelligente', 'Tunis', 'Stage', 'Présentiel', 'Licence', '2026-12-17', NULL, 'PUBLIEE'),
-(4, 4, 'Data Analyst (H/F)', 'Dans le cadre de notre développement, nous recherchons un(e) Data Analyst pour rejoindre notre équipe.', 'Tunis', 'Full-Time', 'Hybride', 'Master', '2026-12-17', NULL, 'PUBLIEE'),
-(5, 1, 'Stage PFE Data Scientist', 'Le rôle de stagiaire PFE Data Scientist est crucial pour notre entreprise. Vous serez chargé de travailler sur des projets de data science et d\'analyser des données,', 'Tunis', 'Stage', 'Hybride', 'Master', '2026-12-17', NULL, 'PUBLIEE'),
-(6, 5, 'Développeur Full Stack', 'Rejoindre CAFPI Tunisie, c’est intégrer un environnement structuré, dynamique et en pleine croissance, où la rigueur et l’esprit d’équipe contribuent à la réussite collective', 'Tunis', 'Full-Time', 'Présentiel', 'Tous niveaux', '2026-12-17', NULL, 'PUBLIEE');
+INSERT INTO `offers` (`id_offer`, `id_organization`, `title`, `description`, `city`, `contract_type`, `work_mode`, `study_level`, `publication_date`, `deadline`, `status`, `urgent`) VALUES
+(1, 1, 'BI developer', 'competent en programmation avec Python', 'Tunis', 'Full-Time', 'Présentiel', 'Master', '2026-12-06', NULL, 'PUBLIEE', 0),
+(2, 3, 'Chargé(e) de Developpement (H/F)', 'Missions principales:\n-Analyser les ventes, les performances commerciales et le comportement des clients.\n-Concevoir et automatiser les tableaux de bord et les reportings (KPI).\n-Identifier les tendances, les écarts et les opportunités d\'amélioration\nExigences de l\'emploi:\n-Maîtrise des outils d\'analyse statistique.\n-Connaissances en Intelligence Artificielle et automatisation.', 'Tunis', 'Full-Time', 'Présentiel', 'Master', '2026-12-07', NULL, 'PUBLIEE', 0),
+(3, 4, 'Stagiaire PFE développement mobile', 'Infoprodigital propose un stage PFE portant sur la conception et le développement d\'une application mobile intelligente', 'Tunis', 'Stage', 'Présentiel', 'Licence', '2026-12-17', NULL, 'PUBLIEE', 0),
+(4, 4, 'Data Analyst (H/F)', 'Dans le cadre de notre développement, nous recherchons un(e) Data Analyst pour rejoindre notre équipe.', 'Tunis', 'Full-Time', 'Hybride', 'Master', '2026-12-17', NULL, 'PUBLIEE', 0),
+(5, 1, 'Stage PFE Data Scientist', 'Le rôle de stagiaire PFE Data Scientist est crucial pour notre entreprise. Vous serez chargé de travailler sur des projets de data science et d\'analyser des données,', 'Tunis', 'Stage', 'Hybride', 'Master', '2026-12-17', NULL, 'PUBLIEE', 0),
+(6, 5, 'Développeur Full Stack', 'Rejoindre CAFPI Tunisie, c’est intégrer un environnement structuré, dynamique et en pleine croissance, où la rigueur et l’esprit d’équipe contribuent à la réussite collective', 'Tunis', 'Full-Time', 'Présentiel', 'Tous niveaux', '2026-12-17', NULL, 'PUBLIEE', 0);
 
 -- --------------------------------------------------------
 
 --
--- Structure de la table `offer_skills`
+-- Table structure for table `offer_skills`
 --
 
 CREATE TABLE `offer_skills` (
   `id_offer` bigint(20) NOT NULL,
   `id_skill` bigint(20) NOT NULL,
-  `is_required` tinyint(1) NOT NULL DEFAULT '1'
+  `is_required` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `offer_skills`
+-- Dumping data for table `offer_skills`
 --
 
 INSERT INTO `offer_skills` (`id_offer`, `id_skill`, `is_required`) VALUES
@@ -231,25 +285,25 @@ INSERT INTO `offer_skills` (`id_offer`, `id_skill`, `is_required`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `organizations`
+-- Table structure for table `organizations`
 --
 
 CREATE TABLE `organizations` (
   `id_organization` bigint(20) NOT NULL,
   `id_user` bigint(20) NOT NULL,
-  `name` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci,
-  `sector` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `website` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `country` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `city` varchar(120) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `organization_size` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `phone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `name` varchar(200) NOT NULL,
+  `description` text DEFAULT NULL,
+  `sector` varchar(255) DEFAULT NULL,
+  `website` varchar(255) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `country` varchar(255) DEFAULT NULL,
+  `city` varchar(255) DEFAULT NULL,
+  `organization_size` varchar(255) DEFAULT NULL,
+  `phone` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `organizations`
+-- Dumping data for table `organizations`
 --
 
 INSERT INTO `organizations` (`id_organization`, `id_user`, `name`, `description`, `sector`, `website`, `address`, `country`, `city`, `organization_size`, `phone`) VALUES
@@ -262,17 +316,17 @@ INSERT INTO `organizations` (`id_organization`, `id_user`, `name`, `description`
 -- --------------------------------------------------------
 
 --
--- Structure de la table `skills`
+-- Table structure for table `skills`
 --
 
 CREATE TABLE `skills` (
   `id_skill` bigint(20) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `category` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL
+  `name` varchar(255) DEFAULT NULL,
+  `category` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `skills`
+-- Dumping data for table `skills`
 --
 
 INSERT INTO `skills` (`id_skill`, `name`, `category`) VALUES
@@ -293,20 +347,20 @@ INSERT INTO `skills` (`id_skill`, `name`, `category`) VALUES
 -- --------------------------------------------------------
 
 --
--- Structure de la table `users`
+-- Table structure for table `users`
 --
 
 CREATE TABLE `users` (
   `id_user` bigint(20) NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT 'Mot de passe hashé (BCrypt)',
-  `role` enum('DEVELOPER','ORGANIZATION') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `status` tinyint(1) NOT NULL DEFAULT '1'
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL COMMENT 'Mot de passe hashé (BCrypt)',
+  `role` enum('DEVELOPER','ORGANIZATION','ADMIN') NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `status` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Déchargement des données de la table `users`
+-- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id_user`, `email`, `password`, `role`, `created_at`, `status`) VALUES
@@ -322,14 +376,15 @@ INSERT INTO `users` (`id_user`, `email`, `password`, `role`, `created_at`, `stat
 (10, 'lina.benhamed@isgb.ucar.tn', '$2a$10$fF0PWJAUUCwduMzU6O.Oju3HoR384wMzwOKNoNNobt9fytwL61liW', 'DEVELOPER', '2026-12-16 15:16:12', 1),
 (11, 'samar.benibrahim@isgb.ucar.tn', '$2a$10$X9Ypb8YLHm4e915y094UB.Kxu/W.w0zBHTErlWDCB2lRoIuVQuo52', 'DEVELOPER', '2026-12-16 15:18:59', 1),
 (12, 'mariem.yekken@isgb.ucar.tn', '$2a$10$qERBED0i0VGZaYW0Q.M9iuKOYWi88/6PedUXEi4bYAASyIYswK63q', 'DEVELOPER', '2026-12-16 15:20:37', 1),
-(13, 'cafpi@gmail.com', '$2a$10$uilA6oyGbte.QlfuJLgGv.WOEDOMu7x/fI3L8nJ5rR.4H1TEnlhEa', 'ORGANIZATION', '2026-12-17 21:02:17', 1);
+(13, 'cafpi@gmail.com', '$2a$10$uilA6oyGbte.QlfuJLgGv.WOEDOMu7x/fI3L8nJ5rR.4H1TEnlhEa', 'ORGANIZATION', '2026-12-17 21:02:17', 1),
+(14, 'admin@devondeck.com', '$2a$10$vZZocPadta.Z0.zwkGwAgO206Xws9ceom18wCa0AtGxewbSdw7W2e', 'ADMIN', '2026-12-18 19:57:04', 1);
 
 --
--- Index pour les tables déchargées
+-- Indexes for dumped tables
 --
 
 --
--- Index pour la table `applications`
+-- Indexes for table `applications`
 --
 ALTER TABLE `applications`
   ADD PRIMARY KEY (`id_application`),
@@ -337,152 +392,185 @@ ALTER TABLE `applications`
   ADD KEY `fk_application_offer` (`id_offer`);
 
 --
--- Index pour la table `developers`
+-- Indexes for table `developers`
 --
 ALTER TABLE `developers`
   ADD PRIMARY KEY (`id_developer`),
   ADD UNIQUE KEY `id_user` (`id_user`);
 
 --
--- Index pour la table `developer_skills`
+-- Indexes for table `developer_skills`
 --
 ALTER TABLE `developer_skills`
   ADD PRIMARY KEY (`id_developer`,`id_skill`),
   ADD KEY `fk_developer_skills_skill` (`id_skill`);
 
 --
--- Index pour la table `experiences`
+-- Indexes for table `evaluations`
+--
+ALTER TABLE `evaluations`
+  ADD PRIMARY KEY (`id_evaluation`),
+  ADD KEY `FKjn0o79b0e8i3ch581ljqi75wq` (`developer_id`),
+  ADD KEY `FKfusbp2bta530netjce6yrt4gd` (`reviewer_id`);
+
+--
+-- Indexes for table `experiences`
 --
 ALTER TABLE `experiences`
   ADD PRIMARY KEY (`id_experience`),
   ADD KEY `fk_experience_developer` (`id_developer`);
 
 --
--- Index pour la table `offers`
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`id_notification`);
+
+--
+-- Indexes for table `offers`
 --
 ALTER TABLE `offers`
   ADD PRIMARY KEY (`id_offer`),
   ADD KEY `fk_offer_organization` (`id_organization`);
 
 --
--- Index pour la table `offer_skills`
+-- Indexes for table `offer_skills`
 --
 ALTER TABLE `offer_skills`
   ADD PRIMARY KEY (`id_offer`,`id_skill`),
   ADD KEY `fk_offer_skills_skill` (`id_skill`);
 
 --
--- Index pour la table `organizations`
+-- Indexes for table `organizations`
 --
 ALTER TABLE `organizations`
   ADD PRIMARY KEY (`id_organization`),
   ADD UNIQUE KEY `id_user` (`id_user`);
 
 --
--- Index pour la table `skills`
+-- Indexes for table `skills`
 --
 ALTER TABLE `skills`
   ADD PRIMARY KEY (`id_skill`),
   ADD UNIQUE KEY `name` (`name`);
 
 --
--- Index pour la table `users`
+-- Indexes for table `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id_user`),
   ADD UNIQUE KEY `email` (`email`);
 
 --
--- AUTO_INCREMENT pour les tables déchargées
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT pour la table `applications`
+-- AUTO_INCREMENT for table `applications`
 --
 ALTER TABLE `applications`
-  MODIFY `id_application` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_application` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT pour la table `developers`
+-- AUTO_INCREMENT for table `developers`
 --
 ALTER TABLE `developers`
   MODIFY `id_developer` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
--- AUTO_INCREMENT pour la table `experiences`
+-- AUTO_INCREMENT for table `evaluations`
+--
+ALTER TABLE `evaluations`
+  MODIFY `id_evaluation` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `experiences`
 --
 ALTER TABLE `experiences`
   MODIFY `id_experience` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT pour la table `offers`
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `id_notification` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `offers`
 --
 ALTER TABLE `offers`
   MODIFY `id_offer` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT pour la table `organizations`
+-- AUTO_INCREMENT for table `organizations`
 --
 ALTER TABLE `organizations`
   MODIFY `id_organization` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
--- AUTO_INCREMENT pour la table `skills`
+-- AUTO_INCREMENT for table `skills`
 --
 ALTER TABLE `skills`
   MODIFY `id_skill` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
--- AUTO_INCREMENT pour la table `users`
+-- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id_user` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id_user` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
--- Contraintes pour les tables déchargées
+-- Constraints for dumped tables
 --
 
 --
--- Contraintes pour la table `applications`
+-- Constraints for table `applications`
 --
 ALTER TABLE `applications`
   ADD CONSTRAINT `fk_application_developer` FOREIGN KEY (`id_developer`) REFERENCES `developers` (`id_developer`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_application_offer` FOREIGN KEY (`id_offer`) REFERENCES `offers` (`id_offer`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `developers`
+-- Constraints for table `developers`
 --
 ALTER TABLE `developers`
   ADD CONSTRAINT `fk_developer_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `developer_skills`
+-- Constraints for table `developer_skills`
 --
 ALTER TABLE `developer_skills`
   ADD CONSTRAINT `fk_developer_skills_developer` FOREIGN KEY (`id_developer`) REFERENCES `developers` (`id_developer`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_developer_skills_skill` FOREIGN KEY (`id_skill`) REFERENCES `skills` (`id_skill`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `experiences`
+-- Constraints for table `evaluations`
+--
+ALTER TABLE `evaluations`
+  ADD CONSTRAINT `FKfusbp2bta530netjce6yrt4gd` FOREIGN KEY (`reviewer_id`) REFERENCES `users` (`id_user`),
+  ADD CONSTRAINT `FKjn0o79b0e8i3ch581ljqi75wq` FOREIGN KEY (`developer_id`) REFERENCES `developers` (`id_developer`);
+
+--
+-- Constraints for table `experiences`
 --
 ALTER TABLE `experiences`
   ADD CONSTRAINT `fk_experience_developer` FOREIGN KEY (`id_developer`) REFERENCES `developers` (`id_developer`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `offers`
+-- Constraints for table `offers`
 --
 ALTER TABLE `offers`
   ADD CONSTRAINT `fk_offer_organization` FOREIGN KEY (`id_organization`) REFERENCES `organizations` (`id_organization`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `offer_skills`
+-- Constraints for table `offer_skills`
 --
 ALTER TABLE `offer_skills`
   ADD CONSTRAINT `fk_offer_skills_offer` FOREIGN KEY (`id_offer`) REFERENCES `offers` (`id_offer`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_offer_skills_skill` FOREIGN KEY (`id_skill`) REFERENCES `skills` (`id_skill`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Contraintes pour la table `organizations`
+-- Constraints for table `organizations`
 --
 ALTER TABLE `organizations`
   ADD CONSTRAINT `fk_organization_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;

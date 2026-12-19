@@ -1,0 +1,83 @@
+.liste {
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.titre {
+  margin: 0 0 18px;
+  color: #29263d;
+  font-size: 22px;
+  text-align: left;
+}
+
+.elements {
+  display: grid;
+  gap: 14px;
+}
+
+.evaluation {
+  padding: 18px 20px;
+  border: 1px solid #ece9f3;
+  border-left: 4px solid #7048d8;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #fcfbff, #fff);
+  text-align: left;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.etoiles {
+  color: #e6a51a;
+  font-size: 20px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.note {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f0edff;
+  color: #55419d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.commentaire {
+  margin: 12px 0 0;
+  color: #514e61;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vide,
+.etat {
+  margin: 0;
+  color: #77738b;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.erreur {
+  margin: 0;
+  color: #a3333b;
+  line-height: 1.6;
+  text-align: left;
+}
+
+@media (max-width: 480px) {
+  .evaluation {
+    padding: 15px;
+  }
+
+  .titre {
+    font-size: 20px;
+  }
+}

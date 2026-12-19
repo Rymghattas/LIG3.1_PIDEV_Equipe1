@@ -56,6 +56,11 @@ public class OfferService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Offre introuvable"));
     }
 
+    public List<Offer> afficherOffresPubliees() {
+        return offerRepository.findByStatusOrderByUrgentDescPublicationDateDesc("PUBLIEE");
+    }
+
+
     public Offer modifierOffer(Long id, Offer nouvelleOffer) {
         Offer offer = afficherOffer(id);
 
