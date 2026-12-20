@@ -19,7 +19,8 @@ function ProfilDeveloppeur({ user }) {
       .catch((e) => setErreur(e.message));
   }, [id]);
 
-  if (!dev) {
+  /*nethakou mrl maaloumet wslou ou nn*/
+  if (!dev)/*mezelt nulll*/ {
     return (
       <p className="page vide">
         {erreur || "Chargement du profil..."}

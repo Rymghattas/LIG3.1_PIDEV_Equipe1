@@ -45,9 +45,13 @@ public class SecurityConfig {
                         // Protection des évaluations réservées à l'ADMIN
                         .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
 
-                        // Les autres opérations nécessitent une authentification
+                        // Protection des évaluations
                         .requestMatchers("/api/evaluations/**").authenticated()
 
+                        // Protection du Chatbot
+                        .requestMatchers("/api/chatbot/**").authenticated()
+
+                        // Les autres opérations
                         .anyRequest().permitAll()
                 );
 

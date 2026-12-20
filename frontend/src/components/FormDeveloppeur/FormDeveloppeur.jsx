@@ -33,18 +33,34 @@ function FormDeveloppeur({ setUser }) {
     const e = {};
     if (form.fullName.trim().length < 2) e.fullName = "Saisissez au moins 2 caractères.";
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) e.email = "Saisissez une adresse e-mail valide.";
-    if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(form.password)) {
+    if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(form.password))
+      /*1. (?=.*[A-Za-z]): le mot de passe doit contenir au moins une lettre.
+       2. (?=.*\d): le mot de passe doit contenir au moins un chiffre.
+      3. .{8,}: le mot de passe doit contenir au moins 8 caractères.*/ 
+      {
       e.password = "Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.";
     }
     if (form.confirmation !== form.password) e.confirmation = "Les mots de passe ne correspondent pas.";
+    /* password = Mariem123
+     confirmation = Mariem123 
+     ok*/
     if (form.birthDate === "") e.birthDate = "Ce champ est obligatoire.";
     else if (new Date(form.birthDate) > new Date()) e.birthDate = "La date ne peut pas être dans le futur.";
     if (form.phone.replace(/\D/g, "").length !== 8) e.phone = "Saisissez un numéro tunisien de 8 chiffres.";
+    /*- \D: ay caractère moch chiffre.
+     - g: global, ya3ni kol les caractères non numériques.
+    - replace: tna7i les caractères eli mahoumch chiffres.*/
+    /*baad l 12 345 678 ==>  12345678*/
     if (technologies.length === 0) e.technologies = "Choisissez au moins un langage.";
     if (form.linkedin && !/^https?:\/\/.+/.test(form.linkedin)) e.linkedin = "Le lien doit commencer par http:// ou https://.";
     if (form.github && !/^https?:\/\/.+/.test(form.github)) e.github = "Le lien doit commencer par http:// ou https://.";
+    /*- cv: est-ce que utilisateur attaché fichier?
+     - cv.name: esm fichier.
+     - pdf|doc|docx: formats autorisés.
+     - i: ma yfar9ch bin majuscules w minuscules.*/
     if (cv && !/\.(pdf|doc|docx)$/i.test(cv.name)) e.cv = "Le CV doit être au format PDF, DOC ou DOCX.";
     else if (cv && cv.size > 5 * 1024 * 1024) e.cv = "Le CV ne doit pas dépasser 5 Mo.";
+    /*1024 * 1024: conversion vers Mo.*/
     return e;
   }
 

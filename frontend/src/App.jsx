@@ -2,6 +2,7 @@
 import "./App.css";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
 import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -19,6 +20,7 @@ import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisati
 import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
 import Admin from "./components/Admin/Admin";
+import Chatbot from "./components/Chatbot/Chatbot";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -27,6 +29,7 @@ function App() {
   return (
     <BrowserRouter>
       <div className="app">
+
         <Header user={user} setUser={setUser} />
 
         <Routes>
@@ -40,7 +43,7 @@ function App() {
           <Route path="/developpeurs/:id" element={<ProfilDeveloppeur user={user} />} />
           <Route path="/organisations/:id" element={<ProfilOrganisation user={user} />} />
 
-          {/* Notifications : développeur et organisation */}
+          {/* Notifications */}
           <Route
             path="/notifications"
             element={
@@ -109,7 +112,7 @@ function App() {
             }
           />
 
-          {/* Espace administrateur : accès après authentification */}
+          {/* Espace administrateur */}
           <Route
             path="/admin"
             element={
@@ -121,10 +124,17 @@ function App() {
             }
           />
 
-          <Route path="*" element={<p className="page vide">Page introuvable</p>} />
+          <Route
+            path="*"
+            element={<p className="page vide">Page introuvable</p>}
+          />
         </Routes>
 
+        {/* Chatbot accessible à tous */}
+        <Chatbot user={user} />
+
         <Footer />
+
       </div>
     </BrowserRouter>
   );
