@@ -10,85 +10,137 @@ function Messagerie({ user }) {
   const [contenu, setContenu] = useState("");
   const [erreur, setErreur] = useState("");
   const [compteurs, setCompteurs] = useState({});
+  const [chargement, setChargement] = useState(false);
 
-  const estOrganisation = user?.role === "ORGANISATION";
   const currentUserId = user?.idUser || user?.user?.idUser;
 
-  // Charger les interlocuteurs selon le rôle
-  useEffect(() => {
-    if (!user) return;
-
-    const endpoint = estOrganisation ? "/developers" : "/organizations";
-
-    api(endpoint)
-      .then((donnees) => setInterlocuteurs(donnees))
-      .catch((e) => setErreur(e.message));
-  }, [user, estOrganisation]);
-
-  // Charger le nombre de messages non lus
-  async function chargerCompteurs() {
-    if (estOrganisation) return;
-
+  async function chargerInterlocuteurs(idSelectionne = null) {
     try {
+      setChargement(true);
+      setErreur("");
+
+      const [developers, organizations, conversations] =
+        await Promise.all([
+          api("/developers"),
+          api("/organizations"),
+          api("/messages/conversations"),
+        ]);
+
+      const profils = new Map();
+
+      developers.forEach((d) => {
+        if (d.user?.idUser) {
+          profils.set(String(d.user.idUser), {
+            user: d.user,
+            nom: d.fullName || d.user.email,
+          });
+        }
+      });
+
+      organizations.forEach((o) => {
+        if (o.user?.idUser) {
+          profils.set(String(o.user.idUser), {
+            user: o.user,
+            nom: o.name || o.user.email,
+          });
+        }
+      });
+
+      const liste = [];
+      const idsAjoutes = new Set();
+
+      // Conversations existantes : ordre du backend
+      conversations.forEach((conversationUser) => {
+        const id = String(conversationUser.idUser);
+
+        if (id !== String(currentUserId) && !idsAjoutes.has(id)) {
+          const profil = profils.get(id);
+
+          liste.push({
+            user: conversationUser,
+            nom: profil?.nom || conversationUser.email,
+          });
+
+          idsAjoutes.add(id);
+        }
+      });
+
+      // Ajouter les utilisateurs sans conversation
+      profils.forEach((profil, id) => {
+        if (id !== String(currentUserId) && !idsAjoutes.has(id)) {
+          liste.push(profil);
+        }
+      });
+
+      setInterlocuteurs(liste);
+
+      // Compteurs des messages non lus
+      const resultats = await Promise.allSettled(
+        liste.map(async (personne) => {
+          const id = personne.user.idUser;
+          const nombre = await api("/messages/unread/" + id);
+          return { id: String(id), nombre };
+        })
+      );
+
       const nouveauxCompteurs = {};
 
-      for (const personne of interlocuteurs) {
-        const id = personne.user?.idUser;
-
-        if (id) {
-          const nombre = await api("/messages/unread/" + id);
-
-          console.log(
-            "Organisation :",
-            id,
-            "| Messages non lus :",
-            nombre
-          );
-
-          nouveauxCompteurs[id] = nombre;
+      resultats.forEach((r) => {
+        if (r.status === "fulfilled") {
+          nouveauxCompteurs[r.value.id] = r.value.nombre;
         }
-      }
+      });
 
       setCompteurs(nouveauxCompteurs);
+
+      // Garder la conversation sélectionnée
+      const cible =
+        liste.find(
+          (p) => String(p.user.idUser) === String(idSelectionne)
+        ) ||
+        liste[0] ||
+        null;
+
+      setSelectionne(cible);
+
     } catch (e) {
-      console.error("Erreur compteur :", e);
       setErreur(e.message);
+    } finally {
+      setChargement(false);
     }
   }
 
   useEffect(() => {
-    if (interlocuteurs.length > 0) {
-      chargerCompteurs();
+    if (user && currentUserId) {
+      chargerInterlocuteurs();
     }
-  }, [interlocuteurs, estOrganisation]);
+  }, [currentUserId]);
 
-  // Charger la conversation sélectionnée
+  // Charger l'historique
   useEffect(() => {
     if (!selectionne) {
       setMessages([]);
       return;
     }
 
-    api("/messages/conversation/" + selectionne.user.idUser)
-      .then(async (donnees) => {
+    async function chargerConversation() {
+      try {
+        const id = selectionne.user.idUser;
+
+        const donnees = await api("/messages/conversation/" + id);
+
         setMessages(donnees);
 
-        if (!estOrganisation) {
-          const id = selectionne.user.idUser;
-          const nombre = await api("/messages/unread/" + id);
-
-          console.log("Après ouverture :", id, nombre);
-
-          setCompteurs((anciens) => ({
-            ...anciens,
-            [id]: nombre,
-          }));
-        }
-      })
-      .catch((e) => {
-        console.error("Erreur conversation :", e);
+        setCompteurs((anciens) => ({
+          ...anciens,
+          [String(id)]: 0,
+        }));
+      } catch (e) {
         setErreur(e.message);
-      });
+      }
+    }
+
+    chargerConversation();
   }, [selectionne]);
 
   // Envoyer un message
@@ -98,26 +150,25 @@ function Messagerie({ user }) {
     if (!contenu.trim() || !selectionne) return;
 
     try {
+      const id = selectionne.user.idUser;
+
       await api("/messages/send", "POST", {
-        recipientId: selectionne.user.idUser,
-        content: contenu,
+        recipientId: id,
+        content: contenu.trim(),
       });
 
       setContenu("");
 
-      const donnees = await api(
-        "/messages/conversation/" + selectionne.user.idUser
-      );
+      // Recharger la liste et remonter cette conversation en haut
+      await chargerInterlocuteurs(id);
 
-      setMessages(donnees);
-      await chargerCompteurs();
     } catch (e) {
       setErreur(e.message);
     }
   }
 
   if (!user) {
-    return <p>Connectez-vous pour accéder à la messagerie.</p>;
+    return <p className="page vide">Connectez-vous pour accéder à la messagerie.</p>;
   }
 
   return (
@@ -129,33 +180,36 @@ function Messagerie({ user }) {
       {erreur && <p className="erreur">{erreur}</p>}
 
       <div className="messagerie-container">
+
         <div className="messagerie-carte messagerie-liste">
-          <h2>
-            {estOrganisation ? "Développeurs" : "Organisations"}
-          </h2>
+          <h2>Mes conversations</h2>
+
+          {chargement && <p>Chargement...</p>}
+
+          {!chargement && interlocuteurs.length === 0 && (
+            <p>Aucun utilisateur disponible.</p>
+          )}
 
           {interlocuteurs.map((personne) => {
-            const id = personne.user?.idUser;
-            const nombreNonLus = compteurs[id] || 0;
+            const id = personne.user.idUser;
+            const nombreNonLus = compteurs[String(id)] || 0;
 
             return (
               <button
-                key={
-                  estOrganisation
-                    ? personne.idDeveloper
-                    : personne.idOrganization
-                }
+                key={id}
                 className={
-                  selectionne?.user?.idUser === id ? "selectionne" : ""
+                  String(selectionne?.user?.idUser) === String(id)
+                    ? "selectionne"
+                    : ""
                 }
                 onClick={() => {
                   setSelectionne(personne);
                   setErreur("");
                 }}
               >
-                {estOrganisation ? personne.fullName : personne.name}
+                {personne.nom}
 
-                {!estOrganisation && nombreNonLus > 0 && (
+                {nombreNonLus > 0 && (
                   <span className="compteur-non-lus">
                     {nombreNonLus}
                   </span>
@@ -168,14 +222,15 @@ function Messagerie({ user }) {
         <div className="messagerie-carte messagerie-conversation">
           {selectionne ? (
             <>
-              <h2>
-                Conversation avec{" "}
-                {estOrganisation
-                  ? selectionne.fullName
-                  : selectionne.name}
-              </h2>
+              <h2>Conversation avec {selectionne.nom}</h2>
 
               <div className="messagerie-messages">
+                {messages.length === 0 && (
+                  <p className="vide">
+                    Aucun message. Commencez la conversation !
+                  </p>
+                )}
+
                 {messages.map((m) => (
                   <div
                     key={m.idMessage}
@@ -186,7 +241,6 @@ function Messagerie({ user }) {
                     }
                   >
                     <p>{m.content}</p>
-
                     <small>
                       {m.sentAt
                         ? new Date(m.sentAt).toLocaleString("fr-FR")
@@ -203,15 +257,13 @@ function Messagerie({ user }) {
                   placeholder="Écrire un message..."
                 />
 
-                <button type="submit">Envoyer</button>
+                <button type="submit" disabled={!contenu.trim()}>
+                  Envoyer
+                </button>
               </form>
             </>
           ) : (
-            <p>
-              Sélectionnez{" "}
-              {estOrganisation ? "un développeur" : "une organisation"}{" "}
-              pour commencer une conversation.
-            </p>
+            <p>Sélectionnez un utilisateur pour commencer une conversation.</p>
           )}
         </div>
       </div>
@@ -220,4 +272,3 @@ function Messagerie({ user }) {
 }
 
 export default Messagerie;
-

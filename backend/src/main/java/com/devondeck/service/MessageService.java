@@ -2,7 +2,6 @@
 package com.devondeck.service;
 
 import com.devondeck.entity.Message;
-import com.devondeck.entity.Role;
 import com.devondeck.entity.User;
 import com.devondeck.repository.MessageRepository;
 import com.devondeck.repository.UserRepository;
@@ -13,6 +12,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 @Service
 public class MessageService {
@@ -25,7 +26,6 @@ public class MessageService {
             MessageRepository messageRepository,
             UserRepository userRepository,
             NotificationService notificationService) {
-
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
         this.notificationService = notificationService;
@@ -47,7 +47,6 @@ public class MessageService {
 
     @Transactional
     public Message sendMessage(Long recipientId, String content) {
-
         User sender = getCurrentUser();
 
         User recipient = userRepository.findById(recipientId)
@@ -55,12 +54,6 @@ public class MessageService {
 
         if (sender.getIdUser().equals(recipient.getIdUser())) {
             throw new RuntimeException("Vous ne pouvez pas vous envoyer un message");
-        }
-
-        if (sender.getRole() == recipient.getRole()) {
-            throw new RuntimeException(
-                    "La messagerie est réservée aux organisations et développeurs"
-            );
         }
 
         if (content == null || content.trim().isEmpty()) {
@@ -74,42 +67,35 @@ public class MessageService {
 
         Message savedMessage = messageRepository.save(message);
 
-        // Notification pour l'organisation qui reçoit le message
-        if (recipient.getRole() == Role.ORGANIZATION) {
-            notificationService.creer(
-                    recipient.getIdUser(),
-                    "NOUVEAU_MESSAGE",
-                    "Vous avez reçu un nouveau message de " + sender.getEmail()
-            );
-        }
+        notificationService.creer(
+                recipient.getIdUser(),
+                "NOUVEAU_MESSAGE",
+                "Vous avez reçu un nouveau message de " + sender.getEmail()
+        );
 
         return savedMessage;
     }
 
     @Transactional
     public List<Message> getConversation(Long otherUserId) {
-
         User currentUser = getCurrentUser();
 
         User otherUser = userRepository.findById(otherUserId)
                 .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
 
-        if (currentUser.getRole() == otherUser.getRole()
-                || currentUser.getIdUser().equals(otherUser.getIdUser())) {
+        if (currentUser.getIdUser().equals(otherUser.getIdUser())) {
             throw new RuntimeException("Conversation non autorisée");
         }
 
         List<Message> conversation =
                 messageRepository.findConversation(currentUser, otherUser);
 
-        // Marquer comme lus les messages reçus de cet utilisateur
         List<Message> nonLus =
                 messageRepository.findByRecipientAndSenderAndIsReadFalse(
                         currentUser, otherUser
                 );
 
         nonLus.forEach(message -> message.setRead(true));
-
         messageRepository.saveAll(nonLus);
 
         return conversation;
@@ -117,14 +103,36 @@ public class MessageService {
 
     @Transactional(readOnly = true)
     public long compterMessagesNonLus(Long senderId) {
-
         User currentUser = getCurrentUser();
 
         User sender = userRepository.findById(senderId)
-                .orElseThrow(() -> new RuntimeException("Organisation introuvable"));
+                .orElseThrow(() -> new RuntimeException("Utilisateur introuvable"));
 
         return messageRepository.countByRecipientAndSenderAndIsReadFalse(
                 currentUser, sender
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<User> getMesConversations() {
+        User currentUser = getCurrentUser();
+
+        List<Message> messages =
+                messageRepository.findBySenderOrRecipientOrderBySentAtDesc(
+                        currentUser, currentUser
+                );
+
+        Map<Long, User> interlocuteurs = new LinkedHashMap<>();
+
+        for (Message message : messages) {
+            User autreUser = message.getSender().getIdUser()
+                    .equals(currentUser.getIdUser())
+                    ? message.getRecipient()
+                    : message.getSender();
+
+            interlocuteurs.putIfAbsent(autreUser.getIdUser(), autreUser);
+        }
+
+        return List.copyOf(interlocuteurs.values());
     }
 }

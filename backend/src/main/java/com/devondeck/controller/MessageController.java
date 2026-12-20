@@ -2,6 +2,7 @@
 package com.devondeck.controller;
 
 import com.devondeck.entity.Message;
+import com.devondeck.entity.User;
 import com.devondeck.service.MessageService;
 
 import org.springframework.http.HttpStatus;
@@ -39,8 +40,15 @@ public class MessageController {
 
         return messageService.getConversation(otherUserId);
     }
+
     @GetMapping("/unread/{senderId}")
     public long compterMessagesNonLus(@PathVariable Long senderId) {
         return messageService.compterMessagesNonLus(senderId);
+    }
+
+    // Récupérer toutes les conversations de l'utilisateur connecté
+    @GetMapping("/conversations")
+    public List<User> getMesConversations() {
+        return messageService.getMesConversations();
     }
 }

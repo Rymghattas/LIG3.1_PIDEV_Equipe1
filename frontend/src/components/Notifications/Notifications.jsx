@@ -1,10 +1,14 @@
+
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { api } from "../../api";
 
 /*page el notifications: tjib el liste mel backend, el non lues b couleur, clic = marquer lue*/
 function Notifications({ user }) {
   const [notifications, setNotifications] = useState([]);
   const [message, setMessage] = useState("");
+
+  const navigate = useNavigate();
 
   // id de la table users (nafs el id eli yesta3mlou el Header)
   const idUser = user?.idUser ?? user?.id ?? user?.user?.idUser;
@@ -17,14 +21,28 @@ function Notifications({ user }) {
   }, [idUser]);
 
   async function marquerLue(notification) {
-    if (notification.lue) return; // déjà lue
     try {
-      await api("/notifications/" + notification.idNotification + "/lue", "PATCH");
-      setNotifications(
-        notifications.map((n) =>
-          n.idNotification === notification.idNotification ? { ...n, lue: true } : n
-        )
-      );
+      if (!notification.lue) {
+        await api("/notifications/" + notification.idNotification + "/lue", "PATCH");
+
+        setNotifications((anciens) =>
+          anciens.map((n) =>
+            n.idNotification === notification.idNotification
+              ? { ...n, lue: true }
+              : n
+          )
+        );
+      }
+
+      // Ouvrir directement la conversation de l'expéditeur
+      if (
+        notification.type === "NOUVEAU_MESSAGE" &&
+        notification.senderId
+      ) {
+        navigate("/messagerie", {
+          state: { senderId: notification.senderId },
+        });
+      }
     } catch (e) {
       setMessage(e.message);
     }
@@ -74,7 +92,10 @@ function Notifications({ user }) {
             className="ligne"
             onClick={() => marquerLue(n)}
             style={{
-              cursor: n.lue ? "default" : "pointer",
+              cursor:
+                n.type === "NOUVEAU_MESSAGE" || !n.lue
+                  ? "pointer"
+                  : "default",
               background: n.lue ? "transparent" : "#efeafd",
               fontWeight: n.lue ? "normal" : "600",
             }}

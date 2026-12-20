@@ -1,9 +1,12 @@
+
 package com.devondeck.entity;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrePersist;
@@ -16,6 +19,7 @@ import jakarta.persistence.EnumType;
 
 @Entity
 @Table(name = "users")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -27,7 +31,6 @@ public class User implements Serializable {
     @Column(nullable = false, unique = true)
     private String email;
 
-    // Le mot de passe (hashé) n'est jamais renvoyé dans les réponses JSON
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false)
     private String password;
@@ -46,11 +49,9 @@ public class User implements Serializable {
         if (status == null) status = true;
     }
 
-    // Constructeur vide
     public User() {
     }
 
-    // Constructeur avec paramètres
     public User(Long idUser, String email, String password,
                 Role role, LocalDateTime createdAt, Boolean status) {
         this.idUser = idUser;
@@ -60,8 +61,6 @@ public class User implements Serializable {
         this.createdAt = createdAt;
         this.status = status;
     }
-
-    // Getters et Setters
 
     public Long getIdUser() {
         return idUser;

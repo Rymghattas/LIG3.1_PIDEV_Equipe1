@@ -23,11 +23,20 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
             @Param("user1") User user1,
             @Param("user2") User user2
     );
+
     List<Message> findByRecipientAndSenderAndIsReadFalse(
             User recipient, User sender
     );
 
     List<Message> findByRecipientAndIsReadFalse(User recipient);
 
-    long countByRecipientAndSenderAndIsReadFalse(User recipient, User sender);
+    long countByRecipientAndSenderAndIsReadFalse(
+            User recipient, User sender
+    );
+
+    // Récupérer les messages du compte connecté,
+    // du plus récent au plus ancien.
+    List<Message> findBySenderOrRecipientOrderBySentAtDesc(
+            User sender, User recipient
+    );
 }
