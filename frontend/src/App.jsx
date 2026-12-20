@@ -2,11 +2,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-<<<<<<< HEAD
-
-=======
 import { api } from "./api";
->>>>>>> origin/main
 import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -57,12 +53,10 @@ function App() {
 
   return (
     <BrowserRouter>
-<<<<<<< HEAD
-      <div className="app">
 
-=======
+
       <div className={`app${role === "ADMIN" ? "" : " theme-app"}`}>
->>>>>>> origin/main
+
         <Header user={user} setUser={setUser} />
 
         <Routes>

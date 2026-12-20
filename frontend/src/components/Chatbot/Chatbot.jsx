@@ -1,175 +1,268 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { api } from "../../api";
 
-import "./App.css";
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { api } from "./api";
+const SUGGESTIONS = {
+  DEVELOPPEUR: [
+    "Comment postuler ?",
+    "Recommande-moi des offres",
+    "Anonymat de ma candidature",
+    "Évaluations",
+  ],
+  ORGANISATION: [
+    "Comment publier une offre ?",
+    "Candidatures reçues",
+    "Anonymat des candidats",
+    "Évaluations",
+  ],
+};
 
-import Notifications from "./components/Notifications/Notifications";
-import Header from "./components/Header/Header";
-import Footer from "./components/Footer/Footer";
-import Accueil from "./components/Accueil/Accueil";
-import Login from "./components/Login/Login";
-import Register from "./components/Register/Register";
-import Offres from "./components/Offres/Offres";
-import DetailOffre from "./components/DetailOffre/DetailOffre";
-import PublierOffre from "./components/PublierOffre/PublierOffre";
-import MesCandidatures from "./components/MesCandidatures/MesCandidatures";
-import CandidaturesRecues from "./components/CandidaturesRecues/CandidaturesRecues";
-import Developpeurs from "./components/Developpeurs/Developpeurs";
-import Organisations from "./components/Organisations/Organisations";
-import ProfilDeveloppeur from "./components/ProfilDeveloppeur/ProfilDeveloppeur";
-import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisation";
-import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
-import Messagerie from "./components/Messagerie/Messagerie";
-import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
-import Admin from "./components/Admin/Admin";
-import Chatbot from "./components/Chatbot/Chatbot";
+function Chatbot({ user }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [saisie, setSaisie] = useState("");
+  const [envoi, setEnvoi] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      auteur: "bot",
+      texte: "Bonjour ! Je suis l'assistant DevOnDeck. Comment puis-je vous aider ?",
+      suggestions: SUGGESTIONS[user?.role] || [],
+      offres: [],
+    },
+  ]);
+  const bas = useRef(null);
 
-function avecRole(r) {
-  if (r.role === "ADMIN") return { ...r, role: "ADMIN" };
-  if (r.idOrganization) return { ...r, role: "ORGANISATION" };
-  if (r.idDeveloper) return { ...r, role: "DEVELOPPEUR" };
-  return null;
-}
+    const [bulle, setBulle] = useState(false);
 
-function App() {
-  const [user, setUser] = useState(null);
-  const [chargement, setChargement] = useState(true);
-  const role = user?.role;
-
+  // Bulle d'invitation : une seule fois par session, après 3 secondes
   useEffect(() => {
-    api("/auth/me")
-      .then((r) => setUser(avecRole(r)))
-      .catch(() => setUser(null))
-      .finally(() => setChargement(false));
+    let dejaVu = false;
+    try {
+      dejaVu = sessionStorage.getItem("chatbotVu") === "1";
+    } catch {
+      /* stockage indisponible : on affiche la bulle */
+    }
+    if (dejaVu) return;
+
+    const afficher = setTimeout(() => setBulle(true), 3000);
+    const masquer = setTimeout(() => setBulle(false), 15000);
+
+    return () => {
+      clearTimeout(afficher);
+      clearTimeout(masquer);
+    };
   }, []);
 
-  if (chargement) {
-    return <p className="page vide">Chargement...</p>;
+  // Permet au menu d'ouvrir le chatbot
+  useEffect(() => {
+    function ouvrir() {
+      setOuvert(true);
+      setBulle(false);
+    }
+    window.addEventListener("ouvrir-chatbot", ouvrir);
+    return () => window.removeEventListener("ouvrir-chatbot", ouvrir);
+  }, []);
+
+  function basculer() {
+    setOuvert((o) => !o);
+    setBulle(false);
+    try {
+      sessionStorage.setItem("chatbotVu", "1");
+    } catch {
+      /* ignoré */
+    }
   }
 
+  const texteBulle =
+    user?.role === "DEVELOPPEUR"
+      ? "👋 Besoin d'aide ? Je peux vous recommander des offres !"
+      : "👋 Besoin d'aide ? Demandez-moi comment gérer vos candidatures.";
+
+  useEffect(() => {
+    bas.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, ouvert]);
+
+  async function envoyer(texte) {
+    const message = texte.trim();
+    if (!message || envoi) return;
+
+    setSaisie("");
+    setMessages((m) => [...m, { auteur: "user", texte: message }]);
+    setEnvoi(true);
+
+    try {
+      const r = await api("/chatbot", "POST", { message });
+      setMessages((m) => [
+        ...m,
+        {
+          auteur: "bot",
+          texte: r.reponse,
+          suggestions: r.suggestions || [],
+          offres: r.offres || [],
+        },
+      ]);
+    } catch (e) {
+      setMessages((m) => [
+        ...m,
+        { auteur: "bot", texte: e.message, suggestions: [], offres: [] },
+      ]);
+    } finally {
+      setEnvoi(false);
+    }
+  }
+
+  const violet = "#5146a5";
+
   return (
-    <BrowserRouter>
-      <div className={`app${role === "ADMIN" ? "" : " theme-app"}`}>
-        <Header user={user} setUser={setUser} />
+    <>
+            <style>{`
+        @keyframes chatbot-pulse {
+          0%   { box-shadow: 0 0 0 0 rgba(81, 70, 165, 0.55); }
+          70%  { box-shadow: 0 0 0 16px rgba(81, 70, 165, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(81, 70, 165, 0); }
+        }
+      `}</style>
 
-        <Routes>
-          <Route path="/" element={<Accueil />} />
-          <Route path="/login" element={<Login setUser={setUser} />} />
-          <Route path="/register" element={<Register setUser={setUser} />} />
+      {/* Bulle d'invitation */}
+      {bulle && !ouvert && (
+        <div
+          style={{
+            position: "fixed", right: 24, bottom: 88, maxWidth: 260, padding: "12px 14px",
+            background: "white", border: "1px solid #e5e2ef", borderRadius: 14,
+            boxShadow: "0 8px 24px rgba(0,0,0,0.18)", zIndex: 1000,
+            display: "flex", gap: 8, alignItems: "flex-start",
+          }}
+        >
+          <span
+            onClick={basculer}
+            style={{ cursor: "pointer", fontSize: 14, color: "#29263d", lineHeight: 1.4 }}
+          >
+            {texteBulle}
+          </span>
+          <button
+            onClick={() => setBulle(false)}
+            aria-label="Fermer"
+            style={{ border: "none", background: "none", cursor: "pointer", color: "#888", fontSize: 16 }}
+          >
+            ×
+          </button>
+        </div>
+      )}
 
-          <Route path="/offres" element={<Offres user={user} />} />
-          <Route path="/offres/:id" element={<DetailOffre user={user} />} />
-          <Route path="/developpeurs" element={<Developpeurs />} />
-          <Route path="/organisations" element={<Organisations />} />
-          <Route path="/developpeurs/:id" element={<ProfilDeveloppeur user={user} />} />
-          <Route path="/organisations/:id" element={<ProfilOrganisation user={user} />} />
+      {/* Bouton flottant */}
+      <button
+        onClick={basculer}
+        aria-label="Ouvrir l'assistant"
+        style={{
+          position: "fixed", right: 24, bottom: 24, height: 52,
+          padding: ouvert ? "0 20px" : "0 22px", borderRadius: 26, border: "none",
+          background: violet, color: "white", fontSize: 15, fontWeight: 600,
+          cursor: "pointer", zIndex: 1000,
+          boxShadow: "0 6px 20px rgba(0,0,0,0.25)",
+          animation: ouvert ? "none" : "chatbot-pulse 2s infinite",
+        }}
+      >
+        {ouvert ? "✕ Fermer" : "💬 Assistant"}
+      </button>
 
-          {/* Notifications */}
-          <Route
-            path="/notifications"
-            element={
-              role === "DEVELOPPEUR" || role === "ORGANISATION" ? (
-                <Notifications user={user} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
+      {ouvert && (
+        <div
+          style={{
+            position: "fixed", right: 24, bottom: 92, width: 360, maxWidth: "calc(100vw - 32px)",
+            height: 500, maxHeight: "calc(100vh - 120px)", background: "white",
+            borderRadius: 16, boxShadow: "0 10px 40px rgba(0,0,0,0.25)",
+            display: "flex", flexDirection: "column", overflow: "hidden", zIndex: 1000,
+          }}
+        >
+          <div style={{ background: violet, color: "white", padding: "14px 16px", fontWeight: 700 }}>
+            Assistant DevOnDeck
+          </div>
 
-          {/* Espace développeur */}
-          <Route
-            path="/candidatures"
-            element={
-              role === "DEVELOPPEUR" ? (
-                <MesCandidatures user={user} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
+          <div style={{ flex: 1, overflowY: "auto", padding: 14, background: "#f6f5fa" }}>
+            {messages.map((m, i) => (
+              <div key={i} style={{ marginBottom: 12, textAlign: m.auteur === "user" ? "right" : "left" }}>
+                <div
+                  style={{
+                    display: "inline-block", maxWidth: "85%", padding: "9px 13px", borderRadius: 14,
+                    fontSize: 14, lineHeight: 1.5, textAlign: "left",
+                    background: m.auteur === "user" ? violet : "white",
+                    color: m.auteur === "user" ? "white" : "#333",
+                    border: m.auteur === "user" ? "none" : "1px solid #e5e2ef",
+                  }}
+                >
+                  {m.texte}
+                </div>
 
-          {/* Espace organisation */}
-          <Route
-            path="/publier"
-            element={
-              role === "ORGANISATION" ? (
-                <PublierOffre user={user} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
+                {/* Offres recommandées */}
+                {m.offres?.map((o) => (
+                  <Link
+                    key={o.idOffer}
+                    to={"/offres/" + o.idOffer}
+                    onClick={() => setOuvert(false)}
+                    style={{
+                      display: "block", marginTop: 8, padding: "10px 12px", background: "white",
+                      border: "1px solid #e5e2ef", borderRadius: 12, textDecoration: "none",
+                      textAlign: "left", color: "#29263d",
+                    }}
+                  >
+                    <strong style={{ fontSize: 14 }}>{o.titre}</strong>
+                    <div style={{ fontSize: 12, color: "#777" }}>
+                      {o.organisation} · {o.ville || "Ville non précisée"}
+                    </div>
+                    <div style={{ fontSize: 12, color: violet, fontWeight: 600 }}>
+                      Compatibilité : {o.score} %
+                    </div>
+                  </Link>
+                ))}
 
-          <Route
-            path="/candidatures-recues"
-            element={
-              role === "ORGANISATION" ? (
-                <CandidaturesRecues user={user} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
+                {/* Suggestions cliquables */}
+                {m.suggestions?.length > 0 && i === messages.length - 1 && (
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+                    {m.suggestions.map((s) => (
+                      <button
+                        key={s}
+                        onClick={() => envoyer(s)}
+                        style={{
+                          border: "1px solid " + violet, background: "white", color: violet,
+                          borderRadius: 16, padding: "5px 11px", fontSize: 12, cursor: "pointer",
+                        }}
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            {envoi && <p style={{ color: "#888", fontSize: 13 }}>L'assistant écrit...</p>}
+            <div ref={bas} />
+          </div>
 
-          <Route
-            path="/modifier-organisation"
-            element={
-              role === "ORGANISATION" ? (
-                <ModifierOrganisation user={user} setUser={setUser} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
-
-          <Route
-            path="/modifier-developer"
-            element={
-              role === "DEVELOPPEUR" ? (
-                <ModifierDeveloper user={user} setUser={setUser} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
-
-          <Route
-            path="/messagerie"
-            element={
-              role === "ORGANISATION" || role === "DEVELOPPEUR" ? (
-                <Messagerie user={user} />
-              ) : (
-                <Navigate to="/login" />
-              )
-            }
-          />
-
-          {/* Espace administrateur */}
-          <Route
-            path="/admin"
-            element={
-              role === "ADMIN" ? (
-                <Admin />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
-
-          <Route
-            path="*"
-            element={<p className="page vide">Page introuvable</p>}
-          />
-        </Routes>
-
-        {/* Chatbot accessible à tous */}
-        <Chatbot user={user} />
-
-        <Footer />
-      </div>
-    </BrowserRouter>
+          <form
+            onSubmit={(e) => { e.preventDefault(); envoyer(saisie); }}
+            style={{ display: "flex", gap: 8, padding: 10, borderTop: "1px solid #eee" }}
+          >
+            <input
+              value={saisie}
+              onChange={(e) => setSaisie(e.target.value)}
+              placeholder="Posez votre question..."
+              maxLength={300}
+              style={{ flex: 1, padding: "9px 12px", border: "1px solid #d8dce8", borderRadius: 20 }}
+            />
+            <button
+              type="submit"
+              disabled={envoi}
+              style={{
+                border: "none", background: violet, color: "white",
+                borderRadius: 20, padding: "0 16px", cursor: "pointer",
+              }}
+            >
+              Envoyer
+            </button>
+          </form>
+        </div>
+      )}
+    </>
   );
 }
 
-export default App;
+export default Chatbot;
