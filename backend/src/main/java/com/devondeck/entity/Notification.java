@@ -11,6 +11,8 @@ public class Notification {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_notification")
     private Long idNotification;
+    @Column(name = "sender_id")
+    private Long senderId;
 
     // on stocke juste l'id du User (évite d'exposer le User et son mot de passe dans le JSON)
     @Column(name = "id_user", nullable = false)
@@ -35,6 +37,12 @@ public class Notification {
         this.type = type;
         this.message = message;
     }
+    public Notification(Long idUser, String type, String message, Long senderId) {
+        this.idUser = idUser;
+        this.type = type;
+        this.message = message;
+        this.senderId = senderId;
+    }
 
     public Long getIdNotification() { return idNotification; }
     public Long getIdUser() { return idUser; }
@@ -43,4 +51,6 @@ public class Notification {
     public boolean isLue() { return lue; }
     public void setLue(boolean lue) { this.lue = lue; }
     public LocalDateTime getDateCreation() { return dateCreation; }
-}
+    public Long getSenderId() {
+        return senderId;
+    }}

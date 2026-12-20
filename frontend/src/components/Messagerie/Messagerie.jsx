@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { api } from "../../api";
 import "./Messagerie.css";
 
@@ -11,6 +11,8 @@ function Messagerie({ user }) {
   const [erreur, setErreur] = useState("");
   const [compteurs, setCompteurs] = useState({});
   const [chargement, setChargement] = useState(false);
+  const location = useLocation();
+  const senderId = location.state?.senderId;
 
   const currentUserId = user?.idUser || user?.user?.idUser;
 
@@ -94,13 +96,14 @@ function Messagerie({ user }) {
       setCompteurs(nouveauxCompteurs);
 
       // Garder la conversation sélectionnée
+      const idCible = senderId || idSelectionne;
+
       const cible =
         liste.find(
-          (p) => String(p.user.idUser) === String(idSelectionne)
+          (p) => String(p.user.idUser) === String(idCible)
         ) ||
         liste[0] ||
         null;
-
       setSelectionne(cible);
 
     } catch (e) {

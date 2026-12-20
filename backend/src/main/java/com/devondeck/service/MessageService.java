@@ -70,9 +70,9 @@ public class MessageService {
         notificationService.creer(
                 recipient.getIdUser(),
                 "NOUVEAU_MESSAGE",
-                "Vous avez reçu un nouveau message de " + sender.getEmail()
+                "Vous avez reçu un nouveau message de " + sender.getEmail(),
+                sender.getIdUser()
         );
-
         return savedMessage;
     }
 

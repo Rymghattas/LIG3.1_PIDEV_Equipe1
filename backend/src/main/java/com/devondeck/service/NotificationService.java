@@ -19,6 +19,9 @@ public class NotificationService {
     public void creer(Long idUser, String type, String message) {
         notificationRepository.save(new Notification(idUser, type, message));
     }
+    public void creer(Long idUser, String type, String message, Long senderId) {
+        notificationRepository.save(new Notification(idUser, type, message, senderId));
+    }
 
     public List<Notification> lister(Long idUser) {
         return notificationRepository.findByIdUserOrderByDateCreationDesc(idUser);
