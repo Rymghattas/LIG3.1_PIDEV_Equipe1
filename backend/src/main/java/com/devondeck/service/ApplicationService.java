@@ -17,6 +17,9 @@ import com.devondeck.entity.Offer;
 import com.devondeck.repository.ApplicationRepository;
 import com.devondeck.repository.DeveloperRepository;
 import com.devondeck.repository.OfferRepository;
+import java.util.ArrayList;
+import com.devondeck.entity.DeveloperSkill;
+import com.devondeck.repository.DeveloperSkillRepository;
 
 @Service
 public class ApplicationService {
@@ -29,18 +32,22 @@ public class ApplicationService {
     private final MatchingService matchingService;
     private final CoverLetterStorageService coverLetterStorageService;
 
+    private final DeveloperSkillRepository developerSkillRepository;
+
     public ApplicationService(ApplicationRepository applicationRepository,
                               DeveloperRepository developerRepository,
                               OfferRepository offerRepository,
                               NotificationService notificationService,
                               MatchingService matchingService,
-                              CoverLetterStorageService coverLetterStorageService) {
+                              CoverLetterStorageService coverLetterStorageService,
+                              DeveloperSkillRepository developerSkillRepository) {
         this.applicationRepository = applicationRepository;
         this.developerRepository = developerRepository;
         this.offerRepository = offerRepository;
         this.notificationService = notificationService;
         this.matchingService = matchingService;
         this.coverLetterStorageService = coverLetterStorageService;
+        this.developerSkillRepository = developerSkillRepository;
     }
 
     @Transactional
@@ -83,7 +90,7 @@ public class ApplicationService {
         notificationService.creer(
                 offer.getOrganization().getUser().getIdUser(),
                 "NOUVELLE_CANDIDATURE",
-                developer.getFullName() + " a postulé à votre offre : " + offer.getTitle()
+                "Un nouveau candidat a postulé à votre offre : " + offer.getTitle()
         );
 
         return saved;
@@ -108,17 +115,30 @@ public class ApplicationService {
 
     public List<ReceivedApplicationDTO> afficherCandidaturesRecuesParOffer(Long idOffer) {
         return afficherApplicationsParOffer(idOffer).stream()
-                .map(application -> new ReceivedApplicationDTO(
-                        application.getIdApplication(),
-                        application.getDeveloper(),
-                        application.getOffer(),
-                        application.getCoverLetter(),
-                        application.getCoverLetterFile() != null,
-                        application.getApplicationDate(),
-                        application.getStatus(),
-                        matchingService.calculateCompatibilityScore(
-                                application.getOffer(), application.getDeveloper())))
+                .map(this::versVueOrganisation)
                 .toList();
+    }
+
+    // Vue de l'organisation : le nom n'est révélé que si la candidature est acceptée
+    public ReceivedApplicationDTO versVueOrganisation(Application application) {
+
+        Developer developer = application.getDeveloper();
+
+        var score = matchingService.calculateCompatibilityScore(
+                application.getOffer(), developer);
+
+        boolean acceptee = "ACCEPTEE".equalsIgnoreCase(application.getStatus());
+
+        return new ReceivedApplicationDTO(
+                application.getIdApplication(),
+                acceptee ? avecCompetences(developer)
+                        : masquerNom(developer, application.getIdApplication()),
+                application.getOffer(),
+                application.getCoverLetter(),
+                application.getCoverLetterFile() != null,
+                application.getApplicationDate(),
+                application.getStatus(),
+                score);
     }
 
     public Resource lireLettreMotivation(String fileName) {
@@ -162,5 +182,46 @@ public class ApplicationService {
 
     public void supprimerApplication(Long id) {
         applicationRepository.deleteById(id);
+    }
+
+    // Développeur complet (candidature acceptée) avec ses compétences
+    private Developer avecCompetences(Developer d) {
+        remplirCompetences(d, d.getIdDeveloper());
+        return d;
+    }
+
+    // Copie anonyme du développeur (jamais sauvegardée en base)
+    private Developer masquerNom(Developer d, Long idApplication) {
+
+        Developer copie = new Developer();
+
+        copie.setIdDeveloper(null);
+        copie.setFullName("Candidat n°" + idApplication);
+
+        copie.setNiveauEtudes(d.getNiveauEtudes());
+        copie.setBio(d.getBio());
+
+        remplirCompetences(copie, d.getIdDeveloper());
+
+        return copie;
+    }
+
+    private void remplirCompetences(Developer cible, Long idDeveloper) {
+
+        List<String> langages = new ArrayList<>();
+        List<String> frameworks = new ArrayList<>();
+
+        for (DeveloperSkill ds : developerSkillRepository
+                .findByDeveloper_IdDeveloper(idDeveloper)) {
+
+            if ("Langage".equalsIgnoreCase(ds.getSkill().getCategory())) {
+                langages.add(ds.getSkill().getName());
+            } else {
+                frameworks.add(ds.getSkill().getName());
+            }
+        }
+
+        cible.setTechnologies(langages);
+        cible.setFrameworks(String.join(", ", frameworks));
     }
 }
