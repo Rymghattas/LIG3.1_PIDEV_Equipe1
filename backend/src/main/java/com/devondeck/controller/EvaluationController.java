@@ -112,6 +112,12 @@ public class EvaluationController {
         return evaluationService.refuserEvaluation(id);
     }
 
+    // Afficher les évaluations refusées (ADMIN)
+    @GetMapping("/admin/rejected")
+    public List<Evaluation> afficherEvaluationsRefusees() {
+        return evaluationService.afficherEvaluationsRefusees();
+    }
+
     // Supprimer une évaluation
     @DeleteMapping("/admin/{id}")
     public void supprimerEvaluation(@PathVariable Long id) {

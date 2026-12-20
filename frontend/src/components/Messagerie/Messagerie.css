@@ -1,0 +1,182 @@
+
+/* Page principale */
+.messagerie-page {
+  padding: 30px;
+  background: #faf9ff;
+  min-height: 80vh;
+}
+
+.messagerie-titre {
+  text-align: center;
+  color: #252044;
+  margin-bottom: 30px;
+}
+
+/* Organisation des deux zones */
+.messagerie-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* Cartes */
+.messagerie-carte {
+  background: white;
+  border: 1px solid #eeeaf8;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(50, 30, 100, 0.06);
+}
+
+/* Liste des développeurs */
+.messagerie-liste button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 10px;
+  background: #f7f5fc;
+  color: #292344;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.messagerie-liste button:hover {
+  background: #eee8ff;
+}
+
+.messagerie-liste button.selectionne {
+  background: var(--violet-surface);
+  color: var(--violet-fonce);
+  font-weight: bold;
+}
+
+/* Zone de conversation */
+.messagerie-conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+}
+
+.messagerie-messages {
+  flex: 1;
+  padding: 15px;
+  background: #faf9ff;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+/* Bulles des messages */
+.messagerie-message {
+  width: fit-content;
+  max-width: 75%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  background: #eee8ff;
+  color: #292344;
+}
+
+.messagerie-message p {
+  margin: 0 0 5px;
+}
+
+.messagerie-message small {
+  color: #777;
+  font-size: 11px;
+}
+
+/* Formulaire d'envoi */
+.messagerie-form {
+  display: flex;
+  gap: 12px;
+}
+
+.messagerie-form input {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #ddd6ef;
+  border-radius: 10px;
+  outline: none;
+}
+
+.messagerie-form input:focus {
+  border-color: var(--violet);
+}
+
+.messagerie-form button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--violet-fonce);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.messagerie-form button:hover {
+  background: var(--violet-moyen);
+}
+
+/* Adaptation mobile */
+@media (max-width: 700px) {
+  .messagerie-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Alignement des messages */
+.messagerie-message {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  max-width: 75%;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Messages envoyés par l'organisation */
+.message-envoye {
+  margin-left: auto;
+  background: var(--violet-fonce);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Messages reçus du développeur */
+.message-recu {
+  margin-right: auto;
+  background: #eeeaf5;
+  color: #292344;
+  border-bottom-left-radius: 4px;
+}
+
+.message-envoye small {
+  color: #e5dafa;
+  text-align: right;
+}
+
+.message-recu small {
+  color: #777;
+}
+
+.compteur-non-lus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background: #e53935;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}

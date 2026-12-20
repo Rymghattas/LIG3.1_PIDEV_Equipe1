@@ -1,8 +1,12 @@
 
 import "./App.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+<<<<<<< HEAD
 
+=======
+import { api } from "./api";
+>>>>>>> origin/main
 import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
@@ -15,21 +19,50 @@ import PublierOffre from "./components/PublierOffre/PublierOffre";
 import MesCandidatures from "./components/MesCandidatures/MesCandidatures";
 import CandidaturesRecues from "./components/CandidaturesRecues/CandidaturesRecues";
 import Developpeurs from "./components/Developpeurs/Developpeurs";
+import Organisations from "./components/Organisations/Organisations";
 import ProfilDeveloppeur from "./components/ProfilDeveloppeur/ProfilDeveloppeur";
 import ProfilOrganisation from "./components/ProfilOrganisation/ProfilOrganisation";
 import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper";
+import Messagerie from "./components/Messagerie/Messagerie";
+
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
 import Admin from "./components/Admin/Admin";
 import Chatbot from "./components/Chatbot/Chatbot";
 
+function avecRole(r) {
+  if (r.role === "ADMIN") return { ...r, role: "ADMIN" };
+  if (r.idOrganization) return { ...r, role: "ORGANISATION" };
+  if (r.idDeveloper) return { ...r, role: "DEVELOPPEUR" };
+  return null;
+}
+
+
+
 function App() {
   const [user, setUser] = useState(null);
+  const [chargement, setChargement] = useState(true);
   const role = user?.role;
+
+
+  useEffect(() => {
+    api("/auth/me")
+      .then((r) => setUser(avecRole(r)))
+      .catch(() => setUser(null))
+      .finally(() => setChargement(false));
+  }, []);
+
+  if (chargement) {
+    return <p className="page vide">Chargement...</p>;
+  }
 
   return (
     <BrowserRouter>
+<<<<<<< HEAD
       <div className="app">
 
+=======
+      <div className={`app${role === "ADMIN" ? "" : " theme-app"}`}>
+>>>>>>> origin/main
         <Header user={user} setUser={setUser} />
 
         <Routes>
@@ -40,6 +73,7 @@ function App() {
           <Route path="/offres" element={<Offres user={user} />} />
           <Route path="/offres/:id" element={<DetailOffre user={user} />} />
           <Route path="/developpeurs" element={<Developpeurs />} />
+          <Route path="/organisations" element={<Organisations />} />
           <Route path="/developpeurs/:id" element={<ProfilDeveloppeur user={user} />} />
           <Route path="/organisations/:id" element={<ProfilOrganisation user={user} />} />
 
@@ -106,6 +140,16 @@ function App() {
             element={
               role === "DEVELOPPEUR" ? (
                 <ModifierDeveloper user={user} setUser={setUser} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/messagerie"
+            element={
+              role === "ORGANISATION" || role === "DEVELOPPEUR" ?  (
+                <Messagerie user={user} />
               ) : (
                 <Navigate to="/login" />
               )

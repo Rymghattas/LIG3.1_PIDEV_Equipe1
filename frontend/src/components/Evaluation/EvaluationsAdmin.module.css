@@ -1,0 +1,34 @@
+.evaluations {
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.evaluations h2 {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.evaluations h3 {
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.evaluations p,
+.evaluations summary,
+.evaluations li,
+.evaluations button,
+.evaluations select,
+.evaluations textarea,
+.chargement {
+  font-family: inherit;
+}
+
+.chargement {
+  font-size: 14px;
+  line-height: 1.55;
+}

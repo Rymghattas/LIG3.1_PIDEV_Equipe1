@@ -96,7 +96,7 @@
 
 .matchingPanel {
   margin-bottom: 25px;
-  border-top: 4px solid #087f8c;
+  border-top: 4px solid var(--bleu-pastel);
 }
 
 .matchingHeading {

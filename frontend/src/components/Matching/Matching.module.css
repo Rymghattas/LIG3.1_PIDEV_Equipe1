@@ -48,7 +48,7 @@
   height: 100%;
   min-width: 0;
   border-radius: 20px;
-  background: linear-gradient(90deg, #258251, #54b67c);
+  background: var(--match-progress-background);
   transition: width 0.3s ease;
 }
 
@@ -70,8 +70,8 @@
 }
 
 .explanation {
-  color: #55419d;
-  background: #f4f1ff;
+  color: var(--violet-muted);
+  background: var(--violet-clair);
   border: 1px solid #e5defb;
 }
 
@@ -122,8 +122,8 @@
 }
 
 .neutral {
-  color: #55419d;
-  background: #f0edff;
+  color: var(--violet-muted);
+  background: var(--violet-surface);
   border: 1px solid #ded7f8;
 }
 
@@ -151,11 +151,11 @@
 .recommendationCard {
   min-width: 0;
   width: 100%;
-  border: 2px solid #ded7f8;
-  border-left: 5px solid #5d2bd2;
+  border: 2px solid var(--violet-outline);
+  border-left: 5px solid var(--violet);
   border-radius: 12px;
   padding: 15px;
-  background: #f7f5ff;
+  background: var(--violet-clair);
 }
 
 .recommendationHeader {
@@ -176,8 +176,8 @@
   flex-shrink: 0;
   border-radius: 20px;
   padding: 4px 8px;
-  color: #55419d;
-  background: #ece7ff;
+  color: var(--violet-muted);
+  background: var(--violet-surface);
   font-size: 11px;
   font-weight: 800;
 }

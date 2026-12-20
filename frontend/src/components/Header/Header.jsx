@@ -81,6 +81,12 @@ function Header({ user, setUser }) {
           </NavLink>
         )}
 
+        {role !== "ADMIN" && (
+          <NavLink to="/organisations" className={actif}>
+            Organisations
+          </NavLink>
+        )}
+
         {role === "DEVELOPPEUR" && (
           <NavLink to="/candidatures" className={actif}>
             Mes candidatures
@@ -99,6 +105,16 @@ function Header({ user, setUser }) {
           </NavLink>
         )}
 
+        {role === "ADMIN" && (
+          <NavLink to="/admin" className={actif}>
+            Espace admin
+          </NavLink>
+        )}
+        {(role === "ORGANISATION" || role === "DEVELOPPEUR") && (
+          <NavLink to="/messagerie" className={actif}>
+            Messagerie
+          </NavLink>
+        )}
         {peutVoirNotifications && (
           <NavLink
             to="/notifications"

@@ -14,7 +14,7 @@
   border-radius: 24px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #e9e2ff, #c9bbff);
+  background: var(--profile-accent-background);
   color: var(--violet);
   font-size: 28px;
   font-weight: 800;
@@ -48,4 +48,43 @@
   gap: 12px;
   flex-wrap: wrap;
   align-items: center;
+}
+
+:global(.page).profilPage {
+  width: min(1200px, 94%);
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
+  align-items: start;
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.profileDetails {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
+}
+
+.editProfileButton {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.profileDetails > :global(.carte) {
+  min-width: 0;
+}
+
+.formCarte {
+  border-color: var(--violet-outline);
+  background: var(--violet-clair);
+}
+
+@media (max-width: 850px) {
+  .profileLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

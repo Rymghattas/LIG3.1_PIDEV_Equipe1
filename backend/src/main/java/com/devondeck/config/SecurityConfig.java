@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,6 +18,7 @@ import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -26,32 +29,41 @@ import com.devondeck.repository.UserRepository;
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
-            throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
                 .cors(Customizer.withDefaults())
                 .csrf(csrf -> csrf.disable())
-
-                // Sauvegarde du contexte d'authentification dans la session
                 .securityContext(context -> context.requireExplicitSave(false))
+
+                // Non connecté => 401 (au lieu de 403)
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 
                 .authorizeHttpRequests(auth -> auth
 
+                        .requestMatchers("/api/auth/me").authenticated()
+
+                        // Tout ce qui est admin
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE,
+                                "/api/developers/**",
+                                "/api/organizations/**").hasRole("ADMIN")
+
+                        // Protection des candidatures
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
+                        .requestMatchers("/api/applications/**").authenticated()
 
+                        // Protection du matching et des messages
                         .requestMatchers("/api/matching/**").authenticated()
-
-                        // Protection des évaluations réservées à l'ADMIN
-                        .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/messages/**").authenticated()
 
                         // Protection des évaluations
+                        .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/evaluations/**").authenticated()
 
-                        // Protection du Chatbot
-                        .requestMatchers("/api/chatbot/**").authenticated()
-
-                        // Les autres opérations
+                        // Chatbot accessible à tous, même aux visiteurs
                         .anyRequest().permitAll()
                 );
 
@@ -66,6 +78,7 @@ public class SecurityConfig {
 
     @Bean
     public UserDetailsService userDetailsService(UserRepository userRepository) {
+
         return email -> userRepository.findByEmail(email.trim().toLowerCase())
                 .map(user -> User.withUsername(user.getEmail())
                         .password(user.getPassword())

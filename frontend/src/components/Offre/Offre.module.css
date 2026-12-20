@@ -43,7 +43,7 @@
 }
 
 .favoriActif {
-  color: #e0364b;
+  color: var(--violet);
 }
 
 .infos {
@@ -88,13 +88,13 @@
 
 .matchingDetails summary {
   cursor: pointer;
-  color: #087f8c;
+  color: var(--violet-moyen);
   font-weight: 800;
   margin-bottom: 4px;
 }
 
 .matchingDetails summary:hover {
-  color: #075e66;
+  color: var(--violet-fonce);
 }
 
 .badgeLigne {
