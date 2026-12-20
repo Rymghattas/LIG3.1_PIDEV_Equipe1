@@ -11,53 +11,45 @@ function CandidaturesRecues({ user }) {
   const [erreur, setErreur] = useState("");
   const [message, setMessage] = useState("");
 
-  // 1) les offres de l'organisation
+   // 1) les offres de l'organisation
   // 2) les candidatures de chaque offre
-  useEffect(() => {
-    async function charger() {
-      try {
-        const mesOffres = await api("/offers/organization/" + user.idOrganization);
-        const resultat = await Promise.all(
-          mesOffres.map(async (offre) => ({
-            offre,
-            candidatures: await api("/applications/offer/" + offre.idOffer),
-          }))
-        );
-        setGroupes(resultat);
-      } catch (e) {
-        setErreur(e.message);
-      } finally {
-        setChargement(false);
-      }
+  async function charger() {
+    try {
+      const mesOffres = await api("/offers/organization/" + user.idOrganization);
+      const resultat = await Promise.all(
+        mesOffres.map(async (offre) => ({
+          offre,
+          candidatures: await api("/applications/offer/" + offre.idOffer),
+        }))
+      );
+      setGroupes(resultat);
+    } catch (e) {
+      setErreur(e.message);
+    } finally {
+      setChargement(false);
     }
+  }
+
+  useEffect(() => {
     charger();
   }, [user]);
 
-  // Accepter ou refuser une candidature
+    // Accepter ou refuser une candidature
   async function changerStatut(candidature, statut) {
     setErreur("");
     setMessage("");
     try {
-      const modifiee = await api("/applications/" + candidature.idApplication, "PUT", {
+      await api("/applications/" + candidature.idApplication, "PUT", {
         status: statut,
       });
-      const candidatureMiseAJour = {
-        ...modifiee,
-        compatibilityScore: candidature.compatibilityScore,
-        hasCoverLetterPdf: candidature.hasCoverLetterPdf,
-        coverLetter: candidature.coverLetter,
-      };
-      setGroupes(
-        groupes.map((g) => ({
-          ...g,
-          candidatures: g.candidatures.map((c) =>
-            c.idApplication === candidatureMiseAJour.idApplication ? candidatureMiseAJour : c
-          ),
-        }))
-      );
+
+      // On recharge la liste : le nom n'apparaît que si la candidature est acceptée
+      await charger();
+
       setMessage(
-        "La candidature de " + candidature.developer.fullName +
-        (statut === "ACCEPTEE" ? " a été acceptée." : " a été refusée.")
+        statut === "ACCEPTEE"
+          ? "La candidature a été acceptée : l'identité du candidat est maintenant visible."
+          : "La candidature a été refusée."
       );
     } catch (e) {
       setErreur(e.message);
