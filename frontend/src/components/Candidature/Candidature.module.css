@@ -47,10 +47,10 @@
   gap: 12px;
   width: fit-content;
   padding: 7px 9px 7px 13px;
-  border: 1px solid #dcd3ff;
+  border: 1px solid var(--violet-outline);
   border-radius: 12px;
-  color: #55419d;
-  background: linear-gradient(135deg, #f8f6ff, #eeebff);
+  color: var(--violet-muted);
+  background: var(--violet-clair);
   box-shadow: 0 2px 8px rgb(85 65 157 / 10%);
   font-size: 13px;
 }
@@ -67,7 +67,7 @@
   padding: 4px 8px;
   border: 1px solid #e4defb;
   border-radius: 8px;
-  color: #5d2bd2;
+  color: var(--violet);
   background: #fff;
   font-size: 14px;
   font-weight: 800;

@@ -15,7 +15,7 @@
 }
 
 .choix .selectionne {
-  border-color: #8e74e3;
-  background: #f4f0ff;
+  border-color: var(--violet);
+  background: var(--violet-clair);
   color: var(--violet);
 }

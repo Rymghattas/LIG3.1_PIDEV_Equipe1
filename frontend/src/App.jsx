@@ -52,7 +52,7 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="app">
+      <div className={`app${role === "ADMIN" ? "" : " theme-app"}`}>
         <Header user={user} setUser={setUser} />
 
         <Routes>

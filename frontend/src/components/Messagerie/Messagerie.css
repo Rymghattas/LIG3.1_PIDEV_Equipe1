@@ -50,8 +50,8 @@
 }
 
 .messagerie-liste button.selectionne {
-  background: #eee5ff;
-  color: #6335c9;
+  background: var(--violet-surface);
+  color: var(--violet-fonce);
   font-weight: bold;
 }
 
@@ -105,21 +105,21 @@
 }
 
 .messagerie-form input:focus {
-  border-color: #7041d8;
+  border-color: var(--violet);
 }
 
 .messagerie-form button {
   padding: 12px 22px;
   border: none;
   border-radius: 10px;
-  background: #673ab7;
+  background: var(--violet-fonce);
   color: white;
   font-weight: bold;
   cursor: pointer;
 }
 
 .messagerie-form button:hover {
-  background: #512da8;
+  background: var(--violet-moyen);
 }
 
 /* Adaptation mobile */
@@ -144,7 +144,7 @@
 /* Messages envoyés par l'organisation */
 .message-envoye {
   margin-left: auto;
-  background: #673ab7;
+  background: var(--violet-fonce);
   color: white;
   border-bottom-right-radius: 4px;
 }

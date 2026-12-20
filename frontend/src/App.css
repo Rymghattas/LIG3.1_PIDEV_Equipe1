@@ -64,7 +64,7 @@
   padding: 13px 24px;
   font-weight: 700;
   color: white;
-  background: linear-gradient(110deg, #622ed8, #4820b9);
+  background: var(--action-background);
   transition: 0.2s;
 }
 
@@ -108,8 +108,8 @@
 }
 
 .tag {
-  background: #f0edff;
-  color: #55419d;
+  background: var(--violet-surface);
+  color: var(--violet-muted);
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 14px;
@@ -130,7 +130,7 @@
   font-size: 12px;
   font-weight: 800;
   color: white;
-  background: linear-gradient(110deg, #e0364b, #bd3544);
+  background: var(--urgent-background);
   vertical-align: middle;
 }
 
@@ -169,8 +169,8 @@
 .formulaire select:focus,
 .formulaire textarea:focus {
   outline: none;
-  border-color: #9a83e8;
-  box-shadow: 0 0 0 3px #6a43d218;
+  border-color: var(--focus-border);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .formulaire textarea {

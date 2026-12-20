@@ -41,7 +41,7 @@
   flex: 0 0 56px;
   place-items: center;
   border-radius: 16px;
-  background: #efecff;
+  background: var(--violet-surface);
   color: var(--violet);
   font-size: 18px;
   font-weight: 800;

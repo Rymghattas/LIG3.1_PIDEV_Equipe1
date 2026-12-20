@@ -19,9 +19,9 @@
 .evaluation {
   padding: 18px 20px;
   border: 1px solid #ece9f3;
-  border-left: 4px solid #7048d8;
+  border-left: 4px solid var(--violet-moyen);
   border-radius: 12px;
-  background: linear-gradient(110deg, #fcfbff, #fff);
+  background: var(--evaluation-background);
   text-align: left;
 }
 
@@ -43,8 +43,8 @@
   flex: 0 0 auto;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #f0edff;
-  color: #55419d;
+  background: var(--violet-surface);
+  color: var(--violet-muted);
   font-size: 13px;
   font-weight: 700;
 }

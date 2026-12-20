@@ -18,7 +18,7 @@
   gap: 10px;
   font-size: 24px;
   font-weight: 800;
-  color: #211b68;
+  color: var(--brand-ink);
   white-space: nowrap;
 }
 
@@ -51,7 +51,7 @@
 }
 
 .nav .active {
-  background-color: var(--violet);
+  background-color: var(--violet-strong);
   color: white;
 }
 
@@ -64,7 +64,7 @@
   padding: 12px 22px;
   font-weight: 700;
   color: white;
-  background: linear-gradient(110deg, #622ed8, #4820b9);
+  background: var(--action-background);
   text-decoration: none;
   white-space: nowrap;
 }

@@ -70,7 +70,7 @@
 
 .etoile:focus-visible,
 .bouton:focus-visible {
-  outline: 3px solid rgba(98, 46, 216, 0.3);
+  outline: 3px solid var(--focus-ring-strong);
   outline-offset: 2px;
 }
 
@@ -106,10 +106,10 @@
 }
 
 .commentaire:focus {
-  border-color: #7048d8;
+  border-color: var(--violet-moyen);
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(98, 46, 216, 0.1);
+  box-shadow: 0 0 0 4px var(--focus-ring-soft);
 }
 
 .compteur {
@@ -144,7 +144,7 @@
   padding: 0 24px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(110deg, #622ed8, #4820b9);
+  background: var(--action-background);
   box-shadow: 0 7px 16px rgba(80, 43, 180, 0.2);
   color: #fff;
   cursor: pointer;

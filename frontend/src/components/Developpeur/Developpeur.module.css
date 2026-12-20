@@ -24,7 +24,7 @@
   border-radius: 16px;
   display: grid;
   place-items: center;
-  background: #efecff;
+  background: var(--violet-surface);
   color: var(--violet);
   font-size: 19px;
   font-weight: 800;

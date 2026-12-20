@@ -1,5 +1,5 @@
 .footer {
-  background-color: #211b68;
+  background-color: var(--footer-background);
   color: white;
   padding: 35px 8% 18px;
 }
@@ -13,7 +13,7 @@
 }
 
 .content h2 span {
-  color: #b9a8ff;
+  color: var(--footer-title);
 }
 
 .content h3 {
@@ -22,6 +22,6 @@
 
 .content p {
   margin-top: 6px;
-  color: #d8d3f5;
+  color: var(--footer-muted);
 }
 

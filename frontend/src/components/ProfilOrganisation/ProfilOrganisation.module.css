@@ -14,7 +14,7 @@
   border-radius: 24px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #e9e2ff, #c9bbff);
+  background: var(--profile-accent-background);
   font-size: 38px;
   flex-shrink: 0;
 }

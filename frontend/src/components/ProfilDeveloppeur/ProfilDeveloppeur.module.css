@@ -14,7 +14,7 @@
   border-radius: 24px;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #e9e2ff, #c9bbff);
+  background: var(--profile-accent-background);
   color: var(--violet);
   font-size: 28px;
   font-weight: 800;
@@ -79,8 +79,8 @@
 }
 
 .formCarte {
-  border-color: #e8e2fa;
-  background: #f8f6ff;
+  border-color: var(--violet-outline);
+  background: var(--violet-clair);
 }
 
 @media (max-width: 850px) {

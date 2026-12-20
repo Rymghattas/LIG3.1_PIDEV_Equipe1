@@ -2,11 +2,63 @@
   --violet: #5d2bd2;
   --violet-fonce: #4320a5;
   --violet-clair: #f2efff;
+  --violet-moyen: #7048d8;
+  --violet-muted: #55419d;
+  --violet-surface: #f0edff;
+  --violet-outline: #ded7f8;
+  --action-background: linear-gradient(110deg, #622ed8, #4820b9);
+  --urgent-background: linear-gradient(110deg, #e0364b, #bd3544);
+  --focus-border: #9a83e8;
+  --focus-ring: #6a43d218;
+  --focus-ring-strong: rgba(98, 46, 216, 0.3);
+  --focus-ring-soft: rgba(98, 46, 216, 0.1);
+  --violet-strong: #5d2bd2;
+  --footer-background: #211b68;
+  --footer-title: #b9a8ff;
+  --footer-muted: #d8d3f5;
+  --hero-background: radial-gradient(ellipse at 78% 45%, #eee9ff 0%, #f8f7ff 40%, #fff 75%);
+  --profile-accent-background: linear-gradient(140deg, #e9e2ff, #c9bbff);
+  --match-progress-background: linear-gradient(90deg, #258251, #54b67c);
+  --evaluation-background: linear-gradient(110deg, #fcfbff, #fff);
+  --brand-ink: #211b68;
   --texte: #17183f;
   --gris: #6b6c85;
   --bordure: #e5e2f1;
   --rouge: #bd3544;
   --vert: #258251;
+  --bleu-pastel: #93c5fd;
+  --vert-menthe: #a7f3d0;
+}
+
+.app.theme-app {
+  --violet: #8b5cf6;
+  --violet-fonce: #6d28d9;
+  --violet-clair: #f5f0ff;
+  --violet-moyen: #7c3aed;
+  --violet-muted: #6d28d9;
+  --violet-surface: #f5f0ff;
+  --violet-outline: #ddd6fe;
+  --action-background: #6d28d9;
+  --urgent-background: #bd3544;
+  --focus-border: #8b5cf6;
+  --focus-ring: #8b5cf633;
+  --focus-ring-strong: #8b5cf64d;
+  --focus-ring-soft: #8b5cf61a;
+  --violet-strong: #6d28d9;
+  --footer-background: #4c1d95;
+  --footer-title: #ddd6fe;
+  --footer-muted: #ede9fe;
+  --hero-background: linear-gradient(180deg, #fff 0%, #fbfaff 100%);
+  --profile-accent-background: #f0eaff;
+  --match-progress-background: #a7f3d0;
+  --evaluation-background: #fff;
+  --brand-ink: #6d28d9;
+  --texte: #27213a;
+  --gris: #6e687d;
+  --bordure: #eae6f0;
+  --vert: #15803d;
+  --bleu-pastel: #93c5fd;
+  --vert-menthe: #a7f3d0;
 }
 
 * {
@@ -20,6 +72,11 @@ body {
   font-size: 16px;
   color: var(--texte);
   background-color: #fbfaff;
+}
+
+.app.theme-app {
+  background-color: #fff;
+  color: var(--texte);
 }
 
 a {
