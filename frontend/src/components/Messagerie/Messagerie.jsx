@@ -248,6 +248,12 @@ function Messagerie({ user }) {
                       {m.sentAt
                         ? new Date(m.sentAt).toLocaleString("fr-FR")
                         : ""}
+
+                      {String(m.sender?.idUser) === String(currentUserId) && (
+                        <span className="statut-message">
+                          {m.read ? " ✓✓ Lu" : " ✓ Envoyé"}
+                        </span>
+                      )}
                     </small>
                   </div>
                 ))}
