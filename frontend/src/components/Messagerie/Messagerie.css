@@ -1,8 +1,12 @@
 
 /* Page principale */
 .messagerie-page {
+  --violet: #2563eb;
+  --violet-fonce: #2563eb;
+  --violet-moyen: #1d4ed8;
+  --violet-surface: #dbeafe;
   padding: 30px;
-  background: #faf9ff;
+  background: #f8fbff;
   min-height: 80vh;
 }
 
@@ -24,10 +28,10 @@
 /* Cartes */
 .messagerie-carte {
   background: white;
-  border: 1px solid #eeeaf8;
+  border: 1px solid #bfdbfe;
   border-radius: 16px;
   padding: 22px;
-  box-shadow: 0 4px 15px rgba(50, 30, 100, 0.06);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
 }
 
 .messagerie-recherche {
@@ -35,7 +39,7 @@
   box-sizing: border-box;
   padding: 12px;
   margin-bottom: 14px;
-  border: 1px solid #ddd6ef;
+  border: 1px solid #bfdbfe;
   border-radius: 10px;
   outline: none;
 }
@@ -46,14 +50,17 @@
 
 /* Liste des développeurs */
 .messagerie-liste button {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
   padding: 14px;
   margin-bottom: 10px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 10px;
-  background: #f7f5fc;
-  color: #292344;
+  background: #f8fafc;
+  color: #1e3a8a;
   text-align: left;
   cursor: pointer;
   transition: 0.2s;
@@ -75,17 +82,45 @@
 }
 
 .messagerie-liste button:hover {
-  background: #eee8ff;
+  background: #eff6ff;
+  border-color: #bfdbfe;
 }
 
 .messagerie-liste button.selectionne {
-  background: var(--violet-surface);
-  color: var(--violet-fonce);
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
   font-weight: bold;
 }
 
 .messagerie-liste button.selectionne .messagerie-contact-type {
-  color: var(--violet-fonce);
+  color: inherit;
+}
+
+.messagerie-liste button.messagerie-contact-developpeur {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #4c1d95;
+}
+
+.messagerie-liste button.messagerie-contact-developpeur:hover,
+.messagerie-liste button.messagerie-contact-developpeur.selectionne {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #4c1d95;
+}
+
+.messagerie-liste button.messagerie-contact-organisation {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.messagerie-liste button.messagerie-contact-organisation:hover,
+.messagerie-liste button.messagerie-contact-organisation.selectionne {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
 }
 
 /* Zone de conversation */
@@ -98,7 +133,7 @@
 .messagerie-messages {
   flex: 1;
   padding: 15px;
-  background: #faf9ff;
+  background: #fff;
   border-radius: 12px;
   margin: 15px 0;
 }
@@ -132,7 +167,7 @@
 .messagerie-form input {
   flex: 1;
   padding: 13px;
-  border: 1px solid #ddd6ef;
+  border: 1px solid #bfdbfe;
   border-radius: 10px;
   outline: none;
 }
@@ -145,14 +180,14 @@
   padding: 12px 22px;
   border: none;
   border-radius: 10px;
-  background: var(--violet-fonce);
+  background: #2563eb;
   color: white;
   font-weight: bold;
   cursor: pointer;
 }
 
 .messagerie-form button:hover {
-  background: var(--violet-moyen);
+  background: #1d4ed8;
 }
 
 /* Adaptation mobile */
@@ -177,7 +212,7 @@
 /* Messages envoyés par l'organisation */
 .message-envoye {
   margin-left: auto;
-  background: var(--violet-fonce);
+  background: #2563eb;
   color: white;
   border-bottom-right-radius: 4px;
 }
@@ -185,8 +220,8 @@
 /* Messages reçus du développeur */
 .message-recu {
   margin-right: auto;
-  background: #eeeaf5;
-  color: #292344;
+  background: #f1f5f9;
+  color: #1e293b;
   border-bottom-left-radius: 4px;
 }
 
@@ -197,6 +232,16 @@
 
 .message-recu small {
   color: #777;
+}
+
+.messagerie-conversation-developpeur .message-recu {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.messagerie-conversation-organisation .message-recu {
+  background: #dbeafe;
+  color: #1e3a8a;
 }
 
 .compteur-non-lus {

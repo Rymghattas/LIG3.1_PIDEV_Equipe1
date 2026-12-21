@@ -29,6 +29,12 @@ function Messagerie({ user }) {
       `${personne.nom} ${personne.user.email} ${personne.type}`
     ).includes(rechercheNormalisee)
   );
+  const classeConversation =
+    selectionne?.type === "Développeur"
+      ? "messagerie-conversation-developpeur"
+      : selectionne?.type === "Organisation"
+        ? "messagerie-conversation-organisation"
+        : "";
 
   async function chargerInterlocuteurs(idSelectionne = null) {
     try {
@@ -226,15 +232,19 @@ function Messagerie({ user }) {
           {interlocuteursFiltres.map((personne) => {
             const id = personne.user.idUser;
             const nombreNonLus = compteurs[String(id)] || 0;
+            const estSelectionnee =
+              String(selectionne?.user?.idUser) === String(id);
+            const classeType =
+              personne.type === "Développeur"
+                ? "messagerie-contact-developpeur"
+                : personne.type === "Organisation"
+                  ? "messagerie-contact-organisation"
+                  : "";
 
             return (
               <button
                 key={id}
-                className={
-                  String(selectionne?.user?.idUser) === String(id)
-                    ? "selectionne"
-                    : ""
-                }
+                className={`messagerie-contact ${classeType} ${estSelectionnee ? "selectionne" : ""}`}
                 onClick={() => {
                   setSelectionne(personne);
                   setErreur("");
@@ -255,7 +265,7 @@ function Messagerie({ user }) {
           })}
         </div>
 
-        <div className="messagerie-carte messagerie-conversation">
+        <div className={`messagerie-carte messagerie-conversation ${classeConversation}`}>
           {selectionne ? (
             <>
               <h2>Conversation avec {selectionne.nom}</h2>

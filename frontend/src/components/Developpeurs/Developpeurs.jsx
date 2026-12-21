@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../../api";
 import Developpeur from "../Developpeur/Developpeur";
+import styles from "./Developpeurs.module.css";
 
 function Developpeurs() {
   const [developpeurs, setDeveloppeurs] = useState([]);
@@ -20,7 +21,7 @@ function Developpeurs() {
   });
 
   return (
-    <div className="page">
+    <div className={`page ${styles.page}`}>
       <h1 className="titre-page">
         Découvrez les <span>développeurs</span>
       </h1>
@@ -36,7 +37,7 @@ function Developpeurs() {
 
       {erreur && <p className="vide erreur">{erreur}</p>}
 
-      <div className="grille">
+      <div className={styles.grille}>
         {resultats.map((d) => (
           <Developpeur key={d.idDeveloper} developpeur={d} />
         ))}

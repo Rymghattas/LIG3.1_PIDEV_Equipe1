@@ -82,7 +82,12 @@ function Header({ user, setUser }) {
         )}
 
         {role !== "ADMIN" && (
-          <NavLink to="/organisations" className={actif}>
+          <NavLink
+            to="/organisations"
+            className={({ isActive }) =>
+              `${actif({ isActive })} ${style.blueThemeLink}`
+            }
+          >
             Organisations
           </NavLink>
         )}
@@ -94,7 +99,12 @@ function Header({ user, setUser }) {
         )}
 
         {role === "ORGANISATION" && (
-          <NavLink to="/publier" className={actif}>
+          <NavLink
+            to="/publier"
+            className={({ isActive }) =>
+              `${actif({ isActive })} ${style.blueThemeLink}`
+            }
+          >
             Publier une offre
           </NavLink>
         )}
@@ -111,7 +121,12 @@ function Header({ user, setUser }) {
           </NavLink>
         )}
         {(role === "ORGANISATION" || role === "DEVELOPPEUR") && (
-          <NavLink to="/messagerie" className={actif}>
+          <NavLink
+            to="/messagerie"
+            className={({ isActive }) =>
+              `${actif({ isActive })} ${style.messagingLink}`
+            }
+          >
             Messagerie
           </NavLink>
         )}

@@ -53,7 +53,7 @@ function Organisations() {
   );
 
   return (
-    <main className="page">
+    <main className={`page ${styles.page}`}>
       <h1 className="titre-page">
         Découvrez les <span>organisations</span>
       </h1>

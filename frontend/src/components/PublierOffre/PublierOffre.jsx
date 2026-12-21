@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import Champ from "../Champ/Champ";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
+import styles from "./PublierOffre.module.css";
 
 const formVide = {
   title: "", city: "", workMode: "", contractType: "", studyLevel: "", skills: "", description: "", urgent: false,
@@ -121,63 +122,66 @@ function PublierOffre({ user }) {
   }
 
   return (
-    <div className="page page-etroite">
+    <div className={`page ${styles.page}`}>
       <h1 className="titre-page">
         Publier une <span>offre</span>
       </h1>
       <p className="sous-titre-page">Renseignez les informations de votre offre.</p>
 
-      <div className="carte">
-        <form className="formulaire" onSubmit={publier} noValidate>
-          <Champ label="Titre du poste" name="title" valeur={form.title} onChange={changer} erreur={erreurs.title} placeholder="Ex : Développeur React" />
+      <div className={styles.panneaux}>
+        <section className={`carte ${styles.panneau}`} aria-labelledby="titre-formulaire-offre">
+          <h2 id="titre-formulaire-offre">Nouvelle offre</h2>
+          <form className="formulaire" onSubmit={publier} noValidate>
+            <Champ label="Titre du poste" name="title" valeur={form.title} onChange={changer} erreur={erreurs.title} placeholder="Ex : Développeur React" />
 
-          <div className="deux-colonnes">
-            <Champ label="Ville" name="city" options={villes} valeur={form.city} onChange={changer} erreur={erreurs.city} />
-            <Champ label="Mode de travail" name="workMode" options={modes} valeur={form.workMode} onChange={changer} erreur={erreurs.workMode} />
-            <Champ label="Type de contrat" name="contractType" options={contrats} valeur={form.contractType} onChange={changer} erreur={erreurs.contractType} />
-            <Champ label="Niveau d'étude" name="studyLevel" options={niveaux} valeur={form.studyLevel} onChange={changer} erreur={erreurs.studyLevel} />
-          </div>
-
-          <Champ label="Compétences (séparées par des virgules)" name="skills" valeur={form.skills} onChange={changer} placeholder="React, Node.js, SQL" />
-          <Champ label="Description" name="description" type="textarea" valeur={form.description} onChange={changer} erreur={erreurs.description} />
-
-          <label className="case-urgent">
-            <input
-              type="checkbox"
-              checked={form.urgent}
-              onChange={(e) => setForm({ ...form, urgent: e.target.checked })}
-            />
-            Signaler cette offre comme urgente
-          </label>
-
-          {message && <p className="succes">{message}</p>}
-
-          <button type="submit" className="btn">Publier l'offre</button>
-        </form>
-      </div>
-
-      <div className="carte" style={{ marginTop: 25 }}>
-        <h2>Mes offres publiées ({mesOffres.length})</h2>
-
-        {mesOffres.length === 0 && <p className="vide">Vous n'avez publié aucune offre.</p>}
-
-        {mesOffres.map((offre) => (
-          <div className="ligne" key={offre.idOffer}>
-            <div>
-              <strong>{offre.title}</strong>{" "}
-              {offre.urgent && <span className="badge-urgent">Urgent</span>}
-              <small>{offre.city} · {offre.contractType}</small>
+            <div className="deux-colonnes">
+              <Champ label="Ville" name="city" options={villes} valeur={form.city} onChange={changer} erreur={erreurs.city} />
+              <Champ label="Mode de travail" name="workMode" options={modes} valeur={form.workMode} onChange={changer} erreur={erreurs.workMode} />
+              <Champ label="Type de contrat" name="contractType" options={contrats} valeur={form.contractType} onChange={changer} erreur={erreurs.contractType} />
+              <Champ label="Niveau d'étude" name="studyLevel" options={niveaux} valeur={form.studyLevel} onChange={changer} erreur={erreurs.studyLevel} />
             </div>
-            <div className="actions-ligne">
-              <button className="btn btn-petit btn-secondaire" onClick={() => changerUrgence(offre)}>
-                {offre.urgent ? "Retirer « Urgent »" : "Marquer urgent"}
-              </button>
-              <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
-                Supprimer
-              </button>
+
+            <Champ label="Compétences (séparées par des virgules)" name="skills" valeur={form.skills} onChange={changer} placeholder="React, Node.js, SQL" />
+            <Champ label="Description" name="description" type="textarea" valeur={form.description} onChange={changer} erreur={erreurs.description} />
+
+            <label className="case-urgent">
+              <input
+                type="checkbox"
+                checked={form.urgent}
+                onChange={(e) => setForm({ ...form, urgent: e.target.checked })}
+              />
+              Signaler cette offre comme urgente
+            </label>
+
+            {message && <p className="succes">{message}</p>}
+
+            <button type="submit" className="btn">Publier l'offre</button>
+          </form>
+        </section>
+
+        <section className={`carte ${styles.panneau} ${styles.listeOffres}`} aria-labelledby="titre-offres-publiees">
+          <h2 id="titre-offres-publiees">Mes offres publiées ({mesOffres.length})</h2>
+
+          {mesOffres.length === 0 && <p className="vide">Vous n'avez publié aucune offre.</p>}
+
+          {mesOffres.map((offre) => (
+            <div className="ligne" key={offre.idOffer}>
+              <div>
+                <strong>{offre.title}</strong>{" "}
+                {offre.urgent && <span className="badge-urgent">Urgent</span>}
+                <small>{offre.city} · {offre.contractType}</small>
+              </div>
+              <div className="actions-ligne">
+                <button className="btn btn-petit btn-secondaire" onClick={() => changerUrgence(offre)}>
+                  {offre.urgent ? "Retirer « Urgent »" : "Marquer urgent"}
+                </button>
+                <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
+                  Supprimer
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </section>
       </div>
     </div>
   );
