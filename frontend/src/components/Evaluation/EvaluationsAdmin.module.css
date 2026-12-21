@@ -2,6 +2,7 @@
   --evaluation-accent: #fdba74;
   --evaluation-ink: #7c2d12;
   --evaluation-surface: #fff7ed;
+  --evaluation-star: #f97316;
   font-family: inherit;
   font-size: 16px;
   line-height: 1.65;
@@ -34,4 +35,9 @@
 .chargement {
   font-size: 16px;
   line-height: 1.65;
+}
+
+.etoilesEvaluation {
+  color: var(--evaluation-star);
+  letter-spacing: 1px;
 }

@@ -118,12 +118,12 @@ function EvaluationsAdmin() {
             <div
                 key={id}
                 style={{
-                    border: "1px solid " + (alertes.length > 0 ? "#e9c27a" : "#e8e7ed"),
+                    border: "1px solid " + (alertes.length > 0 ? "#fb923c" : "#fed7aa"),
                     borderLeft: "4px solid var(--evaluation-accent)",
                     padding: "18px",
                     marginBottom: "14px",
                     borderRadius: "10px",
-                    background: "#fff",
+                    background: "var(--evaluation-surface)",
                     boxShadow: "0 2px 8px rgba(0,0,0,0.025)"
                 }}
             >
@@ -139,7 +139,10 @@ function EvaluationsAdmin() {
 
                 <p>
                     <strong>Note :</strong>{" "}
-                    {"⭐".repeat(evaluation.rating || 0)} ({evaluation.rating}/5)
+                    <span className={styles.etoilesEvaluation}>
+                        {"★".repeat(evaluation.rating || 0)}
+                    </span>{" "}
+                    ({evaluation.rating}/5)
                 </p>
 
                 <p>
@@ -271,7 +274,7 @@ function EvaluationsAdmin() {
             </h2>
 
             {erreur && <p style={{ color: "#984747" }}>{erreur}</p>}
-            {message && <p style={{ color: "#5146a5" }}>{message}</p>}
+            {message && <p style={{ color: "var(--evaluation-ink)" }}>{message}</p>}
 
             {section(
                 "Évaluations en attente",
