@@ -6,6 +6,7 @@ import styles from "./Offres.module.css";
 
 function Offres({ user }) {
   const [offres, setOffres] = useState([]);
+  const [favoris, setFavoris] = useState(() => new Set());
   const [matching, setMatching] = useState({});
   const [chargement, setChargement] = useState(true);
   const [chargementMatching, setChargementMatching] = useState(false);
@@ -80,7 +81,22 @@ function Offres({ user }) {
     );
   })
     // Les offres urgentes apparaissent en premier
-    .sort((a, b) => Number(b.urgent) - Number(a.urgent));
+    .sort((a, b) =>
+      Number(favoris.has(b.idOffer)) - Number(favoris.has(a.idOffer)) ||
+      Number(b.urgent) - Number(a.urgent)
+    );
+
+  function basculerFavori(idOffer) {
+    setFavoris((favorisActuels) => {
+      const prochainsFavoris = new Set(favorisActuels);
+      if (prochainsFavoris.has(idOffer)) {
+        prochainsFavoris.delete(idOffer);
+      } else {
+        prochainsFavoris.add(idOffer);
+      }
+      return prochainsFavoris;
+    });
+  }
 
   return (
     <div className={`page ${styles.page}`}>
@@ -131,6 +147,8 @@ function Offres({ user }) {
             offre={offre}
             matching={matching[offre.idOffer]}
             chargementMatching={chargementMatching}
+            estFavori={favoris.has(offre.idOffer)}
+            onBasculerFavori={basculerFavori}
           />
         ))}
       </div>

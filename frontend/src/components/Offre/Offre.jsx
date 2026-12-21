@@ -6,8 +6,25 @@ import pin from "../../assets/icons/pin.svg";
 import MatchingBadge from "../Matching/MatchingBadge";
 import MatchingDetails from "../Matching/MatchingDetails";
 
-function Offre({ offre, matching, chargementMatching }) {
-  const [favori, setFavori] = useState(false);
+function Offre({
+  offre,
+  matching,
+  chargementMatching,
+  estFavori: estFavoriExterne,
+  onBasculerFavori,
+}) {
+  const [favoriLocal, setFavoriLocal] = useState(false);
+  const estFavori =
+    typeof estFavoriExterne === "boolean" ? estFavoriExterne : favoriLocal;
+
+  function basculerFavori() {
+    if (typeof estFavoriExterne === "boolean") {
+      onBasculerFavori?.(offre.idOffer);
+      return;
+    }
+
+    setFavoriLocal((actuel) => !actuel);
+  }
 
   return (
     <article className={styles.card + (offre.urgent ? " carte-urgente" : "")}>
@@ -26,9 +43,10 @@ function Offre({ offre, matching, chargementMatching }) {
 
         <button
           type="button"
-          className={favori ? styles.favoriActif : styles.favori}
-          onClick={() => setFavori(!favori)}
-          aria-label="Ajouter aux favoris"
+          className={estFavori ? styles.favoriActif : styles.favori}
+          onClick={basculerFavori}
+          aria-label={estFavori ? "Retirer des favoris" : "Ajouter aux favoris"}
+          aria-pressed={estFavori}
         >
           ♥
         </button>
