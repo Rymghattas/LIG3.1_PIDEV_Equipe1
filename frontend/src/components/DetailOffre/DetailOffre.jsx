@@ -131,7 +131,7 @@ function DetailOffre({ user }) {
   }
 
   return (
-    <div className="page">
+    <div className={`page ${styles.page}`}>
       <Link to="/offres" className="retour">← Retour aux offres</Link>
 
       <div className={styles.contenu}>

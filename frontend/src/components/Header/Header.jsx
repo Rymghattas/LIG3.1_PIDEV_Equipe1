@@ -76,7 +76,12 @@ function Header({ user, setUser }) {
         )}
 
         {role !== "ADMIN" && (
-          <NavLink to="/developpeurs" className={actif}>
+          <NavLink
+            to="/developpeurs"
+            className={({ isActive }) =>
+              `${actif({ isActive })} ${style.developerLink}`
+            }
+          >
             Développeurs
           </NavLink>
         )}

@@ -75,6 +75,16 @@
   color: white;
 }
 
+.nav a.developerLink:hover {
+  color: #4c1d95;
+  background-color: #ede9fe;
+}
+
+.nav a.developerLink.active {
+  background-color: #c4b5fd;
+  color: #4c1d95;
+}
+
 .bouton {
   display: inline-flex;
   align-items: center;

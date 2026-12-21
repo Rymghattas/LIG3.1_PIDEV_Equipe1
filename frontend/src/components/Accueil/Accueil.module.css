@@ -82,6 +82,17 @@
 }
 
 .offres {
+  --violet: #5b21b6;
+  --violet-fonce: #4c1d95;
+  --violet-moyen: #6d28d9;
+  --violet-clair: #f5f3ff;
+  --violet-muted: #5b21b6;
+  --violet-surface: #ede9fe;
+  --violet-strong: #5b21b6;
+  --bordure: #ddd6fe;
+  --action-background: #5b21b6;
+  --focus-border: #8b5cf6;
+  --offre-titre-color: #4c1d95;
   padding: 20px 8% 70px;
 }
 
@@ -190,6 +201,15 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 20px;
+}
+
+.grilleOffres > :global(article) {
+  border-top: 4px solid #5b21b6;
+  box-shadow: 0 5px 18px rgba(76, 29, 149, 0.08);
+}
+
+.grilleOffres > :global(article:hover) {
+  box-shadow: 0 10px 24px rgba(76, 29, 149, 0.16);
 }
 
 .message {

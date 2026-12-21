@@ -1,3 +1,38 @@
+.page {
+  --violet: #5b21b6;
+  --violet-fonce: #4c1d95;
+  --violet-moyen: #6d28d9;
+  --violet-clair: #f5f3ff;
+  --violet-muted: #5b21b6;
+  --violet-surface: #ede9fe;
+  --violet-strong: #5b21b6;
+  --bordure: #ddd6fe;
+  --action-background: #5b21b6;
+  --focus-border: #8b5cf6;
+  --focus-ring: rgba(167, 139, 250, 0.4);
+}
+
+.page :global(.carte) {
+  border-color: #ddd6fe;
+  border-top: 4px solid #5b21b6;
+  box-shadow: 0 8px 25px rgba(76, 29, 149, 0.08);
+}
+
+.page :global(.retour) {
+  color: #5b21b6;
+}
+
+.page :global(.btn) {
+  background: #5b21b6;
+}
+
+.page :global(.formulaire input:focus),
+.page :global(.formulaire select:focus),
+.page :global(.formulaire textarea:focus) {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.4);
+}
+
 .contenu {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -16,11 +51,13 @@
 .contenu h1 {
   margin: 8px 0 12px;
   font-size: 30px;
+  color: #4c1d95;
 }
 
 .contenu h2 {
   margin: 22px 0 10px;
   font-size: 19px;
+  color: #4c1d95;
 }
 
 .infos {
@@ -55,10 +92,10 @@
 .fileInput::file-selector-button {
   margin-right: 8px;
   padding: 5px 9px;
-  border: 1px solid #d8d6dd;
+  border: 1px solid #ddd6fe;
   border-radius: 6px;
-  color: #45434b;
-  background: #f3f2f5;
+  color: #4c1d95;
+  background: #f5f3ff;
   font: inherit;
   font-weight: 500;
   cursor: pointer;
@@ -70,10 +107,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 8px;
-  border: 1px solid #e5e2e8;
+  border: 1px solid #ddd6fe;
   border-radius: 8px;
   color: var(--gris);
-  background: #fafafa;
+  background: #faf7ff;
 }
 
 .fileName {
@@ -86,7 +123,7 @@
   flex-shrink: 0;
   padding: 3px 6px;
   border: 0;
-  color: var(--gris);
+  color: #4c1d95;
   background: transparent;
   font: inherit;
   font-size: 13px;
@@ -96,7 +133,7 @@
 
 .matchingPanel {
   margin-bottom: 25px;
-  border-top: 4px solid var(--bleu-pastel);
+  border-top: 4px solid #5b21b6;
 }
 
 .matchingHeading {

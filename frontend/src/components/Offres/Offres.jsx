@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import Offre from "../Offre/Offre";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
+import styles from "./Offres.module.css";
 
 function Offres({ user }) {
   const [offres, setOffres] = useState([]);
@@ -82,7 +83,7 @@ function Offres({ user }) {
     .sort((a, b) => Number(b.urgent) - Number(a.urgent));
 
   return (
-    <div className="page">
+    <div className={`page ${styles.page}`}>
       <h1 className="titre-page">
         Trouvez le poste qui vous <span>correspond</span>
       </h1>
@@ -123,7 +124,7 @@ function Offres({ user }) {
       {chargement && <p className="vide">Chargement des offres...</p>}
       {erreur && <p className="vide erreur">{erreur}</p>}
 
-      <div className="grille">
+      <div className={styles.grille}>
         {resultats.map((offre) => (
           <Offre
             key={offre.idOffer}
