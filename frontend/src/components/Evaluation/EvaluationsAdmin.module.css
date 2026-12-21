@@ -1,19 +1,22 @@
 .evaluations {
+  --evaluation-accent: #fdba74;
+  --evaluation-ink: #7c2d12;
+  --evaluation-surface: #fff7ed;
   font-family: inherit;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .evaluations h2 {
   font-family: inherit;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .evaluations h3 {
   font-family: inherit;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -29,6 +32,6 @@
 }
 
 .chargement {
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.65;
 }

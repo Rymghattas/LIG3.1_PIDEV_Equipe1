@@ -19,6 +19,25 @@ const rubriques = [
   { id: "evaluations", label: "Gestion des évaluations", Icon: Star },
 ];
 
+const stylesRubriques = {
+  organisations: {
+    navigation: styles.navigationOrganisations,
+    titre: styles.titreOrganisations,
+  },
+  developpeurs: {
+    navigation: styles.navigationDeveloppeurs,
+    titre: styles.titreDeveloppeurs,
+  },
+  offres: {
+    navigation: styles.navigationOffres,
+    titre: styles.titreOffres,
+  },
+  evaluations: {
+    navigation: styles.navigationEvaluations,
+    titre: styles.titreEvaluations,
+  },
+};
+
 const rayonAnneau = 49;
 const circonferenceAnneau = 2 * Math.PI * rayonAnneau;
 
@@ -60,7 +79,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
   return (
     <div className={styles.vueGenerale}>
       <section className={styles.statistiques} aria-label="Statistiques">
-        <article className={styles.statistique}>
+        <article className={`${styles.statistique} ${styles.statistiqueOrganisations}`}>
           <span className={`${styles.iconeStat} ${styles.iconeViolet}`}>
             <Building2 size={20} aria-hidden="true" />
           </span>
@@ -69,7 +88,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
           <small>Total inscrites</small>
         </article>
 
-        <article className={styles.statistique}>
+        <article className={`${styles.statistique} ${styles.statistiqueDeveloppeurs}`}>
           <span className={`${styles.iconeStat} ${styles.iconeBleu}`}>
             <Users size={20} aria-hidden="true" />
           </span>
@@ -78,7 +97,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
           <small>Total inscrits</small>
         </article>
 
-        <article className={styles.statistique}>
+        <article className={`${styles.statistique} ${styles.statistiqueOffres}`}>
           <span className={`${styles.iconeStat} ${styles.iconeOrange}`}>
             <BriefcaseBusiness size={20} aria-hidden="true" />
           </span>
@@ -119,7 +138,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
                     cy="70"
                     r={rayonAnneau}
                     fill="none"
-                    stroke="#7054d8"
+                    stroke="#93c5fd"
                     strokeWidth="17"
                     strokeDasharray={`${longueurOrganisations} ${circonferenceAnneau - longueurOrganisations}`}
                     transform="rotate(-90 70 70)"
@@ -129,7 +148,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
                     cy="70"
                     r={rayonAnneau}
                     fill="none"
-                    stroke="#38a6a0"
+                    stroke="#c4b5fd"
                     strokeWidth="17"
                     strokeDasharray={`${longueurDeveloppeurs} ${circonferenceAnneau - longueurDeveloppeurs}`}
                     strokeDashoffset={-longueurOrganisations}
@@ -148,13 +167,13 @@ function VueGenerale({ organisations, developpeurs, offres }) {
             <div className={styles.legende}>
               <div>
                 <span className={`${styles.pointLegende} ${styles.pointViolet}`} />
-                <span>Organisations</span>
-                <strong>{organisations.length}</strong>
+                <span className={styles.libelleOrganisation}>Organisations</span>
+                <strong className={styles.valeurOrganisation}>{organisations.length}</strong>
               </div>
               <div>
                 <span className={`${styles.pointLegende} ${styles.pointBleu}`} />
-                <span>Développeurs</span>
-                <strong>{developpeurs.length}</strong>
+                <span className={styles.libelleDeveloppeur}>Développeurs</span>
+                <strong className={styles.valeurDeveloppeur}>{developpeurs.length}</strong>
               </div>
               {totalUtilisateurs === 0 && (
                 <p className={styles.noteGraphique}>Aucune donnée à représenter.</p>
@@ -163,7 +182,7 @@ function VueGenerale({ organisations, developpeurs, offres }) {
           </div>
         </article>
 
-        <article className={styles.graphique}>
+        <article className={`${styles.graphique} ${styles.graphiqueOffres}`}>
           <div className={styles.enteteGraphique}>
             <div>
               <h2>Offres par organisation</h2>
@@ -312,7 +331,7 @@ function Admin() {
               <button
                 key={id}
                 type="button"
-                className={`${styles.boutonNavigation} ${
+                className={`${styles.boutonNavigation} ${stylesRubriques[id]?.navigation || ""} ${
                   ongletActif === id ? styles.navigationActive : ""
                 }`}
                 aria-pressed={ongletActif === id}
@@ -331,7 +350,9 @@ function Admin() {
           <header className={styles.entetePage}>
             <div>
               <p className={styles.surtitre}>TABLEAU DE BORD</p>
-              <h1>{rubriqueActive?.label || "Vue générale"}</h1>
+              <h1 className={stylesRubriques[ongletActif]?.titre || ""}>
+                {rubriqueActive?.label || "Vue générale"}
+              </h1>
             
             </div>
            
@@ -355,7 +376,7 @@ function Admin() {
               )}
 
               {ongletActif === "organisations" && (
-                <section className={styles.panneau}>
+                <section className={`${styles.panneau} ${styles.panneauOrganisations}`}>
                   <div className={styles.entetePanneau}>
                     <div>
                       <h2>Organisations</h2>
@@ -369,11 +390,11 @@ function Admin() {
                   ) : (
                     <div className={styles.liste}>
                       {organisations.map((organisation) => (
-                        <article className={styles.ligneMembre} key={organisation.idOrganization}>
+                        <article className={`${styles.ligneMembre} ${styles.ligneOrganisation}`} key={organisation.idOrganization}>
                           <div className={styles.avatarMembre}>
                             <Building2 size={19} aria-hidden="true" />
                           </div>
-                          <div className={styles.detailsMembre}>
+                          <div className={`${styles.detailsMembre} ${styles.detailsOrganisation}`}>
                             <strong>{organisation.name}</strong>
                             <span>{organisation.email}</span>
                           </div>
@@ -394,7 +415,7 @@ function Admin() {
               )}
 
               {ongletActif === "developpeurs" && (
-                <section className={styles.panneau}>
+                <section className={`${styles.panneau} ${styles.panneauDeveloppeurs}`}>
                   <div className={styles.entetePanneau}>
                     <div>
                       <h2>Développeurs</h2>
@@ -408,11 +429,11 @@ function Admin() {
                   ) : (
                     <div className={styles.liste}>
                       {developpeurs.map((developpeur) => (
-                        <article className={styles.ligneMembre} key={developpeur.idDeveloper}>
+                        <article className={`${styles.ligneMembre} ${styles.ligneDeveloppeur}`} key={developpeur.idDeveloper}>
                           <div className={`${styles.avatarMembre} ${styles.avatarDeveloppeur}`}>
                             <Users size={19} aria-hidden="true" />
                           </div>
-                          <div className={styles.detailsMembre}>
+                          <div className={`${styles.detailsMembre} ${styles.detailsDeveloppeur}`}>
                             <strong>{developpeur.fullName}</strong>
                             <span>{developpeur.email}</span>
                           </div>
@@ -433,7 +454,7 @@ function Admin() {
               )}
 
               {ongletActif === "offres" && (
-                <section className={styles.panneau}>
+                <section className={`${styles.panneau} ${styles.panneauOffres}`}>
                   <div className={styles.entetePanneau}>
                     <div>
                       <h2>Offres publiées</h2>
@@ -497,7 +518,7 @@ function Admin() {
               )}
 
               {ongletActif === "evaluations" && (
-                <section className={styles.panneau}>
+                <section className={`${styles.panneau} ${styles.panneauEvaluations}`}>
                   <EvaluationsAdmin />
                 </section>
               )}

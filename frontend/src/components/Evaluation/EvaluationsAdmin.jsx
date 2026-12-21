@@ -102,11 +102,11 @@ function EvaluationsAdmin() {
 
     const styleBouton = {
         border: "none",
-        padding: "9px 16px",
+        padding: "10px 18px",
         borderRadius: "7px",
         cursor: "pointer",
         fontWeight: "500",
-        fontSize: "13px"
+        fontSize: "15px"
     };
 
     function afficherEvaluation(evaluation, type) {
@@ -119,6 +119,7 @@ function EvaluationsAdmin() {
                 key={id}
                 style={{
                     border: "1px solid " + (alertes.length > 0 ? "#e9c27a" : "#e8e7ed"),
+                    borderLeft: "4px solid var(--evaluation-accent)",
                     padding: "18px",
                     marginBottom: "14px",
                     borderRadius: "10px",
@@ -157,13 +158,13 @@ function EvaluationsAdmin() {
                 {type === "pending" && alertes.length > 0 && (
                     <div
                         style={{
-                            background: "#fff6e5",
-                            border: "1px solid #f0d9a8",
+                            background: "var(--evaluation-surface)",
+                            border: "1px solid var(--evaluation-accent)",
                             borderRadius: "8px",
                             padding: "10px 14px",
                             margin: "10px 0",
-                            color: "#8a5a00",
-                            fontSize: "13px"
+                            color: "var(--evaluation-ink)",
+                            fontSize: "15px"
                         }}
                     >
                         <strong>⚠ Alertes de modération</strong>
@@ -184,7 +185,7 @@ function EvaluationsAdmin() {
                             padding: "10px 14px",
                             margin: "10px 0",
                             color: "#984747",
-                            fontSize: "13px"
+                            fontSize: "15px"
                         }}
                     >
                         <strong>Motif du refus :</strong> {evaluation.motifRefus || "Non renseigné"}
@@ -210,7 +211,11 @@ function EvaluationsAdmin() {
                             <button
                                 disabled={occupe}
                                 onClick={() => approuver(evaluation)}
-                                style={{ ...styleBouton, background: "#5146a5", color: "white" }}
+                                style={{
+                                    ...styleBouton,
+                                    background: "var(--evaluation-accent)",
+                                    color: "var(--evaluation-ink)",
+                                }}
                             >
                                 Approuver
                             </button>
@@ -242,7 +247,7 @@ function EvaluationsAdmin() {
     function section(titre, liste, type, vide) {
         return (
             <section style={{ marginTop: "30px" }}>
-                <h3 style={{ color: "#5146a5", fontSize: "17px" }}>
+                <h3 style={{ color: "var(--evaluation-ink)", fontSize: "19px" }}>
                     {titre} ({liste.length})
                 </h3>
 
@@ -261,7 +266,7 @@ function EvaluationsAdmin() {
 
     return (
         <div className={styles.evaluations}>
-            <h2 style={{ color: "#29263d", marginBottom: "15px" }}>
+            <h2 style={{ color: "var(--evaluation-ink)", marginBottom: "15px" }}>
                 Gestion des évaluations
             </h2>
 
