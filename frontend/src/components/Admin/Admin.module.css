@@ -6,6 +6,8 @@
   min-height: 100vh;
   margin: 0;
   padding: 0;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .disposition {
@@ -56,19 +58,19 @@
 }
 
 .identiteSidebar strong {
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .identiteSidebar span {
   margin-top: 3px;
   color: #b8b4d7;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .titreNavigation {
   padding: 0 12px;
   color: #aaa5d0;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.4px;
 }
@@ -92,7 +94,7 @@
   background: transparent;
   color: #d3d0e7;
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -119,6 +121,78 @@
   background: #7a61df;
 }
 
+.navigationOrganisations:not(.navigationActive):hover {
+  background: rgba(147, 197, 253, 0.18);
+  color: #bfdbfe;
+}
+
+.navigationDeveloppeurs:not(.navigationActive):hover {
+  background: rgba(196, 181, 253, 0.18);
+  color: #ddd6fe;
+}
+
+.navigationOffres:not(.navigationActive):hover {
+  background: rgba(91, 33, 182, 0.3);
+  color: #fff;
+}
+
+.navigationEvaluations:not(.navigationActive):hover {
+  background: rgba(253, 186, 116, 0.18);
+  color: #ffedd5;
+}
+
+.navigationActive.navigationOrganisations {
+  background: #93c5fd;
+  color: #1e3a8a;
+  box-shadow: 0 8px 18px rgba(147, 197, 253, 0.24);
+}
+
+.navigationActive.navigationOrganisations:hover {
+  background: #7db7f7;
+}
+
+.navigationActive.navigationDeveloppeurs {
+  background: #c4b5fd;
+  color: #4c1d95;
+  box-shadow: 0 8px 18px rgba(196, 181, 253, 0.24);
+}
+
+.navigationActive.navigationDeveloppeurs:hover {
+  background: #b4a1f7;
+}
+
+.navigationActive.navigationOffres {
+  background: #5b21b6;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.28);
+}
+
+.navigationActive.navigationOffres:hover {
+  background: #4c1d95;
+}
+
+.navigationActive.navigationEvaluations {
+  background: #fdba74;
+  color: #7c2d12;
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.24);
+}
+
+.navigationActive.navigationEvaluations:hover {
+  background: #fca85e;
+}
+
+.navigationActive.navigationOrganisations::before {
+  background: #1e3a8a;
+}
+
+.navigationActive.navigationDeveloppeurs::before {
+  background: #4c1d95;
+}
+
+.navigationActive.navigationEvaluations::before {
+  background: #9a3412;
+}
+
 .navigationActive::before {
   position: absolute;
   top: 11px;
@@ -138,7 +212,7 @@
   padding: 15px 11px 3px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #c1bddb;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .indicateurEnLigne {
@@ -167,21 +241,37 @@
 .surtitre {
   margin-bottom: 7px;
   color: var(--violet);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
 
 .entetePage h1 {
   color: #25223f;
-  font-size: clamp(26px, 3vw, 34px);
+  font-size: clamp(32px, 3vw, 40px);
   line-height: 1.2;
+}
+
+.entetePage h1.titreOrganisations {
+  color: #93c5fd;
+}
+
+.entetePage h1.titreDeveloppeurs {
+  color: #c4b5fd;
+}
+
+.entetePage h1.titreOffres {
+  color: #5b21b6;
+}
+
+.entetePage h1.titreEvaluations {
+  color: #fdba74;
 }
 
 .descriptionPage {
   margin-top: 8px;
   color: var(--gris);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -195,12 +285,18 @@
   border-radius: 999px;
   background: #fff;
   color: #504b68;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .alerte {
   margin: 0 0 18px;
+}
+
+.adminPage :global(.erreur),
+.adminPage :global(.succes) {
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .chargement {
@@ -234,6 +330,14 @@
   box-shadow: 0 6px 20px rgba(40, 35, 83, 0.045);
 }
 
+.statistiqueOrganisations {
+  border-color: #93c5fd;
+}
+
+.statistiqueDeveloppeurs {
+  border-color: #c4b5fd;
+}
+
 .iconeStat {
   display: grid;
   width: 50px;
@@ -243,24 +347,32 @@
 }
 
 .iconeViolet {
-  background: #f0ecff;
-  color: #7054d8;
+  background: #93c5fd;
+  color: #1e3a8a;
 }
 
 .iconeBleu {
-  background: #e8f4ff;
-  color: #3180bd;
+  background: #c4b5fd;
+  color: #4c1d95;
 }
 
 .iconeOrange {
-  background: #fff3e7;
-  color: #d48731;
+  background: #5b21b6;
+  color: #fff;
+}
+
+.statistiqueOffres strong {
+  color: #4c1d95;
+}
+
+.statistiqueOffres p {
+  color: #4c1d95;
 }
 
 .statistique p {
   margin-top: 18px;
   color: #6f6b82;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -268,15 +380,33 @@
   display: block;
   margin-top: 3px;
   color: #25223f;
-  font-size: 36px;
+  font-size: 40px;
   line-height: 1.2;
 }
 
 .statistique small {
   display: block;
   margin-top: 7px;
-  color: #9894a8;
-  font-size: 11px;
+  color: #6f6b82;
+  font-size: 14px;
+}
+
+.statistiqueOrganisations p,
+.statistiqueOrganisations strong {
+  color: #1e3a8a;
+}
+
+.statistiqueOrganisations small {
+  color: #31527a;
+}
+
+.statistiqueDeveloppeurs p,
+.statistiqueDeveloppeurs strong {
+  color: #4c1d95;
+}
+
+.statistiqueDeveloppeurs small {
+  color: #5b4b83;
 }
 
 .graphiques {
@@ -295,6 +425,10 @@
   box-shadow: 0 6px 20px rgba(40, 35, 83, 0.045);
 }
 
+.panneauEvaluations {
+  border-top: 4px solid #fdba74;
+}
+
 .enteteGraphique,
 .entetePanneau {
   display: flex;
@@ -306,14 +440,14 @@
 .enteteGraphique h2,
 .entetePanneau h2 {
   color: #29263f;
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .enteteGraphique p,
 .entetePanneau p {
   margin-top: 5px;
-  color: #8c889c;
-  font-size: 12px;
+  color: #6f6b82;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -334,20 +468,20 @@
 
 .texteAnneau {
   fill: #29263f;
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 800;
 }
 
 .sousTexteAnneau {
-  fill: #908ca0;
-  font-size: 9px;
+  fill: #6f6b82;
+  font-size: 11px;
 }
 
 .legende {
   display: grid;
   gap: 17px;
   color: #676378;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .legende > div {
@@ -361,6 +495,16 @@
   color: #29263f;
 }
 
+.libelleOrganisation,
+.valeurOrganisation {
+  color: #1e3a8a;
+}
+
+.libelleDeveloppeur,
+.valeurDeveloppeur {
+  color: #4c1d95;
+}
+
 .pointLegende {
   width: 9px;
   height: 9px;
@@ -368,17 +512,17 @@
 }
 
 .pointViolet {
-  background: #7054d8;
+  background: #93c5fd;
 }
 
 .pointBleu {
-  background: #38a6a0;
+  background: #c4b5fd;
 }
 
 .noteGraphique {
   margin-top: 16px;
-  color: #8c889c;
-  font-size: 13px;
+  color: #6f6b82;
+  font-size: 15px;
 }
 
 .totalOffres,
@@ -391,9 +535,18 @@
   border-radius: 999px;
   background: #f0ecff;
   color: #6248c5;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
+}
+
+.totalOffres {
+  background: #5b21b6;
+  color: #fff;
+}
+
+.graphiqueOffres .enteteGraphique h2 {
+  color: #4c1d95;
 }
 
 .barres {
@@ -414,8 +567,8 @@
 
 .nomOrganisation {
   overflow: hidden;
-  color: #625e75;
-  font-size: 14px;
+  color: #1e3a8a;
+  font-size: 16px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -432,13 +585,13 @@
   height: 100%;
   min-width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #7d62e3, #a18cf0);
+  background: #93c5fd;
   transition: width 0.35s ease;
 }
 
 .valeurBarre {
   color: #39354e;
-  font-size: 14px;
+  font-size: 16px;
   text-align: right;
 }
 
@@ -448,7 +601,25 @@
 }
 
 .entetePanneau h2 {
-  font-size: 20px;
+  font-size: 22px;
+}
+
+.panneauOrganisations .entetePanneau h2 {
+  color: #1e3a8a;
+}
+
+.panneauDeveloppeurs .entetePanneau h2 {
+  color: #4c1d95;
+}
+
+.panneauOrganisations .compteur {
+  background: #93c5fd;
+  color: #1e3a8a;
+}
+
+.panneauDeveloppeurs .compteur {
+  background: #c4b5fd;
+  color: #4c1d95;
 }
 
 .liste {
@@ -464,6 +635,14 @@
   border-top: 1px solid #f0eef5;
 }
 
+.ligneOrganisation {
+  border-top-color: #93c5fd;
+}
+
+.ligneDeveloppeur {
+  border-top-color: #c4b5fd;
+}
+
 .avatarMembre {
   display: grid;
   width: 48px;
@@ -471,13 +650,13 @@
   flex: 0 0 48px;
   place-items: center;
   border-radius: 13px;
-  background: #f0ecff;
-  color: #7054d8;
+  background: #93c5fd;
+  color: #1e3a8a;
 }
 
 .avatarDeveloppeur {
-  background: #e8f4ff;
-  color: #3180bd;
+  background: #c4b5fd;
+  color: #4c1d95;
 }
 
 .detailsMembre {
@@ -490,15 +669,23 @@
 .detailsMembre strong {
   overflow: hidden;
   color: #302d46;
-  font-size: 15px;
+  font-size: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.detailsOrganisation strong {
+  color: #1e3a8a;
+}
+
+.detailsDeveloppeur strong {
+  color: #4c1d95;
+}
+
 .detailsMembre span {
   overflow: hidden;
-  color: #898599;
-  font-size: 12px;
+  color: #625e75;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -514,7 +701,7 @@
   background: #fff7f7;
   color: #ad4b55;
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -532,8 +719,8 @@
 .etatVide {
   padding: 30px 12px;
   border-top: 1px solid #f0eef5;
-  color: #898599;
-  font-size: 14px;
+  color: #625e75;
+  font-size: 16px;
   text-align: center;
 }
 
@@ -549,7 +736,8 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  border: 1px solid #eeecf4;
+  border: 1px solid #ddd6fe;
+  border-top: 4px solid #5b21b6;
   border-radius: 15px;
   background: #fff;
 }
@@ -558,34 +746,43 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #7054d8;
+  color: #4c1d95;
+}
+
+.panneauOffres .entetePanneau h2 {
+  color: #4c1d95;
+}
+
+.panneauOffres .compteur {
+  background: #5b21b6;
+  color: #fff;
 }
 
 .enteteOffre h3 {
   margin-top: 6px;
-  color: #2b2843;
-  font-size: 16px;
+  color: #4c1d95;
+  font-size: 18px;
 }
 
 .enteteOffre p {
   margin-top: 4px;
-  color: #858195;
-  font-size: 12px;
+  color: #625e75;
+  font-size: 14px;
 }
 
 .infosOffre,
 .detailsOffre {
   display: grid;
   gap: 7px;
-  color: #777387;
-  font-size: 12px;
+  color: #625e75;
+  font-size: 14px;
 }
 
 .descriptionOffre {
   display: -webkit-box;
   overflow: hidden;
   color: #6e6a7e;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -606,13 +803,13 @@
   border-radius: 999px;
   background: #e8f7ef;
   color: #218653;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .mentionUrgente {
   color: #d97706;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 @media (max-width: 1050px) {
@@ -757,7 +954,7 @@
     gap: 7px;
     padding-right: 10px;
     padding-left: 10px;
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .repartition {

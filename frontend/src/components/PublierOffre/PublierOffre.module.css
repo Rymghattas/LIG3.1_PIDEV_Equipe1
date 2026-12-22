@@ -1,3 +1,61 @@
+.page {
+  --violet: #2563eb;
+  --violet-fonce: #1d4ed8;
+  --violet-clair: #eff6ff;
+  --violet-muted: #1e40af;
+  --violet-surface: #dbeafe;
+  --violet-strong: #2563eb;
+  --bordure: #bfdbfe;
+  --action-background: #93c5fd;
+  --focus-border: #93c5fd;
+  --focus-ring: rgba(147, 197, 253, 0.4);
+  width: min(1250px, 94%);
+}
+
+.panneaux {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.panneau {
+  min-width: 0;
+}
+
+.listeOffres :global(.ligne) {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.listeOffres :global(.actions-ligne) {
+  flex-wrap: wrap;
+}
+
+.page :global(.carte) {
+  border: 1px solid #bfdbfe;
+  border-top: 4px solid #93c5fd;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.08);
+}
+
+.page :global(.formulaire input:focus),
+.page :global(.formulaire select:focus),
+.page :global(.formulaire textarea:focus) {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.4);
+}
+
+.page :global(.btn:not(.btn-danger):not(.btn-secondaire)) {
+  color: #1e3a8a;
+}
+
+@media (max-width: 900px) {
+  .panneaux {
+    grid-template-columns: 1fr;
+  }
+}
+
 .actions {
   display: flex;
   align-items: center;

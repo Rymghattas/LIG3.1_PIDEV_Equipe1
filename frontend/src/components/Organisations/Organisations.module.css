@@ -1,3 +1,13 @@
+.page {
+  --violet: #2563eb;
+  --violet-fonce: #1e40af;
+  --violet-clair: #eff6ff;
+  --violet-surface: #bfdbfe;
+  --bordure: #bfdbfe;
+  --focus-border: #60a5fa;
+  --focus-ring: rgba(147, 197, 253, 0.4);
+}
+
 .grille {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -10,16 +20,17 @@
   gap: 16px;
   min-width: 0;
   padding: 24px;
-  border: 1px solid var(--bordure);
+  border: 1px solid #bfdbfe;
+  border-top: 4px solid #93c5fd;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 5px 18px rgba(52, 37, 118, 0.05);
+  box-shadow: 0 5px 18px rgba(59, 130, 246, 0.08);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .carte:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(52, 37, 118, 0.1);
+  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.16);
 }
 
 .entete {
@@ -41,8 +52,8 @@
   flex: 0 0 56px;
   place-items: center;
   border-radius: 16px;
-  background: var(--violet-surface);
-  color: var(--violet);
+  background: #93c5fd;
+  color: #1e3a8a;
   font-size: 18px;
   font-weight: 800;
 }

@@ -79,8 +79,8 @@
 }
 
 .formCarte {
-  border-color: var(--violet-outline);
-  background: var(--violet-clair);
+  border-color: #fed7aa;
+  background: #fff7ed;
 }
 
 @media (max-width: 850px) {

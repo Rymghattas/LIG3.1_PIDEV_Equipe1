@@ -8,6 +8,7 @@ import hero from "../../assets/images/hero.svg";
 
 function Accueil() {
   const [offres, setOffres] = useState([]);
+  const [favoris, setFavoris] = useState(() => new Set());
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
   const [recherche, setRecherche] = useState("");
@@ -34,6 +35,21 @@ function Accueil() {
       (niveau === "" || offre.studyLevel === niveau)
     );
   });
+  const resultatsTries = [...resultats].sort(
+    (a, b) => Number(favoris.has(b.idOffer)) - Number(favoris.has(a.idOffer))
+  );
+
+  function basculerFavori(idOffer) {
+    setFavoris((favorisActuels) => {
+      const prochainsFavoris = new Set(favorisActuels);
+      if (prochainsFavoris.has(idOffer)) {
+        prochainsFavoris.delete(idOffer);
+      } else {
+        prochainsFavoris.add(idOffer);
+      }
+      return prochainsFavoris;
+    });
+  }
 
   return (
     <main className={styles.accueil}>
@@ -148,8 +164,13 @@ function Accueil() {
             {!chargement && !erreur && (
               resultats.length > 0 ? (
                 <div className={styles.grilleOffres}>
-                  {resultats.map((offre) => (
-                    <Offre key={offre.idOffer} offre={offre} />
+                  {resultatsTries.map((offre) => (
+                    <Offre
+                      key={offre.idOffer}
+                      offre={offre}
+                      estFavori={favoris.has(offre.idOffer)}
+                      onBasculerFavori={basculerFavori}
+                    />
                   ))}
                 </div>
               ) : (

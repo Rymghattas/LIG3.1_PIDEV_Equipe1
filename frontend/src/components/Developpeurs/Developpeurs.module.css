@@ -1,0 +1,16 @@
+.page {
+  --violet: #7c3aed;
+  --violet-fonce: #5b21b6;
+  --violet-clair: #f5f3ff;
+  --violet-muted: #5b21b6;
+  --violet-surface: #ede9fe;
+  --bordure: #ddd6fe;
+  --focus-border: #a78bfa;
+  --focus-ring: rgba(196, 181, 253, 0.4);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}

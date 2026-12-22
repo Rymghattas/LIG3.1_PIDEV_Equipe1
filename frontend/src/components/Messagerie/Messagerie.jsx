@@ -3,9 +3,17 @@ import { useLocation } from "react-router-dom";
 import { api } from "../../api";
 import "./Messagerie.css";
 
+function normaliserRecherche(valeur) {
+  return String(valeur || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 function Messagerie({ user }) {
   const [interlocuteurs, setInterlocuteurs] = useState([]);
   const [selectionne, setSelectionne] = useState(null);
+  const [recherche, setRecherche] = useState("");
   const [messages, setMessages] = useState([]);
   const [contenu, setContenu] = useState("");
   const [erreur, setErreur] = useState("");
@@ -15,6 +23,18 @@ function Messagerie({ user }) {
   const senderId = location.state?.senderId;
 
   const currentUserId = user?.idUser || user?.user?.idUser;
+  const rechercheNormalisee = normaliserRecherche(recherche.trim());
+  const interlocuteursFiltres = interlocuteurs.filter((personne) =>
+    normaliserRecherche(
+      `${personne.nom} ${personne.user.email} ${personne.type}`
+    ).includes(rechercheNormalisee)
+  );
+  const classeConversation =
+    selectionne?.type === "Développeur"
+      ? "messagerie-conversation-developpeur"
+      : selectionne?.type === "Organisation"
+        ? "messagerie-conversation-organisation"
+        : "";
 
   async function chargerInterlocuteurs(idSelectionne = null) {
     try {
@@ -35,6 +55,7 @@ function Messagerie({ user }) {
           profils.set(String(d.user.idUser), {
             user: d.user,
             nom: d.fullName || d.user.email,
+            type: "Développeur",
           });
         }
       });
@@ -44,6 +65,7 @@ function Messagerie({ user }) {
           profils.set(String(o.user.idUser), {
             user: o.user,
             nom: o.name || o.user.email,
+            type: "Organisation",
           });
         }
       });
@@ -61,6 +83,7 @@ function Messagerie({ user }) {
           liste.push({
             user: conversationUser,
             nom: profil?.nom || conversationUser.email,
+            type: profil?.type || "Utilisateur",
           });
 
           idsAjoutes.add(id);
@@ -187,30 +210,50 @@ function Messagerie({ user }) {
         <div className="messagerie-carte messagerie-liste">
           <h2>Mes conversations</h2>
 
+          <input
+            className="messagerie-recherche"
+            type="search"
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
+            placeholder="Rechercher un développeur ou une organisation..."
+            aria-label="Rechercher un développeur ou une organisation"
+          />
+
           {chargement && <p>Chargement...</p>}
 
-          {!chargement && interlocuteurs.length === 0 && (
-            <p>Aucun utilisateur disponible.</p>
+          {!chargement && interlocuteursFiltres.length === 0 && (
+            <p>
+              {interlocuteurs.length === 0
+                ? "Aucun utilisateur disponible."
+                : "Aucun développeur ou organisation ne correspond à votre recherche."}
+            </p>
           )}
 
-          {interlocuteurs.map((personne) => {
+          {interlocuteursFiltres.map((personne) => {
             const id = personne.user.idUser;
             const nombreNonLus = compteurs[String(id)] || 0;
+            const estSelectionnee =
+              String(selectionne?.user?.idUser) === String(id);
+            const classeType =
+              personne.type === "Développeur"
+                ? "messagerie-contact-developpeur"
+                : personne.type === "Organisation"
+                  ? "messagerie-contact-organisation"
+                  : "";
 
             return (
               <button
                 key={id}
-                className={
-                  String(selectionne?.user?.idUser) === String(id)
-                    ? "selectionne"
-                    : ""
-                }
+                className={`messagerie-contact ${classeType} ${estSelectionnee ? "selectionne" : ""}`}
                 onClick={() => {
                   setSelectionne(personne);
                   setErreur("");
                 }}
               >
-                {personne.nom}
+                <span className="messagerie-contact-infos">
+                  <span className="messagerie-contact-nom">{personne.nom}</span>
+                  <span className="messagerie-contact-type">{personne.type}</span>
+                </span>
 
                 {nombreNonLus > 0 && (
                   <span className="compteur-non-lus">
@@ -222,7 +265,7 @@ function Messagerie({ user }) {
           })}
         </div>
 
-        <div className="messagerie-carte messagerie-conversation">
+        <div className={`messagerie-carte messagerie-conversation ${classeConversation}`}>
           {selectionne ? (
             <>
               <h2>Conversation avec {selectionne.nom}</h2>
@@ -248,6 +291,12 @@ function Messagerie({ user }) {
                       {m.sentAt
                         ? new Date(m.sentAt).toLocaleString("fr-FR")
                         : ""}
+
+                      {String(m.sender?.idUser) === String(currentUserId) && (
+                        <span className="statut-message">
+                          {m.read ? " ✓✓ Lu" : " ✓ Envoyé"}
+                        </span>
+                      )}
                     </small>
                   </div>
                 ))}

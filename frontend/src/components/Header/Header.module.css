@@ -55,6 +55,36 @@
   color: white;
 }
 
+.nav a.blueThemeLink:hover {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.nav a.blueThemeLink.active {
+  background-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.nav a.messagingLink:hover {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+.nav a.messagingLink.active {
+  background-color: #2563eb;
+  color: white;
+}
+
+.nav a.developerLink:hover {
+  color: #4c1d95;
+  background-color: #ede9fe;
+}
+
+.nav a.developerLink.active {
+  background-color: #c4b5fd;
+  color: #4c1d95;
+}
+
 .bouton {
   display: inline-flex;
   align-items: center;

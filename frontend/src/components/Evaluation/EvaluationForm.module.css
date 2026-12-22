@@ -5,7 +5,7 @@
 
 .titre {
   margin: 0 0 8px;
-  color: #29263d;
+  color: #7c2d12;
   font-size: 23px;
 }
 
@@ -47,10 +47,10 @@
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 1px solid #e5e1f1;
+  border: 1px solid #fed7aa;
   border-radius: 12px;
-  background: #f8f7fb;
-  color: #b8b4c3;
+  background: #fff7ed;
+  color: #fdba74;
   cursor: pointer;
   font-size: 27px;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -58,19 +58,19 @@
 
 .etoile:hover {
   transform: translateY(-2px);
-  border-color: #efbd54;
-  color: #e6a51a;
+  border-color: #fb923c;
+  color: #c2410c;
 }
 
 .etoileActive {
-  border-color: #f0c45f;
-  background: #fff7e5;
-  color: #e6a51a;
+  border-color: #fdba74;
+  background: #fff7ed;
+  color: #f97316;
 }
 
 .etoile:focus-visible,
 .bouton:focus-visible {
-  outline: 3px solid var(--focus-ring-strong);
+  outline: 3px solid rgba(249, 115, 22, 0.45);
   outline-offset: 2px;
 }
 
@@ -106,10 +106,10 @@
 }
 
 .commentaire:focus {
-  border-color: var(--violet-moyen);
+  border-color: #f97316;
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 4px var(--focus-ring-soft);
+  box-shadow: 0 0 0 4px rgba(253, 186, 116, 0.4);
 }
 
 .compteur {
@@ -133,8 +133,8 @@
 }
 
 .message {
-  background: #edf8f1;
-  color: #287348;
+  background: #fff7ed;
+  color: #7c2d12;
 }
 
 .bouton {
@@ -144,9 +144,9 @@
   padding: 0 24px;
   border: 0;
   border-radius: 12px;
-  background: var(--action-background);
-  box-shadow: 0 7px 16px rgba(80, 43, 180, 0.2);
-  color: #fff;
+  background: #fdba74;
+  box-shadow: 0 7px 16px rgba(249, 115, 22, 0.2);
+  color: #7c2d12;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -155,7 +155,8 @@
 
 .bouton:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(80, 43, 180, 0.26);
+  background: #fb923c;
+  box-shadow: 0 10px 20px rgba(249, 115, 22, 0.26);
 }
 
 .bouton:disabled {

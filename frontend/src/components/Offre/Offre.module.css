@@ -25,7 +25,7 @@
   display: block;
   font-size: 19px;
   font-weight: 800;
-  color: #22204d;
+  color: var(--offre-titre-color, #22204d);
 }
 
 .organisation {
