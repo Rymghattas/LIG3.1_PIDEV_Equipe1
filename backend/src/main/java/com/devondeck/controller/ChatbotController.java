@@ -1,3 +1,4 @@
+
 package com.devondeck.controller;
 
 import java.security.Principal;
@@ -20,28 +21,45 @@ public class ChatbotController {
     private final ChatbotService chatbotService;
     private final UserRepository userRepository;
 
-    public ChatbotController(ChatbotService chatbotService, UserRepository userRepository) {
+    public ChatbotController(
+            ChatbotService chatbotService,
+            UserRepository userRepository) {
         this.chatbotService = chatbotService;
         this.userRepository = userRepository;
     }
 
     @PostMapping
-    public ChatbotResponseDTO discuter(@RequestBody ChatbotRequestDTO request, Principal principal) {
+    public ChatbotResponseDTO discuter(
+            @RequestBody ChatbotRequestDTO request,
+            Principal principal) {
 
-        if (principal == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentification requise.");
+        String message = request.message() == null
+                ? ""
+                : request.message().trim();
+
+        if (message.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Veuillez saisir une question.");
         }
-
-        User user = userRepository.findByEmail(principal.getName().trim().toLowerCase(Locale.ROOT))
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED, "Utilisateur introuvable."));
-
-        String message = request.message() == null ? "" : request.message();
 
         if (message.length() > 300) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "Le message est limité à 300 caractères.");
         }
+
+        // Visiteur : aucune authentification obligatoire
+        if (principal == null) {
+            return chatbotService.repondre(null, message);
+        }
+
+        // Utilisateur connecté : récupération du compte
+        User user = userRepository
+                .findByEmail(principal.getName().trim().toLowerCase(Locale.ROOT))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Utilisateur introuvable."));
 
         return chatbotService.repondre(user, message);
     }

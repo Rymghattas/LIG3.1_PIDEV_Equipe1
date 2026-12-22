@@ -36,46 +36,61 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .securityContext(context -> context.requireExplicitSave(false))
 
-                // Non connecté => 401 (au lieu de 403)
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(
-                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+                                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                        )
+                )
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Authentification
+                        .requestMatchers("/api/auth/**").permitAll()
+
+                        // Chatbot accessible aux visiteurs et aux utilisateurs connectés
+                        .requestMatchers(HttpMethod.POST, "/api/chatbot").permitAll()
+
+                        // Informations personnelles
                         .requestMatchers("/api/auth/me").authenticated()
 
-                        // Tout ce qui est admin
+                        // Administration
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE,
-                                "/api/developers/**",
-                                "/api/organizations/**").hasRole("ADMIN")
 
-                        // Protection des candidatures
+                        // Suppression réservée à l'administrateur
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/api/developers/**",
+                                "/api/organizations/**"
+                        ).hasRole("ADMIN")
+
+                        // Candidatures
                         .requestMatchers("/api/applications/*/cover-letter").authenticated()
                         .requestMatchers("/api/applications/**").authenticated()
 
-                        // Protection du matching et des messages
+                        // Matching
                         .requestMatchers("/api/matching/**").authenticated()
+
+                        // Messagerie
                         .requestMatchers("/api/messages/**").authenticated()
 
-                        // Protection des évaluations
+                        // Évaluations
                         .requestMatchers("/api/evaluations/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/evaluations/**").authenticated()
 
-                        // Chatbot accessible à tous, même aux visiteurs
+                        // Autres routes publiques
                         .anyRequest().permitAll()
                 );
 
         return http.build();
     }
 
-    // Hash des mots de passe (BCrypt)
+    // Encodage des mots de passe
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // Chargement des utilisateurs
     @Bean
     public UserDetailsService userDetailsService(UserRepository userRepository) {
 
@@ -84,11 +99,14 @@ public class SecurityConfig {
                         .password(user.getPassword())
                         .authorities("ROLE_" + user.getRole().name())
                         .disabled(Boolean.FALSE.equals(user.getStatus()))
-                        .build())
+                        .build()
+                )
                 .orElseThrow(() ->
-                        new UsernameNotFoundException("Utilisateur introuvable"));
+                        new UsernameNotFoundException("Utilisateur introuvable")
+                );
     }
 
+    // Gestion de l'authentification
     @Bean
     public AuthenticationManager authenticationManager(
             UserDetailsService userDetailsService,
@@ -102,17 +120,29 @@ public class SecurityConfig {
         return new ProviderManager(provider);
     }
 
-    // Autorise le front React (Vite : 5173, Create React App : 3000)
+    // Configuration CORS
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOriginPatterns(
-                List.of("http://localhost:*", "http://127.0.0.1:*"));
+                List.of(
+                        "http://localhost:*",
+                        "http://127.0.0.1:*"
+                )
+        );
 
         config.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+                List.of(
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE",
+                        "OPTIONS"
+                )
+        );
 
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

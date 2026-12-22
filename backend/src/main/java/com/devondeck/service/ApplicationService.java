@@ -49,6 +49,9 @@ public class ApplicationService {
         this.coverLetterStorageService = coverLetterStorageService;
         this.developerSkillRepository = developerSkillRepository;
     }
+    // REMPLACER la méthode ajouterApplication(...) existante dans
+    // backend/src/main/java/com/devondeck/service/ApplicationService.java
+    // par la version ci-dessous. Garder les autres méthodes/imports/constructeur existants.
 
     @Transactional
     public Application ajouterApplication(Application application, MultipartFile coverLetterPdf) {
@@ -74,27 +77,35 @@ public class ApplicationService {
         application.setDeveloper(developer);
         application.setOffer(offer);
         application.setCoverLetter(null);
-        Application savedApplication = applicationRepository.save(application);
-        String fileName = coverLetterStorageService.stocker(coverLetterPdf);
-        savedApplication.setCoverLetterFile(fileName);
 
-        Application saved;
+        // Lettre facultative : ne pas appeler stocker() si aucun fichier n'a été envoyé.
+        String fileName = null;
+        if (coverLetterPdf != null && !coverLetterPdf.isEmpty()) {
+            fileName = coverLetterStorageService.stocker(coverLetterPdf);
+        }
+        application.setCoverLetterFile(fileName);
+
         try {
-            saved = applicationRepository.save(savedApplication);
+            Application saved = applicationRepository.save(application);
+
+            // Notification à l'organisation qui a publié l'offre.
+            notificationService.creer(
+                    offer.getOrganization().getUser().getIdUser(),
+                    "NOUVELLE_CANDIDATURE",
+                    "Un nouveau candidat a postulé à votre offre : " + offer.getTitle()
+            );
+
+            return saved;
         } catch (DataAccessException e) {
-            coverLetterStorageService.supprimer(fileName);
+            if (fileName != null) {
+                coverLetterStorageService.supprimer(fileName);
+            }
             throw e;
         }
-
-        // Notification à l'ORGANISATION qui a publié l'offre
-        notificationService.creer(
-                offer.getOrganization().getUser().getIdUser(),
-                "NOUVELLE_CANDIDATURE",
-                "Un nouveau candidat a postulé à votre offre : " + offer.getTitle()
-        );
-
-        return saved;
     }
+
+
+
 
     public List<Application> afficherApplications() {
         return applicationRepository.findAll();
