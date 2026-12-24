@@ -17,4 +17,7 @@ public interface ApplicationRepository
 
     boolean existsByDeveloper_IdDeveloperAndOffer_IdOffer(
             Long idDeveloper, Long idOffer);
+
+    boolean existsByDeveloper_IdDeveloperAndOffer_Organization_IdOrganizationAndStatusIgnoreCase(
+            Long idDeveloper, Long idOrganization, String status);
 }
