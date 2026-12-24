@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { api, API_URL } from "../../api";
 import Champ from "../Champ/Champ";
 import styles from "./ModifierDeveloper.module.css";
+import PhotoProfil from "../PhotoProfil/PhotoProfil";
 
 function ModifierDeveloper({ user, setUser }) {
   const [form, setForm] = useState({
@@ -308,6 +309,7 @@ function ModifierDeveloper({ user, setUser }) {
       <form className={`formulaire ${styles.formulaire}`} onSubmit={enregistrer} noValidate>
         <section className={`carte ${styles.section}`}>
           <h1 className="titre-page">Modifier mon profil</h1>
+          <PhotoProfil type="developers" id={user.idDeveloper} />
           <h2>Informations personnelles</h2>
           <Champ
             label="Nom complet"

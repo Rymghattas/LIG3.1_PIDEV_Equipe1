@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { api } from "../../api";
 import styles from "./Organisations.module.css";
 
+import Avatar from "../PhotoProfil/Avatar";
+
+
 function normaliserRecherche(texte) {
   return String(texte ?? "")
     .normalize("NFD")
@@ -57,6 +60,7 @@ function Organisations() {
       <h1 className="titre-page">
         Découvrez les <span>organisations</span>
       </h1>
+      
       <p className="sous-titre-page">
         Explorez les organisations inscrites sur DevOnDeck.
       </p>
@@ -100,7 +104,7 @@ function Organisations() {
               <article className={styles.carte} key={organisation.idOrganization}>
                 <div className={styles.entete}>
                   <div className={styles.avatar} aria-hidden="true">
-                    {initiales}
+                    {<Avatar type="organizations" id={organisation.idOrganization}>{initiales}</Avatar>}
                   </div>
                   <div>
                     <h2>{nom}</h2>

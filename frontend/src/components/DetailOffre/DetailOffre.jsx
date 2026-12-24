@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../../api";
+import { api,  API_URL } from "../../api";
 import { statuts } from "../Data/Listes";
 import styles from "./DetailOffre.module.css";
 import MatchingBadge from "../Matching/MatchingBadge";
@@ -137,6 +137,12 @@ function DetailOffre({ user }) {
       <div className={styles.contenu}>
         <article className="carte">
           <span className={styles.organisation}>
+            <img
+              src={`${API_URL}/images/organizations/${offre.organization.idOrganization}`}
+              alt=""
+              width={50}
+              onError={(e) => (e.currentTarget.style.display = "none")}
+            />
             <Link to={"/organisations/" + offre.organization.idOrganization}>{offre.organization.name}</Link>
           </span>
           <h1>

@@ -56,6 +56,9 @@
   color: #1e3a8a;
   font-size: 18px;
   font-weight: 800;
+  overflow: hidden;
+  grid-template: 100% / 100%;
+  border-radius: 50%;
 }
 
 .secteur {

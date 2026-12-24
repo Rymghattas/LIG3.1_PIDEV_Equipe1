@@ -17,6 +17,9 @@
   background: var(--profile-accent-background);
   font-size: 38px;
   flex-shrink: 0;
+  overflow: hidden;
+  grid-template: 100% / 100%;
+  border-radius: 50%;
 }
 
 .secteur {

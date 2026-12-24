@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { api } from "../../api";
 import Champ from "../Champ/Champ";
 import { secteurs, tailles } from "../Data/Listes";
+import PhotoProfil from "../PhotoProfil/PhotoProfil"; 
+
 
 function ModifierOrganisation({ user, setUser }) {
   // Le formulaire commence avec les informations actuelles de l'organisation
@@ -52,6 +54,7 @@ function ModifierOrganisation({ user, setUser }) {
 
       <div className="carte">
         <h1 className="titre-page">Modifier mon profil</h1>
+        <PhotoProfil type="organizations" id={user.idOrganization} />
 
         <form className="formulaire" onSubmit={enregistrer} noValidate>
           <Champ label="Nom de l'organisation" name="name" valeur={form.name} onChange={changer} erreur={erreurs.name} />

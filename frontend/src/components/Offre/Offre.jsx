@@ -5,6 +5,7 @@ import briefcase from "../../assets/icons/briefcase.svg";
 import pin from "../../assets/icons/pin.svg";
 import MatchingBadge from "../Matching/MatchingBadge";
 import MatchingDetails from "../Matching/MatchingDetails";
+import Avatar from "../PhotoProfil/Avatar";
 
 function Offre({
   offre,
@@ -38,7 +39,14 @@ function Offre({
           <Link to={"/offres/" + offre.idOffer} className={styles.titre}>
             {offre.title}
           </Link>
-          <span className={styles.organisation}>{offre.organization?.name}</span>
+          <span className={styles.organisation}>
+            {offre.organization && (
+              <span style={{ display: "inline-block", width: 32, height: 32, marginRight: 8, verticalAlign: "middle", borderRadius: 8 }}>
+                <Avatar type="organizations" id={offre.organization.idOrganization}>🏢</Avatar>
+              </span>
+            )}
+            {offre.organization?.name}
+          </span>
         </div>
 
         <button

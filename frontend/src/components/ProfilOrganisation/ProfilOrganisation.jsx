@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../../api";
 import styles from "./ProfilOrganisation.module.css";
+import Avatar from "../PhotoProfil/Avatar";
+
 
 function ProfilOrganisation({ user }) {
   const { id } = useParams();
@@ -24,7 +26,10 @@ function ProfilOrganisation({ user }) {
   return (
     <div className="page page-etroite">
       <div className={"carte " + styles.entete}>
-        <div className={styles.avatar}>🏢</div>
+        <div className={styles.avatar}><div className={styles.avatar}>
+            <Avatar key={organisation.idOrganization} type="organizations" id={organisation.idOrganization}>🏢</Avatar>
+          </div>
+          </div>
         <div>
           <h1>{organisation.name}</h1>
           <p className={styles.secteur}>{organisation.sector}</p>

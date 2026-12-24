@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, API_URL } from "../../api";
 import styles from "./ProfilDeveloppeur.module.css";
+import Avatar from "../PhotoProfil/Avatar";
+
 
 import EvaluationForm from "../Evaluation/EvaluationForm";
 import EvaluationList from "../Evaluation/EvaluationList";
@@ -60,7 +62,13 @@ function ProfilDeveloppeur({ user }) {
       </Link>
 
       <div className={"carte " + styles.entete}>
-        <div className={styles.avatar}>{initiales}</div>
+        <div className={styles.avatar}>
+          <Avatar key={dev.idDeveloper} type="developers" id={dev.idDeveloper}>
+            {<div className={styles.avatar}>
+            <Avatar key={dev.idDeveloper} type="developers" id={dev.idDeveloper}>{initiales}</Avatar>
+            </div>}
+          </Avatar>
+          </div>
 
         <div>
           <h1>{dev.fullName}</h1>

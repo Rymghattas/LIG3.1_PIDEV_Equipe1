@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import styles from "./Developpeur.module.css";
+import Avatar from "../PhotoProfil/Avatar";
+
+
 
 function Developpeur({ developpeur }) {
   // Initiales pour l'avatar (ex : "Amira Ben Salem" -> "AB")
@@ -12,8 +15,10 @@ function Developpeur({ developpeur }) {
 
   return (
     <article className={styles.card}>
-      <div className={styles.avatar}>{initiales}</div>
-
+      <div className={styles.avatar}>
+        <Avatar type="developers" id={developpeur.idDeveloper}>{initiales}</Avatar>
+      </div>
+      
       <h2>{developpeur.fullName}</h2>
       <p className={styles.niveau}>{developpeur.niveauEtudes || "Niveau non renseigné"}</p>
       <p className={styles.bio}>{developpeur.bio || "Aucune présentation."}</p>
