@@ -56,22 +56,22 @@
 }
 
 .nav a.blueThemeLink:hover {
-  color: #1d4ed8;
-  background-color: #eff6ff;
+  color: #5b21b6;
+  background-color: #f5f3ff;
 }
 
 .nav a.blueThemeLink.active {
-  background-color: #93c5fd;
-  color: #1e3a8a;
+  background-color: #c4b5fd;
+  color: #4c1d95;
 }
 
 .nav a.messagingLink:hover {
-  color: #2563eb;
-  background-color: #eff6ff;
+  color: #6d28d9;
+  background-color: #f5f3ff;
 }
 
 .nav a.messagingLink.active {
-  background-color: #2563eb;
+  background-color: #6d28d9;
   color: white;
 }
 
@@ -172,7 +172,7 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 9px;
-  background: #e53935;
+  background: #6d28d9;
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;

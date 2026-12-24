@@ -28,16 +28,6 @@ function Candidature({ candidature, onChangerStatut }) {
     <div className={styles.candidature}>
       <div className={styles.haut}>
         <div>
-          {acceptee && developpeur.idDeveloper && (
-              <img
-                src={`${API_URL}/images/developers/${developpeur.idDeveloper}`}
-                alt={nom}
-                width={60}
-                height={60}
-                style={{ borderRadius: "50%", objectFit: "cover", display: "block" }}
-                onError={(e) => (e.currentTarget.style.display = "none")}
-              />
-            )}
           {acceptee && developpeur.idDeveloper ? (
             <Link to={"/developpeurs/" + developpeur.idDeveloper} className="lien">
               {nom}
@@ -53,7 +43,7 @@ function Candidature({ candidature, onChangerStatut }) {
           </small>
 
           {!acceptee && (
-            <small style={{ color: "#8a5a00" }}>
+            <small style={{ color: "#5b21b6" }}>
               🔒 Le nom sera visible après l'acceptation de la candidature.
             </small>
           )}

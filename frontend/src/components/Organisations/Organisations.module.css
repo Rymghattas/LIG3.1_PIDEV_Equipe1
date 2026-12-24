@@ -1,11 +1,11 @@
 .page {
-  --violet: #2563eb;
-  --violet-fonce: #1e40af;
-  --violet-clair: #eff6ff;
-  --violet-surface: #bfdbfe;
-  --bordure: #bfdbfe;
-  --focus-border: #60a5fa;
-  --focus-ring: rgba(147, 197, 253, 0.4);
+  --violet: #6d28d9;
+  --violet-fonce: #5b21b6;
+  --violet-clair: #f5f3ff;
+  --violet-surface: #ddd6fe;
+  --bordure: #ddd6fe;
+  --focus-border: #8b5cf6;
+  --focus-ring: rgba(167, 139, 250, 0.4);
 }
 
 .grille {
@@ -20,17 +20,17 @@
   gap: 16px;
   min-width: 0;
   padding: 24px;
-  border: 1px solid #bfdbfe;
-  border-top: 4px solid #93c5fd;
+  border: 1px solid #ddd6fe;
+  border-top: 4px solid #c4b5fd;
   border-radius: 18px;
   background: #fff;
-  box-shadow: 0 5px 18px rgba(59, 130, 246, 0.08);
+  box-shadow: 0 5px 18px rgba(109, 40, 217, 0.08);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .carte:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(59, 130, 246, 0.16);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.16);
 }
 
 .entete {
@@ -52,13 +52,10 @@
   flex: 0 0 56px;
   place-items: center;
   border-radius: 16px;
-  background: #93c5fd;
-  color: #1e3a8a;
+  background: #c4b5fd;
+  color: #4c1d95;
   font-size: 18px;
   font-weight: 800;
-  overflow: hidden;
-  grid-template: 100% / 100%;
-  border-radius: 50%;
 }
 
 .secteur {

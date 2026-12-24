@@ -5,7 +5,7 @@
 
 .titre {
   margin: 0 0 8px;
-  color: #7c2d12;
+  color: #4c1d95;
   font-size: 23px;
 }
 
@@ -47,10 +47,10 @@
   width: 48px;
   height: 48px;
   place-items: center;
-  border: 1px solid #fed7aa;
+  border: 1px solid #ddd6fe;
   border-radius: 12px;
-  background: #fff7ed;
-  color: #fdba74;
+  background: #f5f3ff;
+  color: #c4b5fd;
   cursor: pointer;
   font-size: 27px;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -58,19 +58,19 @@
 
 .etoile:hover {
   transform: translateY(-2px);
-  border-color: #fb923c;
-  color: #c2410c;
+  border-color: #8b5cf6;
+  color: #5b21b6;
 }
 
 .etoileActive {
-  border-color: #fdba74;
-  background: #fff7ed;
-  color: #f97316;
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+  color: #6d28d9;
 }
 
 .etoile:focus-visible,
 .bouton:focus-visible {
-  outline: 3px solid rgba(249, 115, 22, 0.45);
+  outline: 3px solid rgba(167, 139, 250, 0.45);
   outline-offset: 2px;
 }
 
@@ -106,10 +106,10 @@
 }
 
 .commentaire:focus {
-  border-color: #f97316;
+  border-color: #6d28d9;
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(253, 186, 116, 0.4);
+  box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.4);
 }
 
 .compteur {
@@ -129,12 +129,12 @@
 
 .erreur {
   background: #fff1f1;
-  color: #a3333b;
+  color: #5b21b6;
 }
 
 .message {
-  background: #fff7ed;
-  color: #7c2d12;
+  background: #f5f3ff;
+  color: #4c1d95;
 }
 
 .bouton {
@@ -144,9 +144,9 @@
   padding: 0 24px;
   border: 0;
   border-radius: 12px;
-  background: #fdba74;
+  background: #c4b5fd;
   box-shadow: 0 7px 16px rgba(249, 115, 22, 0.2);
-  color: #7c2d12;
+  color: #4c1d95;
   cursor: pointer;
   font: inherit;
   font-weight: 700;
@@ -155,7 +155,7 @@
 
 .bouton:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: #fb923c;
+  background: #8b5cf6;
   box-shadow: 0 10px 20px rgba(249, 115, 22, 0.26);
 }
 

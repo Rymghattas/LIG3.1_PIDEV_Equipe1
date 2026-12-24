@@ -90,15 +90,15 @@
 }
 
 .btn-danger {
-  background: #fff0f1;
+  background: #f5f3ff;
   color: var(--rouge);
-  border: 1px solid #f6d3d6;
+  border: 1px solid #ddd6fe;
 }
 
 .btn-vert {
-  background: #eaf8f0;
+  background: #f5f3ff;
   color: var(--vert);
-  border: 1px solid #c9ead8;
+  border: 1px solid #ddd6fe;
 }
 
 .tags {
@@ -135,7 +135,7 @@
 }
 
 .carte-urgente {
-  border-color: #f2b8bf;
+  border-color: #c4b5fd;
   box-shadow: 0 8px 25px rgba(224, 54, 75, 0.12);
 }
 
@@ -246,9 +246,9 @@
   font-weight: 700;
 }
 
-.EN_ATTENTE { color: #a56d10; background: #fff6df; }
-.ACCEPTEE   { color: #258251; background: #eaf8f0; }
-.REFUSEE    { color: #bd4c58; background: #fff0f1; }
+.EN_ATTENTE { color: #5b21b6; background: #f5f3ff; }
+.ACCEPTEE   { color: #6d28d9; background: #f5f3ff; }
+.REFUSEE    { color: #6d28d9; background: #f5f3ff; }
 
 .stats {
   display: grid;
