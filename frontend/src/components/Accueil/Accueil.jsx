@@ -4,7 +4,6 @@ import { api } from "../../api";
 import Offre from "../Offre/Offre";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
 import styles from "./Accueil.module.css";
-import hero from "../../assets/images/hero.svg";
 
 function Accueil() {
   const [offres, setOffres] = useState([]);
@@ -35,9 +34,18 @@ function Accueil() {
       (niveau === "" || offre.studyLevel === niveau)
     );
   });
+  const filtresActifs = recherche !== "" || ville !== "" || contrat !== "" || mode !== "" || niveau !== "";
   const resultatsTries = [...resultats].sort(
     (a, b) => Number(favoris.has(b.idOffer)) - Number(favoris.has(a.idOffer))
   );
+
+  function reinitialiserFiltres() {
+    setRecherche("");
+    setVille("");
+    setContrat("");
+    setMode("");
+    setNiveau("");
+  }
 
   function basculerFavori(idOffer) {
     setFavoris((favorisActuels) => {
@@ -56,11 +64,13 @@ function Accueil() {
       <section className={styles.hero}>
         <div className={styles.contenu}>
           <span className={styles.sousTitre}>Votre prochaine opportunité vous attend !</span>
+          <br />
 
           <h1>
-            Connect. Build. <br />
-            <span>Launch.</span>
+            Where Talent Meets <br />
+            <span>Opportunity</span>
           </h1>
+          <br />
 
           <p>
             Trouvez les bonnes opportunités. Valorisez vos compétences.
@@ -73,33 +83,14 @@ function Accueil() {
           </div>
         </div>
 
-        <img src={hero} alt="Illustration DevOnDeck" className={styles.image} />
-      </section>
-
-      <section className={styles.avantages}>
-        <div className={styles.avantage}>
-          <span></span>
-          <h3>Des offres variées</h3>
-          <p>Trouvez le poste qui correspond à vos compétences.</p>
-        </div>
-
-        <div className={styles.avantage}>
-          <span></span>
-          <h3>Des profils qualifiés</h3>
-          <p>Les organisations découvrent les meilleurs développeurs.</p>
-        </div>
-
-        <div className={styles.avantage}>
-          <span></span>
-          <h3>Postulez en un clic</h3>
-          <p>Suivez l’état de vos candidatures en temps réel.</p>
-        </div>
       </section>
 
       <section className={styles.offres}>
         <div className={styles.enteteOffres}>
+          <br /> 
+          <br />
           <h2>Découvrez nos dernières opportunités</h2>
-          <p>Explorez les offres qui correspondent à vos compétences et trouvez votre prochaine aventure professionnelle.</p>
+          
         </div>
 
         <div className={styles.resultatsLayout}>
@@ -149,6 +140,14 @@ function Accueil() {
                 </select>
               </div>
             </div>
+            <button
+              type="button"
+              className={styles.resetFiltres}
+              onClick={reinitialiserFiltres}
+              disabled={!filtresActifs}
+            >
+              Réinitialiser les filtres
+            </button>
           </aside>
 
           <div className={styles.zoneResultats}>

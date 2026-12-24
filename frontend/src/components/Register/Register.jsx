@@ -9,7 +9,7 @@ function Register({ setUser }) {
   const [type, setType] = useState("DEVELOPPEUR");
 
   return (
-    <div className="page page-etroite">
+    <div className={`page page-etroite ${styles.registerPage}`}>
       <div className="carte">
         <h1 className="titre-page">Créez votre compte</h1>
         <p className="sous-titre-page">Choisissez votre espace pour commencer.</p>

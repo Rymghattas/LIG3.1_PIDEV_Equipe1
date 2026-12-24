@@ -1,3 +1,7 @@
+.registerPage {
+  width: min(900px, 92%);
+}
+
 .choix {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -18,4 +22,10 @@
   border-color: var(--violet);
   background: var(--violet-clair);
   color: var(--violet);
+}
+
+.choix button:nth-child(2).selectionne {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1e3a8a;
 }
