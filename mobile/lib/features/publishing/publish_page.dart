@@ -1,0 +1,31 @@
+import 'package:flutter/material.dart';
+import '../../core/app_core.dart';
+
+const _cities=['Tunis','Ariana','Ben Arous','Manouba','Nabeul','Zaghouan','Bizerte','Béja','Jendouba','Le Kef','Siliana','Sousse','Monastir','Mahdia','Sfax','Kairouan','Kasserine','Sidi Bouzid','Gabès','Médenine','Tataouine','Gafsa','Tozeur','Kébili'];
+const _contracts=['Full-Time','Part-Time','Stage','Freelance'];
+const _modes=['Présentiel','Télétravail','Hybride'];
+const _levels=['Tous niveaux','Licence','Master','Doctorat'];
+class PublishPage extends StatefulWidget { final Map<String,dynamic>? user; const PublishPage({super.key,this.user}); @override State<PublishPage> createState()=>_PublishPageState(); }
+class _PublishPageState extends State<PublishPage> {
+  final title=TextEditingController(),description=TextEditingController(),skills=TextEditingController(); String? city,contract,mode,level; bool urgent=false,busy=false,loading=true; String message='',error=''; List offers=[];
+  @override void initState(){super.initState();_load();}
+  @override void dispose(){title.dispose();description.dispose();skills.dispose();super.dispose();}
+  Future<void> _load() async {final id=widget.user?['idOrganization']; if(id==null){setState(() { loading=false; error='Compte organisation introuvable.'; });return;} try{final r=await api.get('/offers/organization/$id');offers=r is List?r:[];}catch(e){error=e.toString();}if(mounted)setState(()=>loading=false);}
+  Future<void> _publish() async {
+    final orgId=widget.user?['idOrganization'];
+    if(orgId==null){setState(()=>error='Identifiant de l’organisation absent. Reconnectez-vous.');return;}
+    if(title.text.trim().length<3||city==null||contract==null||mode==null||level==null||description.text.trim().length<20){setState(()=>error='Complétez les champs obligatoires. La description doit contenir au moins 20 caractères.');return;}
+    setState(() { busy=true; error=''; message=''; });
+    try{
+      final offer=await api.post('/offers',{'title':title.text.trim(),'description':description.text.trim(),'city':city,'workMode':mode,'contractType':contract,'studyLevel':level,'status':'PUBLIEE','urgent':urgent,'organization':{'idOrganization':orgId}});
+      final offerId=offer['idOffer'];
+      final names=skills.text.split(',').map((e)=>e.trim()).where((e)=>e.isNotEmpty).toSet();
+      if(names.isNotEmpty && offerId!=null){final all=await api.get('/skills');final list=all is List?all:[];for(final name in names){dynamic skill;for(final s in list){if((s['name']??'').toString().toLowerCase()==name.toLowerCase()){skill=s;break;}}skill??=await api.post('/skills',{'name':name,'category':'Compétence'});await api.post('/offer-skills',{'offer':{'idOffer':offerId},'skill':{'idSkill':skill['idSkill']},'isRequired':true});}}
+      title.clear();description.clear();skills.clear();setState(()=>message='Votre offre a été publiée.');await _load();
+    }catch(e){setState(()=>error=e.toString());}finally{if(mounted)setState(()=>busy=false);}
+  }
+  Future<void> _delete(Map o) async {try{await api.delete('/offers/${o['idOffer']}');setState(()=>offers.removeWhere((x)=>x['idOffer']==o['idOffer']));}catch(e){setState(()=>error=e.toString());}}
+  Future<void> _urgent(Map o) async {try{final r=await api.put('/offers/${o['idOffer']}/urgent',{'urgent':o['urgent']!=true});setState(()=>o['urgent']=r['urgent']);}catch(e){setState(()=>error=e.toString());}}
+  Widget _drop(String label,String? value,List<String> values,ValueChanged<String?> onChanged)=>Padding(padding:const EdgeInsets.only(bottom:12),child:DropdownButtonFormField<String>(value:value,decoration:InputDecoration(labelText:label),isExpanded:true,items:values.map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:onChanged));
+  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(18),children:[const PageIntro('Publier une offre','Renseignez les informations de votre offre.'),SurfaceCard(child:Column(children:[TextField(controller:title,decoration:const InputDecoration(labelText:'Titre du poste',hintText:'Ex : Développeur React')),const SizedBox(height:12),_drop('Ville',city,_cities,(v)=>setState(()=>city=v)),_drop('Mode de travail',mode,_modes,(v)=>setState(()=>mode=v)),_drop('Type de contrat',contract,_contracts,(v)=>setState(()=>contract=v)),_drop('Niveau d’étude',level,_levels,(v)=>setState(()=>level=v)),TextField(controller:skills,decoration:const InputDecoration(labelText:'Compétences (séparées par des virgules)',hintText:'React, Node.js, SQL')),const SizedBox(height:12),TextField(controller:description,maxLines:5,decoration:const InputDecoration(labelText:'Description')),CheckboxListTile(contentPadding:EdgeInsets.zero,value:urgent,onChanged:(v)=>setState(()=>urgent=v??false),title:const Text('Signaler cette offre comme urgente')),if(error.isNotEmpty)Text(error,style:const TextStyle(color:Colors.red)),if(message.isNotEmpty)Text(message,style:const TextStyle(color:green)),PrimaryButton('Publier l’offre',busy:busy,onTap:_publish)])),const SizedBox(height:20),PageIntro('Mes offres publiées (${offers.length})','Appuyez sur une offre pour consulter ses détails.'),if(loading)const Center(child:CircularProgressIndicator(color:violet)) else if(offers.isEmpty)const Text('Vous n’avez publié aucune offre.',style:TextStyle(color:muted)) else ...offers.map((raw){final o=Map<String,dynamic>.from(raw);return Padding(padding:const EdgeInsets.only(bottom:10),child:SurfaceCard(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[InkWell(onTap:()=>showDialog(context:context,builder:(_)=>AlertDialog(title:Text(o['title']??'Offre'),content:Text('${o['description']??''}\n\n${o['city']??''} · ${o['contractType']??''} · ${o['workMode']??''}'),actions:[TextButton(onPressed:()=>Navigator.pop(context),child:const Text('Fermer'))])),child:Text(o['title']?.toString()??'Offre',style:const TextStyle(fontWeight:FontWeight.w800,fontSize:16))),Text('${o['city']??'—'} · ${o['contractType']??'—'} · ${o['workMode']??'—'}',style:const TextStyle(color:muted)),Row(children:[TextButton.icon(onPressed:()=>_urgent(o),icon:const Icon(Icons.priority_high),label:Text(o['urgent']==true?'Retirer urgent':'Marquer urgent')),const Spacer(),IconButton(onPressed:()=>_delete(o),icon:const Icon(Icons.delete_outline,color:Colors.red))])])));})]);
+}
