@@ -113,19 +113,16 @@ function EvaluationsAdmin() {
         const id = evaluation.idEvaluation;
         const occupe = enCours === id;
         const alertes = evaluation.alertes || [];
+        const styleStatut =
+            type === "published" ? styles.acceptee :
+            type === "rejected" ? styles.refusee :
+            styles.attente;
+        const styleAlerte = type === "pending" && alertes.length > 0 ? ` ${styles.alerte}` : "";
 
         return (
             <div
                 key={id}
-                style={{
-                    border: "1px solid " + (alertes.length > 0 ? "#fb923c" : "#fed7aa"),
-                    borderLeft: "4px solid var(--evaluation-accent)",
-                    padding: "18px",
-                    marginBottom: "14px",
-                    borderRadius: "10px",
-                    background: "var(--evaluation-surface)",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.025)"
-                }}
+                className={`${styles.carteEvaluation} ${styleStatut}${styleAlerte}`}
             >
                 <p>
                     <strong>Développeur :</strong>{" "}
@@ -214,11 +211,8 @@ function EvaluationsAdmin() {
                             <button
                                 disabled={occupe}
                                 onClick={() => approuver(evaluation)}
-                                style={{
-                                    ...styleBouton,
-                                    background: "var(--evaluation-accent)",
-                                    color: "var(--evaluation-ink)",
-                                }}
+                                className={styles.boutonApprouver}
+                                style={styleBouton}
                             >
                                 Approuver
                             </button>
@@ -226,7 +220,8 @@ function EvaluationsAdmin() {
                             <button
                                 disabled={occupe}
                                 onClick={() => refuser(id)}
-                                style={{ ...styleBouton, background: "#eeeef2", color: "#444" }}
+                                className={styles.boutonDanger}
+                                style={styleBouton}
                             >
                                 Refuser
                             </button>
@@ -237,7 +232,8 @@ function EvaluationsAdmin() {
                         <button
                             disabled={occupe}
                             onClick={() => supprimer(id)}
-                            style={{ ...styleBouton, background: "#f3eeee", color: "#984747" }}
+                            className={styles.boutonDanger}
+                            style={styleBouton}
                         >
                             Supprimer
                         </button>

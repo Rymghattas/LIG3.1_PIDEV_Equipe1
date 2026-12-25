@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Camera, User, Building2 } from "lucide-react";
 import { API_URL } from "../../api";
+import { televerserImage } from "./imageUtils";
 import styles from "./PhotoProfil.module.css";
 
 export default function PhotoProfil({ type, id }) {
@@ -18,20 +19,11 @@ export default function PhotoProfil({ type, id }) {
 
     setErreur("");
     try {
-      // saghar el photo : 800 px au maximum
-      const image = await createImageBitmap(fichier);
-      const ratio = Math.min(1, 800 / Math.max(image.width, image.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(image.width * ratio);
-      canvas.height = Math.round(image.height * ratio);
-      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-      const petite = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-
-      const data = new FormData();
-      data.append("image", petite, "photo.png");
-      await appeler({ method: "POST", body: data });
-    } catch {
-      setErreur("Impossible de lire cette image.");
+      await televerserImage(type, id, fichier);
+      setAPhoto(true);
+      setVersion((v) => v + 1);
+    } catch (err) {
+      setErreur(err.message);
     }
   }
 

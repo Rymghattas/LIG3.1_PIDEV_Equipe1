@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { api } from "../../api";
 import Champ from "../Champ/Champ";
 import { langages } from "../Data/Listes";
+import PhotoInscription from "../PhotoProfil/PhotoInscription";
+import { televerserImage } from "../PhotoProfil/imageUtils";
 
 function FormDeveloppeur({ setUser }) {
   const [form, setForm] = useState({
@@ -11,9 +13,12 @@ function FormDeveloppeur({ setUser }) {
   });
   const [technologies, setTechnologies] = useState([]);
   const [cv, setCv] = useState(null);
+  const [photo, setPhoto] = useState(null);
   const [erreurs, setErreurs] = useState({});
   const [message, setMessage] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [compteCree, setCompteCree] = useState(false);
+  const [connecte, setConnecte] = useState(false);
   const navigate = useNavigate();
 
   function changer(e) {
@@ -72,8 +77,10 @@ function FormDeveloppeur({ setUser }) {
     if (Object.keys(nouvellesErreurs).length > 0) return;
 
     setEnvoi(true);
+    let inscriptionCreee = false;
+    let connexionEtablie = false;
     try {
-      let developpeur = await api("/auth/register/developer", "POST", {
+      const developpeur = await api("/auth/register/developer", "POST", {
         fullName: form.fullName.trim(),
         email: form.email.trim(),
         password: form.password,
@@ -87,24 +94,47 @@ function FormDeveloppeur({ setUser }) {
         frameworks: form.frameworks,
         technologies: technologies,
       });
+      inscriptionCreee = true;
+      setCompteCree(true);
 
-      // Envoi du CV (fichier) vers le backend
+      const session = await api("/auth/login", "POST", {
+        email: form.email.trim(),
+        password: form.password,
+      });
+      connexionEtablie = true;
+      setUser({ ...session, role: "DEVELOPPEUR" });
+      setConnecte(true);
+
+      if (photo) {
+        try {
+          await televerserImage("developers", developpeur.idDeveloper, photo);
+        } catch (erreur) {
+          setMessage(`Compte créé, mais la photo n'a pas pu être enregistrée : ${erreur.message}`);
+          return;
+        }
+      }
+
       if (cv) {
         const donnees = new FormData();
         donnees.append("file", cv);
-        developpeur = await api("/developers/" + developpeur.idDeveloper + "/cv", "POST", donnees);
+        await api("/developers/" + developpeur.idDeveloper + "/cv", "POST", donnees);
       }
 
-      setUser({ ...developpeur, role: "DEVELOPPEUR" });
       navigate("/developpeurs/" + developpeur.idDeveloper);
     } catch (erreur) {
-      setMessage(erreur.message);
+      setMessage(inscriptionCreee
+        ? connexionEtablie
+          ? `Compte créé et connecté, mais le CV n'a pas pu être enregistré : ${erreur.message}`
+          : `Compte créé, mais la connexion automatique a échoué : ${erreur.message}`
+        : erreur.message);
+    } finally {
+      setEnvoi(false);
     }
-    setEnvoi(false);
   }
 
   return (
     <form className="formulaire" onSubmit={envoyer} noValidate>
+      <PhotoInscription type="developers" fichier={photo} onChange={setPhoto} />
       <Champ label="Nom complet" name="fullName" valeur={form.fullName} onChange={changer} erreur={erreurs.fullName} />
       <Champ label="Email" name="email" type="email" valeur={form.email} onChange={changer} erreur={erreurs.email} />
 
@@ -153,9 +183,17 @@ function FormDeveloppeur({ setUser }) {
 
       {message && <p className="erreur">{message}</p>}
 
-      <button type="submit" className="btn" disabled={envoi}>
-        {envoi ? "Création du compte..." : "Créer mon compte"}
-      </button>
+      {compteCree ? (
+        <p>
+          <Link className="lien" to={connecte ? "/modifier-developer" : "/login"}>
+            {connecte ? "Accéder à la modification du profil" : "Se connecter"}
+          </Link>
+        </p>
+      ) : (
+        <button type="submit" className="btn" disabled={envoi}>
+          {envoi ? "Création du compte..." : "Créer mon compte"}
+        </button>
+      )}
     </form>
   );
 }

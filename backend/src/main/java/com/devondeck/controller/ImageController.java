@@ -1,21 +1,25 @@
 package com.devondeck.controller;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.security.Principal;
 import java.util.Objects;
 import javax.imageio.ImageIO;
-import org.springframework.core.io.*;
+
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import com.devondeck.entity.ProfileImage;
 import com.devondeck.entity.Role;
 import com.devondeck.entity.User;
-import com.devondeck.repository.ApplicationRepository;
 import com.devondeck.repository.DeveloperRepository;
 import com.devondeck.repository.OrganizationRepository;
+import com.devondeck.repository.ProfileImageRepository;
 import com.devondeck.repository.UserRepository;
 
 @RestController
@@ -25,20 +29,16 @@ public class ImageController {
     private final UserRepository users;
     private final DeveloperRepository developers;
     private final OrganizationRepository organizations;
-    private final ApplicationRepository applications;
+    private final ProfileImageRepository profileImages;
 
     public ImageController(UserRepository users,
                            DeveloperRepository developers,
                            OrganizationRepository organizations,
-                           ApplicationRepository applications) {
+                           ProfileImageRepository profileImages) {
         this.users = users;
         this.developers = developers;
         this.organizations = organizations;
-        this.applications = applications;
-    }
-
-    private Path chemin(String type, Long id) {
-        return Paths.get("uploads", "images", type + "-" + id + ".png");
+        this.profileImages = profileImages;
     }
 
     // Ajouter ou changer la photo : le propriétaire ou l'admin
@@ -48,21 +48,40 @@ public class ImageController {
                         Principal principal) throws IOException {
         exigerProprietaire(type, id, principal);
 
+        if (image == null || image.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Aucune image envoyée.");
+        }
+
         var contenu = ImageIO.read(image.getInputStream());
         if (contenu == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image JPG ou PNG uniquement");
         }
-        Files.createDirectories(chemin(type, id).getParent());
-        ImageIO.write(contenu, "png", chemin(type, id).toFile());
+
+        ByteArrayOutputStream sortie = new ByteArrayOutputStream();
+        if (!ImageIO.write(contenu, "png", sortie)) {
+            throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, "Impossible d'enregistrer l'image.");
+        }
+
+        ProfileImage imageProfil = profileImages.findByProfileTypeAndProfileId(type, id)
+                .orElseGet(ProfileImage::new);
+        imageProfil.setProfileType(type);
+        imageProfil.setProfileId(id);
+        imageProfil.setImageData(sortie.toByteArray());
+        profileImages.save(imageProfil);
     }
 
     // Afficher la photo
     @GetMapping
-    public ResponseEntity<Resource> lire(@PathVariable String type, @PathVariable Long id) {
-        if (!Files.exists(chemin(type, id))) return ResponseEntity.notFound().build();
+    public ResponseEntity<byte[]> lire(@PathVariable String type, @PathVariable Long id) throws IOException {
+        ProfileImage image = profileImages.findByProfileTypeAndProfileId(type, id)
+                .orElse(null);
+        if (image == null) image = migrerAncienneImage(type, id);
+        if (image == null) return ResponseEntity.notFound().build();
+
         return ResponseEntity.ok()
                 .contentType(MediaType.IMAGE_PNG)
-                .body(new FileSystemResource(chemin(type, id)));
+                .body(image.getImageData());
     }
 
     // Supprimer la photo (elle est optionnelle)
@@ -70,20 +89,25 @@ public class ImageController {
     public void supprimer(@PathVariable String type, @PathVariable Long id,
                           Principal principal) throws IOException {
         exigerProprietaire(type, id, principal);
-        Files.deleteIfExists(chemin(type, id));
+        profileImages.deleteByProfileTypeAndProfileId(type, id);
+        Files.deleteIfExists(ancienFichier(type, id));
     }
 
-    // true si l'organisation connectée a accepté une candidature de ce développeur
-    private boolean organisationAcceptee(Long idDeveloper, Principal principal) {
-        if (principal == null) return false;
+    private ProfileImage migrerAncienneImage(String type, Long id) throws IOException {
+        Path ancienFichier = ancienFichier(type, id);
+        if (!Files.exists(ancienFichier)) return null;
 
-        return users.findByEmail(principal.getName().trim().toLowerCase())
-                .filter(u -> u.getRole() == Role.ORGANIZATION)
-                .flatMap(u -> organizations.findByUser_IdUser(u.getIdUser()))
-                .map(o -> applications
-                        .existsByDeveloper_IdDeveloperAndOffer_Organization_IdOrganizationAndStatusIgnoreCase(
-                                idDeveloper, o.getIdOrganization(), "ACCEPTEE"))
-                .orElse(false);
+        ProfileImage image = new ProfileImage();
+        image.setProfileType(type);
+        image.setProfileId(id);
+        image.setImageData(Files.readAllBytes(ancienFichier));
+        ProfileImage enregistree = profileImages.save(image);
+        Files.delete(ancienFichier);
+        return enregistree;
+    }
+
+    private Path ancienFichier(String type, Long id) {
+        return Paths.get("uploads", "images", type + "-" + id + ".png");
     }
 
     // Seul le propriétaire (ou l'admin) a le droit

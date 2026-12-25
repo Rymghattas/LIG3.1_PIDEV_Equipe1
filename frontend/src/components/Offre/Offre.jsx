@@ -39,14 +39,14 @@ function Offre({
           <Link to={"/offres/" + offre.idOffer} className={styles.titre}>
             {offre.title}
           </Link>
-          <span className={styles.organisation}>
-            {offre.organization && (
-              <span style={{ display: "inline-block", width: 32, height: 32, marginRight: 8, verticalAlign: "middle", borderRadius: 8 }}>
+          {offre.organization && (
+            <div className={styles.organisation}>
+              <span className={styles.logo}>
                 <Avatar type="organizations" id={offre.organization.idOrganization}>🏢</Avatar>
               </span>
-            )}
-            {offre.organization?.name}
-          </span>
+              <span className={styles.organisationNom}>{offre.organization.name}</span>
+            </div>
+          )}
         </div>
 
         <button

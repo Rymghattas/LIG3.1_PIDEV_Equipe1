@@ -23,6 +23,7 @@ import com.devondeck.entity.Developer;
 import com.devondeck.entity.Experience;
 import com.devondeck.repository.DeveloperRepository;
 import com.devondeck.repository.ExperienceRepository;
+import com.devondeck.repository.ProfileImageRepository;
 import com.devondeck.repository.UserRepository;
 
 @Service
@@ -36,17 +37,20 @@ public class DeveloperService {
     private final DeveloperRepository developerRepository;
     private final UserRepository userRepository;
     private final ExperienceRepository experienceRepository;
+    private final ProfileImageRepository profileImageRepository;
     private final DeveloperSkillService developerSkillService;
     private final Path dossierCv;
 
     public DeveloperService(DeveloperRepository developerRepository,
                             UserRepository userRepository,
                             ExperienceRepository experienceRepository,
+                            ProfileImageRepository profileImageRepository,
                             DeveloperSkillService developerSkillService,
                             @Value("${app.upload-dir:uploads/cv}") String uploadDir) {
         this.developerRepository = developerRepository;
         this.userRepository = userRepository;
         this.experienceRepository = experienceRepository;
+        this.profileImageRepository = profileImageRepository;
         this.developerSkillService = developerSkillService;
         this.dossierCv = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
@@ -103,6 +107,7 @@ public class DeveloperService {
     @Transactional
     public void supprimerDeveloper(Long id) {
         Developer developer = afficherDeveloper(id);
+        profileImageRepository.deleteByProfileTypeAndProfileId("developers", id);
         developerRepository.delete(developer);
         if (developer.getUser() != null) {
             userRepository.delete(developer.getUser());

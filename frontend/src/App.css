@@ -246,9 +246,9 @@
   font-weight: 700;
 }
 
-.EN_ATTENTE { color: #5b21b6; background: #f5f3ff; }
-.ACCEPTEE   { color: #6d28d9; background: #f5f3ff; }
-.REFUSEE    { color: #6d28d9; background: #f5f3ff; }
+.EN_ATTENTE { color: #b45309; background: rgba(245, 158, 11, 0.14); }
+.ACCEPTEE   { color: #15803d; background: rgba(34, 197, 94, 0.14); }
+.REFUSEE    { color: #b91c1c; background: rgba(239, 68, 68, 0.12); }
 
 .stats {
   display: grid;

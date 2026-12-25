@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.devondeck.entity.Organization;
 import com.devondeck.repository.OrganizationRepository;
+import com.devondeck.repository.ProfileImageRepository;
 import com.devondeck.repository.UserRepository;
 
 @Service
@@ -17,11 +18,14 @@ public class OrganizationService {
 
     private final OrganizationRepository organizationRepository;
     private final UserRepository userRepository;
+    private final ProfileImageRepository profileImageRepository;
 
     public OrganizationService(OrganizationRepository organizationRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               ProfileImageRepository profileImageRepository) {
         this.organizationRepository = organizationRepository;
         this.userRepository = userRepository;
+        this.profileImageRepository = profileImageRepository;
     }
 
     public List<Organization> afficherOrganizations() {
@@ -51,6 +55,7 @@ public class OrganizationService {
     @Transactional
     public void supprimerOrganization(Long id) {
         Organization organization = afficherOrganization(id);
+        profileImageRepository.deleteByProfileTypeAndProfileId("organizations", id);
         organizationRepository.delete(organization);
         if (organization.getUser() != null) {
             userRepository.delete(organization.getUser());

@@ -3,11 +3,12 @@
   border: 1px solid var(--bordure);
   border-top: 4px solid #c4b5fd;
   border-radius: 18px;
-  padding: 24px;
+  padding: 22px;
   box-shadow: 0 5px 18px rgba(91, 33, 182, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -16,32 +17,55 @@
   box-shadow: 0 10px 24px rgba(91, 33, 182, 0.16);
 }
 
-.card h2 {
+.infos {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.infos h2 {
+  margin: 0;
   font-size: 19px;
 }
 
 .avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
   background: #c4b5fd;
   color: var(--violet-fonce);
-  font-size: 19px;
+  font-size: 34px;
   font-weight: 800;
   overflow: hidden;
   grid-template: 100% / 100%;
-  border-radius: 50%;
 }
 
 .niveau {
+  margin: 0;
   color: var(--violet);
   font-weight: 700;
 }
 
 .bio {
+  margin: 0;
   color: var(--gris);
   line-height: 1.5;
-  flex: 1;
+}
+
+@media (max-width: 520px) {
+  .card {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .avatar {
+    width: 92px;
+    height: 92px;
+    font-size: 25px;
+  }
 }

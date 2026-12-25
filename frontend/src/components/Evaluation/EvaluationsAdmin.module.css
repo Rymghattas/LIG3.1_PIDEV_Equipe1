@@ -8,6 +8,64 @@
   line-height: 1.65;
 }
 
+.carteEvaluation {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid #fed7aa;
+  border-left: 4px solid var(--evaluation-accent);
+  border-radius: 10px;
+  background: var(--evaluation-surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+}
+
+.acceptee {
+  --evaluation-accent: #16a34a;
+  --evaluation-ink: #166534;
+  --evaluation-surface: rgba(34, 197, 94, 0.12);
+  --evaluation-star: #22c55e;
+  border-color: rgba(22, 163, 74, 0.3);
+}
+
+.refusee {
+  --evaluation-accent: #dc2626;
+  --evaluation-ink: #991b1b;
+  --evaluation-surface: rgba(239, 68, 68, 0.1);
+  --evaluation-star: #ef4444;
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+.alerte {
+  border-color: #fb923c;
+}
+
+.boutonApprouver {
+  background: #16a34a;
+  color: #fff;
+}
+
+.boutonApprouver:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.boutonApprouver:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.boutonDanger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.boutonDanger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.boutonDanger:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 .evaluations h2 {
   font-family: inherit;
   font-size: 22px;
