@@ -22,6 +22,7 @@ import ModifierDeveloper from "./components/ModifierDeveloper/ModifierDeveloper"
 import Messagerie from "./components/Messagerie/Messagerie";
 
 import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrganisation";
+import ModifierOffre from "./components/ModifierOffre/ModifierOffre";
 import Admin from "./components/Admin/Admin";
 import Chatbot from "./components/Chatbot/Chatbot";
 
@@ -101,6 +102,16 @@ function App() {
             element={
               role === "ORGANISATION" ? (
                 <PublierOffre user={user} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/modifier-offre/:id"
+            element={
+              role === "ORGANISATION" ? (
+                <ModifierOffre user={user} />
               ) : (
                 <Navigate to="/login" />
               )
