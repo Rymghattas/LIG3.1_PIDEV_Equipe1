@@ -1,17 +1,45 @@
-# mobile
+# DevOnDeck Mobile
 
-A new Flutter project.
+Application mobile DevOnDeck développée avec Flutter dans le cadre de notre projet.
 
-## Getting Started
+## Organisation du projet
 
-This project is a starting point for a Flutter application.
+Le code est organisé en plusieurs dossiers pour faciliter le travail :
 
-A few resources to get you started if this is your first Flutter project:
+app : navigation de l'application.
+core : API et thème.
+shared : composants réutilisables.
+features : les différentes parties de l'application (connexion, profil, offres, candidatures, notifications, etc.).
+assets : images, logo et icônes.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Lancer l'application
+
+Avant de lancer l'application, il faut démarrer le backend Spring Boot.
+
+Dans le terminal, exécuter :
+
+flutter pub get
+flutter run --dart-define=API_URL=http://10.0.2.2:8080/api
+
+Pour tester sur un téléphone physique, remplacer 10.0.2.2 par l'adresse IP locale du PC.
+
+## Fonctionnalités
+
+L'application permet de :
+
+Créer un compte et se connecter.
+Consulter et modifier son profil.
+Consulter les offres et publier des offres.
+Envoyer et suivre des candidatures.
+Consulter les notifications et les messages.
+Utiliser le chatbot.
+Gérer les évaluations avec un compte administrateur.
+
+
+## Travail en équipe
+
+Le projet est organisé par fonctionnalités pour que chaque membre puisse travailler sur une partie sans modifier tout le code.
+
+Chaque fonctionnalité possède ses propres fichiers dans le dossier features.
+10.0.2.2
