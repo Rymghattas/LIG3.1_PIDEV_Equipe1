@@ -9,14 +9,14 @@ export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080/ap
 export async function api(chemin, methode = "GET", donnees) {
   const options = {
     method: methode,
-    credentials: "include",
+    credentials: "include", //permet d'inclure les informations d'identification, notamment les cookies de session, dans les requêtes compatibles.
   };
-
+//formaFata:utile pour envoyer des fichiers, notamment les CV.
   if (donnees instanceof FormData) {
     options.body = donnees;
   } else if (donnees) {
     options.headers = { "Content-Type": "application/json" };
-    options.body = JSON.stringify(donnees);
+    options.body = JSON.stringify(donnees);//transforme cet objet JavaScript en texte JSON pour l'envoyer dans le corps HTTP.
   }
 
   let reponse;

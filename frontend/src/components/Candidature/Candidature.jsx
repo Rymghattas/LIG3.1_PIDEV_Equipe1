@@ -6,9 +6,10 @@ import { API_URL } from "../../api";
 function Candidature({ candidature, onChangerStatut }) {
   const developpeur = candidature.developer;
 
-  // Le nom n'est révélé que si la candidature est acceptée
+  // Nom, email et lettre de motivation : visibles seulement après acceptation
   const acceptee = candidature.status === "ACCEPTEE";
-  const nom = developpeur.fullName || "Candidat n°" + candidature.idApplication;
+  const nom =
+    (acceptee && developpeur.fullName) || "Candidat n°" + candidature.idApplication;
 
   // Compétences : langages + frameworks
   const competences = [
@@ -19,6 +20,19 @@ function Candidature({ candidature, onChangerStatut }) {
   ];
 
   const niveauEtudes = developpeur.niveauEtudes || developpeur.education;
+
+  // Expériences : accepte un texte ou une liste
+  const experiences = [developpeur.experiences ?? developpeur.experience]
+    .flat()
+    .filter(Boolean)
+    .map((e) =>
+      typeof e === "object"
+        ? [e.poste || e.title, e.entreprise || e.company, e.duree || e.duration, e.description]
+            .filter(Boolean)
+            .join(" · ")
+        : String(e)
+    )
+    .filter(Boolean);
 
   function decider(statut) {
     onChangerStatut(candidature, statut);
@@ -44,7 +58,7 @@ function Candidature({ candidature, onChangerStatut }) {
 
           {!acceptee && (
             <small style={{ color: "#5b21b6" }}>
-              🔒 Le nom sera visible après l'acceptation de la candidature.
+              Le nom, l'email et la lettre de motivation seront visibles après l'acceptation.
             </small>
           )}
         </div>
@@ -70,6 +84,17 @@ function Candidature({ candidature, onChangerStatut }) {
         <div>
           <strong>Niveau d'études :</strong> {niveauEtudes || "Non renseigné"}
         </div>
+        <div>
+          <strong>Expériences :</strong>{" "}
+          {experiences.length === 0 && "Non renseignées"}
+          {experiences.length > 0 && (
+            <ul style={{ margin: "4px 0", paddingLeft: 20 }}>
+              {experiences.map((experience, i) => (
+                <li key={i}>{experience}</li>
+              ))}
+            </ul>
+          )}
+        </div>
         {developpeur.bio && (
           <div>
             <strong>Bio :</strong> {developpeur.bio}
@@ -78,7 +103,11 @@ function Candidature({ candidature, onChangerStatut }) {
       </div>
 
       <div className={styles.bas}>
-        {candidature.hasCoverLetterPdf ? (
+        {!acceptee ? (
+          <p className={styles.lettreIndisponible}>
+            Lettre de motivation disponible après acceptation.
+          </p>
+        ) : candidature.hasCoverLetterPdf ? (
           <a
             className="btn btn-petit btn-secondaire"
             href={`${API_URL}/applications/${candidature.idApplication}/cover-letter`}

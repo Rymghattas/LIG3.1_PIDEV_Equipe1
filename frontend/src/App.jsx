@@ -1,7 +1,7 @@
 
 import "./App.css";
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"; //Ces éléments servent à gérer la navigation sans recharger entièrement la page.
 import { api } from "./api";
 import Notifications from "./components/Notifications/Notifications";
 import Header from "./components/Header/Header";
@@ -25,6 +25,8 @@ import ModifierOrganisation from "./components/ModifierOrganisation/ModifierOrga
 import Admin from "./components/Admin/Admin";
 import Chatbot from "./components/Chatbot/Chatbot";
 
+
+
 function avecRole(r) {
   if (r.role === "ADMIN") return { ...r, role: "ADMIN" };
   if (r.idOrganization) return { ...r, role: "ORGANISATION" };
@@ -34,11 +36,22 @@ function avecRole(r) {
 
 
 
+//function App():
+//1. user commence à null, car aucun utilisateur n'est encore chargé.
+//2. chargement commence à true.
+//3. role récupère le rôle de l'utilisateur s'il existe.
+//4. useEffect appelle /auth/me au chargement.
+//5. Si le backend renvoie les informations de l'utilisateur, setUser les enregistre.
+//6. En cas d'erreur, l'utilisateur reste non connecté.
+//7. finally termine le chargement dans les deux cas.
+
 function App() {
   const [user, setUser] = useState(null);
   const [chargement, setChargement] = useState(true);
   const role = user?.role;
 
+// /auth/me ?
+//Pour vérifier si l'utilisateur possède déjà une session authentifiée, notamment après avoir actualisé la page.
 
   useEffect(() => {
     api("/auth/me")
@@ -46,6 +59,8 @@ function App() {
       .catch(() => setUser(null))
       .finally(() => setChargement(false));
   }, []);
+
+
 
   if (chargement) {
     return <p className="page vide">Chargement...</p>;
