@@ -125,6 +125,13 @@ public class ApplicationController {
                     "Vous n'êtes pas autorisé à consulter cette lettre de motivation.");
         }
 
+        // La lettre n'est consultable qu'après acceptation
+        if (!"ACCEPTEE".equals(application.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "La lettre de motivation est consultable après acceptation de la candidature.");
+        }
+
         Resource lettre = applicationService.lireLettreMotivation(application.getCoverLetterFile());
         ContentDisposition disposition = ContentDisposition.inline()
                 .filename("lettre-de-motivation-" + id + ".pdf", StandardCharsets.UTF_8)
