@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../../api";
 import Champ from "../Champ/Champ";
 import { villes, contrats, modes, niveaux } from "../Data/Listes";
@@ -175,6 +176,12 @@ function PublierOffre({ user }) {
                 <button className="btn btn-petit btn-secondaire" onClick={() => changerUrgence(offre)}>
                   {offre.urgent ? "Retirer « Urgent »" : "Marquer urgent"}
                 </button>
+                <Link
+                  to={"/modifier-offre/" + offre.idOffer}
+                  className={`btn btn-petit ${styles.modifierOffre}`}
+                >
+                  Modifier
+                </Link>
                 <button className="btn btn-petit btn-danger" onClick={() => supprimer(offre)}>
                   Supprimer
                 </button>

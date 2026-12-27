@@ -316,6 +316,21 @@ INSERT INTO `organizations` (`id_organization`, `id_user`, `name`, `description`
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `profile_images`
+--
+
+CREATE TABLE `profile_images` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `image_data` longblob NOT NULL,
+  `profile_id` bigint(20) NOT NULL,
+  `profile_type` varchar(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_profile_image_owner` (`profile_type`, `profile_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `skills`
 --
 

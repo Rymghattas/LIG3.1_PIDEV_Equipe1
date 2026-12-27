@@ -76,7 +76,27 @@ public class OfferController {
     @PutMapping("/{id}")
     public Offer modifierOffer(
             @PathVariable Long id,
-            @RequestBody Offer offer) {
+            @RequestBody Offer offer,
+            Principal principal) {
+        User authenticatedUser = getAuthenticatedUser(principal);
+        if (authenticatedUser.getRole() != Role.ORGANIZATION) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Cette action est réservée aux organisations.");
+        }
+
+        Organization organization = organizationRepository
+                .findByUser_IdUser(authenticatedUser.getIdUser())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Profil organisation introuvable."));
+        Offer existingOffer = offerService.afficherOffer(id);
+        if (!existingOffer.getOrganization().getIdOrganization().equals(
+                organization.getIdOrganization())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Vous ne pouvez modifier que vos propres offres.");
+        }
+
         return offerService.modifierOffer(id, offer);
     }
 

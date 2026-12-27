@@ -29,6 +29,7 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.devondeck.entity.Developer;
+import com.devondeck.entity.Organization;
 import com.devondeck.entity.ProfileImage;
 import com.devondeck.entity.Role;
 import com.devondeck.entity.User;
@@ -59,11 +60,12 @@ class ImageControllerTest {
         user.setRole(Role.DEVELOPER);
         Developer developer = new Developer();
         developer.setIdDeveloper(12L);
+        ProfileImage imageProfil = new ProfileImage();
 
         when(users.findByEmail("developer@example.com")).thenReturn(Optional.of(user));
         when(developers.findByUser_IdUser(4L)).thenReturn(Optional.of(developer));
         when(profileImages.findByProfileTypeAndProfileId("developers", 12L))
-                .thenReturn(Optional.empty());
+                .thenReturn(Optional.of(imageProfil));
         when(profileImages.save(any(ProfileImage.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
@@ -76,16 +78,43 @@ class ImageControllerTest {
         verify(profileImages).save(savedImage.capture());
         assertEquals("developers", savedImage.getValue().getProfileType());
         assertEquals(12L, savedImage.getValue().getProfileId());
-        assertNotNull(ImageIO.read(new ByteArrayInputStream(savedImage.getValue().getImageData())));
-
-        when(profileImages.findByProfileTypeAndProfileId("developers", 12L))
-                .thenReturn(Optional.of(savedImage.getValue()));
+        assertNotNull(ImageIO.read(
+                new ByteArrayInputStream(savedImage.getValue().getImageData())));
 
         var response = imageController.lire("developers", 12L);
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(MediaType.IMAGE_PNG, response.getHeaders().getContentType());
         assertArrayEquals(savedImage.getValue().getImageData(), response.getBody());
+    }
+
+    @Test
+    void organizationLogoIsStoredInDatabase() throws Exception {
+        User user = new User();
+        user.setIdUser(7L);
+        user.setRole(Role.ORGANIZATION);
+        Organization organization = new Organization();
+        organization.setIdOrganization(20L);
+
+        when(users.findByEmail("organization@example.com")).thenReturn(Optional.of(user));
+        when(organizations.findByUser_IdUser(7L)).thenReturn(Optional.of(organization));
+        when(profileImages.findByProfileTypeAndProfileId("organizations", 20L))
+                .thenReturn(Optional.empty());
+        when(profileImages.save(any(ProfileImage.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        imageController.modifier(
+                "organizations",
+                20L,
+                new MockMultipartFile("image", "logo.png", "image/png", createPngImage()),
+                principal("organization@example.com"));
+
+        ArgumentCaptor<ProfileImage> savedImage = ArgumentCaptor.forClass(ProfileImage.class);
+        verify(profileImages).save(savedImage.capture());
+        assertEquals("organizations", savedImage.getValue().getProfileType());
+        assertEquals(20L, savedImage.getValue().getProfileId());
+        assertNotNull(ImageIO.read(
+                new ByteArrayInputStream(savedImage.getValue().getImageData())));
     }
 
     @Test

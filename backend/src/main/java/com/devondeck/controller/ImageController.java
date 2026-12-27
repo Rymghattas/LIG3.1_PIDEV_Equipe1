@@ -1,7 +1,9 @@
 package com.devondeck.controller;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -41,19 +43,42 @@ public class ImageController {
         this.profileImages = profileImages;
     }
 
-    // Ajouter ou changer la photo : le propriétaire ou l'admin
-    @PostMapping
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public void envoyer(@PathVariable String type, @PathVariable Long id,
                         @RequestParam("image") MultipartFile image,
                         Principal principal) throws IOException {
+        enregistrer(type, id, image, principal);
+    }
+
+    // Remplace l'image existante du développeur ou le logo de l'organisation.
+    @PutMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public void modifier(@PathVariable String type, @PathVariable Long id,
+                         @RequestParam("image") MultipartFile image,
+                         Principal principal) throws IOException {
+        enregistrer(type, id, image, principal);
+    }
+
+    private void enregistrer(String type, Long id, MultipartFile image, Principal principal)
+            throws IOException {
         exigerProprietaire(type, id, principal);
 
         if (image == null || image.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Aucune image envoyée.");
         }
+        if (image.getSize() > 5L * 1024 * 1024) {
+            throw new ResponseStatusException(
+                    HttpStatusCode.valueOf(413), "L'image ne doit pas dépasser 5 Mo.");
+        }
+        if (!MediaType.IMAGE_PNG_VALUE.equals(image.getContentType())
+                && !MediaType.IMAGE_JPEG_VALUE.equals(image.getContentType())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image JPG ou PNG uniquement");
+        }
 
-        var contenu = ImageIO.read(image.getInputStream());
-        if (contenu == null) {
+        BufferedImage contenu;
+        try (InputStream input = image.getInputStream()) {
+            contenu = ImageIO.read(input);
+        }
+        if (contenu == null || (long) contenu.getWidth() * contenu.getHeight() > 20_000_000L) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Image JPG ou PNG uniquement");
         }
 
@@ -69,9 +94,10 @@ public class ImageController {
         imageProfil.setProfileId(id);
         imageProfil.setImageData(sortie.toByteArray());
         profileImages.save(imageProfil);
+
+        Files.deleteIfExists(ancienFichier(type, id));
     }
 
-    // Afficher la photo
     @GetMapping
     public ResponseEntity<byte[]> lire(@PathVariable String type, @PathVariable Long id) throws IOException {
         ProfileImage image = profileImages.findByProfileTypeAndProfileId(type, id)
@@ -84,7 +110,7 @@ public class ImageController {
                 .body(image.getImageData());
     }
 
-    // Supprimer la photo (elle est optionnelle)
+    // La photo est optionnelle ; seul le propriétaire ou l'administrateur peut la supprimer.
     @DeleteMapping
     public void supprimer(@PathVariable String type, @PathVariable Long id,
                           Principal principal) throws IOException {
@@ -110,7 +136,7 @@ public class ImageController {
         return Paths.get("uploads", "images", type + "-" + id + ".png");
     }
 
-    // Seul le propriétaire (ou l'admin) a le droit
+    // Seul le propriétaire du profil ou l'administrateur peut modifier l'image.
     private void exigerProprietaire(String type, Long id, Principal principal) {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Connectez-vous.");

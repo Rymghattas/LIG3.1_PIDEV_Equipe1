@@ -207,7 +207,7 @@ function ProfilDeveloppeur({ user }) {
 
         {/* Liste des évaluations approuvées */}
         <aside className="carte">
-          <EvaluationList developerId={dev.idDeveloper} />
+          <EvaluationList developerId={dev.idDeveloper} user={user} />
         </aside>
       </div>
 

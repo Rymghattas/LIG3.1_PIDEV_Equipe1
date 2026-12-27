@@ -4,7 +4,6 @@ import styles from "./Offre.module.css";
 import briefcase from "../../assets/icons/briefcase.svg";
 import pin from "../../assets/icons/pin.svg";
 import MatchingBadge from "../Matching/MatchingBadge";
-import MatchingDetails from "../Matching/MatchingDetails";
 import Avatar from "../PhotoProfil/Avatar";
 
 function Offre({
@@ -80,13 +79,7 @@ function Offre({
       {chargementMatching ? (
         <MatchingBadge result={null} />
       ) : matching ? (
-        <>
-          <MatchingBadge result={matching} />
-          <details className={styles.matchingDetails}>
-            <summary>Voir le matching</summary>
-            <MatchingDetails result={matching} />
-          </details>
-        </>
+        <MatchingBadge result={matching} />
       ) : null}
 
       <div className={styles.bas}>

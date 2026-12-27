@@ -20,6 +20,7 @@ function ModifierOffre({ user }) {
     publicationDate: null,
     deadline: null,
     status: "PUBLIEE",
+    urgent: false,
   });
   const [erreurs, setErreurs] = useState({});
   const [message, setMessage] = useState("");
@@ -55,6 +56,7 @@ function ModifierOffre({ user }) {
           publicationDate: offre.publicationDate || null,
           deadline: offre.deadline || null,
           status: offre.status || "PUBLIEE",
+          urgent: Boolean(offre.urgent),
         });
       } catch (e) {
         if (!ignore) setMessage(e.message);
@@ -105,22 +107,63 @@ function ModifierOffre({ user }) {
         workMode: form.workMode,
         contractType: form.contractType,
         studyLevel: form.studyLevel,
-        skills,
       });
 
-      const associationsEnregistrees = await api("/offer-skills");
-      const competencesEnregistrees = associationsEnregistrees
+      const toutesAssociations = await api("/offer-skills");
+      const toutesCompetences = await api("/skills");
+      const associationsActuelles = toutesAssociations
         .filter((association) => association.offer?.idOffer === Number(id))
+      const normaliser = (skill) => skill.trim().replace(/\s+/g, " ").toLocaleLowerCase("fr");
+
+      const competencesActuelles = associationsActuelles
         .map((association) => association.skill?.name)
         .filter(Boolean);
-      const normaliser = (skill) =>
-        skill.trim().replace(/\s+/g, " ").toLocaleLowerCase("fr");
       const competencesAttendues = skills.map(normaliser).sort();
-      const competencesActuelles = [...new Set(competencesEnregistrees.map(normaliser))].sort();
+      const nomsActuelsNormalises = [...new Set(competencesActuelles.map(normaliser))];
 
-      if (JSON.stringify(competencesActuelles) !== JSON.stringify(competencesAttendues)) {
+      for (const association of associationsActuelles) {
+        const nom = association.skill?.name;
+        if (nom && !skills.map(normaliser).includes(normaliser(nom))) {
+          await api(
+            "/offer-skills/" + id + "/" + association.skill.idSkill,
+            "DELETE"
+          );
+        }
+      }
+
+      for (const nomSkill of skills) {
+        const nomNormalise = normaliser(nomSkill);
+        if (nomsActuelsNormalises.includes(nomNormalise)) continue;
+
+        let competence = toutesCompetences.find(
+          (element) => normaliser(element.name) === nomNormalise
+        );
+        if (!competence) {
+          competence = await api("/skills", "POST", {
+            name: nomSkill,
+            category: "Compétence",
+          });
+        }
+
+        await api("/offer-skills", "POST", {
+          offer: { idOffer: Number(id) },
+          skill: { idSkill: competence.idSkill },
+          isRequired: true,
+        });
+      }
+
+      const associationsApresModification = await api("/offer-skills");
+      const competencesConfirmees = [...new Set(
+        associationsApresModification
+          .filter((association) => association.offer?.idOffer === Number(id))
+          .map((association) => association.skill?.name)
+          .filter(Boolean)
+          .map(normaliser)
+      )].sort();
+
+      if (JSON.stringify(competencesConfirmees) !== JSON.stringify(competencesAttendues)) {
         throw new Error(
-          "Les compétences n'ont pas été confirmées par le serveur. Redémarrez le backend et réessayez."
+          "Les compétences n'ont pas été enregistrées correctement."
         );
       }
 

@@ -19,7 +19,7 @@ export default function PhotoProfil({ type, id }) {
 
     setErreur("");
     try {
-      await televerserImage(type, id, fichier);
+      await televerserImage(type, id, fichier, "PUT");
       setAPhoto(true);
       setVersion((v) => v + 1);
     } catch (err) {

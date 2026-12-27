@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import styles from "./EvaluationList.module.css";
 
-function EvaluationList({ developerId }) {
+function EvaluationList({ developerId, user }) {
 
     const [evaluations, setEvaluations] = useState([]);
     const [erreur, setErreur] = useState("");
@@ -29,11 +29,24 @@ function EvaluationList({ developerId }) {
             }
         }
 
-        if (developerId) {
+        if (user && developerId) {
             chargerEvaluations();
         }
 
-    }, [developerId]);
+    }, [developerId, user]);
+
+    if (!user) {
+        return (
+            <section className={styles.liste} aria-labelledby="titre-evaluations-developpeur">
+                <h3 id="titre-evaluations-developpeur" className={styles.titre}>
+                    Évaluations des développeurs
+                </h3>
+                <p className={styles.vide}>
+                    Connectez-vous pour consulter les évaluations.
+                </p>
+            </section>
+        );
+    }
 
     if (chargement) {
         return <p className={styles.etat}>Chargement des évaluations...</p>;

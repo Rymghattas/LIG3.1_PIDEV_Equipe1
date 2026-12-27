@@ -10,7 +10,7 @@ export function erreurImage(fichier) {
   return "";
 }
 
-export async function televerserImage(type, id, fichier) {
+export async function televerserImage(type, id, fichier, methode = "POST") {
   const validation = erreurImage(fichier);
   if (validation) throw new Error(validation);
 
@@ -36,5 +36,5 @@ export async function televerserImage(type, id, fichier) {
 
   const donnees = new FormData();
   donnees.append("image", petiteImage, "photo.png");
-  await api(`/images/${type}/${id}`, "POST", donnees);
+  await api(`/images/${type}/${id}`, methode, donnees);
 }
