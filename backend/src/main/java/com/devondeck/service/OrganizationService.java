@@ -46,6 +46,8 @@ public class OrganizationService {
         organization.setOrganizationSize(nouvelleOrganization.getOrganizationSize());
         organization.setWebsite(nouvelleOrganization.getWebsite());
         organization.setAddress(nouvelleOrganization.getAddress());
+        organization.setCountry(nouvelleOrganization.getCountry());
+        organization.setCity(nouvelleOrganization.getCity());
         organization.setPhone(nouvelleOrganization.getPhone());
 
         return organizationRepository.save(organization);

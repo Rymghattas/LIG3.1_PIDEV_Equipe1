@@ -27,6 +27,8 @@ public class Organization implements Serializable {
     private String organizationSize;
     private String website;
     private String address;
+    private String country;
+    private String city;
     private String phone;
 
     // Champs du formulaire React qui ne sont PAS des colonnes de organizations
@@ -125,6 +127,22 @@ public class Organization implements Serializable {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public String getPhone() {

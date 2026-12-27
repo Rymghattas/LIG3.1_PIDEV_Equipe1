@@ -8,7 +8,7 @@ function Footer() {
           <h2>
             Dev<span>OnDeck</span>
           </h2>
-          <p>Connect. Build. Launch.</p>
+          <p>Where talent meets opportunity</p>
         </div>
 
         <div>
