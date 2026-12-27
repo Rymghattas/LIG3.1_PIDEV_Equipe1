@@ -15,8 +15,6 @@ import '../features/publishing/publish_page.dart';
 import '../features/messages/messages_page.dart';
 import '../features/profile/profile_page.dart';
 import '../features/chatbot/chat_page.dart';
-import '../shared/simple_api_page.dart';
-
 class MobileShell extends StatefulWidget { final Map<String,dynamic>? user; final ValueChanged<Map<String,dynamic>?> onUser; const MobileShell({super.key, required this.user, required this.onUser}); @override State<MobileShell> createState()=>_MobileShellState(); }
 class _MobileShellState extends State<MobileShell> {
   int index=0; String page='Accueil';
@@ -25,7 +23,6 @@ class _MobileShellState extends State<MobileShell> {
   void go(String p) { setState(() { page=p; final i=_bottomPages.indexOf(p); if(i>=0) index=i; }); }
   void _selectBottomPage(int v) { final items=_bottomPages; if(v>=0 && v<items.length) setState(() { index=v; page=items[v]; }); }
   @override Widget build(BuildContext context) {
-    final role=widget.user?['role'];
     final pages=<String,Widget>{
       'Accueil': HomePage(onGo:go), 'Opportunités': OffersPage(user:widget.user), 'Développeurs': DirectoryPage(type:'DEVELOPPEUR',viewer:widget.user), 'Organisations': const OrganizationsPage(),
       'Connexion': LoginPage(onUser:(u){widget.onUser(u); go('Accueil');}, onRegister:(){go('Inscription');}), 'Inscription': RegisterPage(onUser:(u){widget.onUser(u); go('Accueil');}),

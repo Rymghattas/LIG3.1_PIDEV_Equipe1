@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import '../core/theme.dart';
-
+import '../../core/theme.dart';
 class PageIntro extends StatelessWidget {
   final String title, subtitle;
   const PageIntro(this.title, this.subtitle, {super.key});
