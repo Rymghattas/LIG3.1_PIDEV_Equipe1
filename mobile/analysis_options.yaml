@@ -13,6 +13,13 @@ analyzer:
   exclude:
     - build/**
     - android/**
+feature/mobile-setup
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
 
 linter:
   # The lint rules applied to this project can be customized in the
