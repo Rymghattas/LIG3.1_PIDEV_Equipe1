@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../api";
@@ -37,17 +38,30 @@ function Chatbot({ user }) {
   const [chargement, setChargement] = useState(false);
   const [bulle, setBulle] = useState(false);
 
+  // Suggestions selon le rôle de l'utilisateur
   const suggestions = SUGGESTIONS[user?.role] || [];
 
+  // Messages du chatbot
   const [messages, setMessages] = useState([
     {
       auteur: "bot",
       texte:
         "Bonjour ! Je suis l'assistant intelligent DevOnDeck. Je peux vous aider à utiliser la plateforme, rechercher des offres, gérer vos candidatures et répondre à vos questions.",
       offres: [],
-      suggestions
+      suggestions: SUGGESTIONS[user?.role] || []
     }
   ]);
+
+  // Mettre à jour les suggestions si le rôle change
+  useEffect(() => {
+    setMessages(anciens =>
+      anciens.map((message, index) =>
+        index === 0 && message.auteur === "bot"
+          ? { ...message, suggestions }
+          : message
+      )
+    );
+  }, [user?.role]);
 
   // Afficher la bulle après 3 secondes
   useEffect(() => {
@@ -55,7 +69,9 @@ function Chatbot({ user }) {
 
     try {
       dejaVu = sessionStorage.getItem("chatbotVu") === "1";
-    } catch {}
+    } catch (erreur) {
+      console.error("Erreur sessionStorage :", erreur);
+    }
 
     if (dejaVu) return;
 
@@ -73,14 +89,20 @@ function Chatbot({ user }) {
     };
   }, []);
 
-  // Ouvrir et fermer le chatbot
-  function basculer() {
-    setOuvert(!ouvert);
-    setBulle(false);
-
+  // Marquer la bulle comme déjà vue
+  function marquerCommeVu() {
     try {
       sessionStorage.setItem("chatbotVu", "1");
-    } catch {}
+    } catch (erreur) {
+      console.error("Erreur sessionStorage :", erreur);
+    }
+  }
+
+  // Ouvrir et fermer le chatbot
+  function basculer() {
+    setOuvert(etat => !etat);
+    setBulle(false);
+    marquerCommeVu();
   }
 
   // Envoyer une question
@@ -93,14 +115,17 @@ function Chatbot({ user }) {
 
     setMessages(anciens => [
       ...anciens,
-      { auteur: "user", texte: message }
+      {
+        auteur: "user",
+        texte: message
+      }
     ]);
 
     setChargement(true);
 
     try {
       const resultat = await api("/chatbot", "POST", {
-        message,
+        message: message,
         role: user?.role,
         userId: user?.idUser
       });
@@ -110,13 +135,15 @@ function Chatbot({ user }) {
         {
           auteur: "bot",
           texte:
-            resultat.reponse ||
+            resultat?.reponse ||
             "Je n'ai pas trouvé une réponse à votre question.",
-          offres: resultat.offres || [],
-          suggestions: resultat.suggestions || suggestions
+          offres: resultat?.offres || [],
+          suggestions: resultat?.suggestions || suggestions
         }
       ]);
     } catch (erreur) {
+      console.error("Erreur chatbot :", erreur);
+
       setMessages(anciens => [
         ...anciens,
         {
@@ -124,7 +151,7 @@ function Chatbot({ user }) {
           texte:
             "Une erreur est survenue. Vérifiez votre connexion et réessayez.",
           offres: [],
-          suggestions
+          suggestions: suggestions
         }
       ]);
     } finally {
@@ -138,19 +165,29 @@ function Chatbot({ user }) {
       {/* Bulle d'invitation */}
       {bulle && !ouvert && (
         <div className="chatbot-bulle">
+
           <span onClick={basculer}>
             👋 Besoin d'aide ?
             Je suis là pour vous aider !
           </span>
 
-          <button onClick={() => setBulle(false)}>
+          <button
+            type="button"
+            onClick={() => {
+              setBulle(false);
+              marquerCommeVu();
+            }}
+            aria-label="Fermer la bulle"
+          >
             ×
           </button>
+
         </div>
       )}
 
       {/* Bouton flottant */}
       <button
+        type="button"
         className="chatbot-button"
         onClick={basculer}
       >
@@ -161,13 +198,18 @@ function Chatbot({ user }) {
       {ouvert && (
         <div className="chatbot-window">
 
+          {/* En-tête */}
           <div className="chatbot-header">
-            <div className="chatbot-avatar">D</div>
+
+            <div className="chatbot-avatar">
+              D
+            </div>
 
             <div>
               <h3>Assistant DevOnDeck</h3>
               <span>En ligne • À votre service</span>
             </div>
+
           </div>
 
           {/* Messages */}
@@ -182,6 +224,7 @@ function Chatbot({ user }) {
                     : "message bot-message"
                 }
               >
+
                 <p>{m.texte}</p>
 
                 {/* Offres recommandées */}
@@ -193,11 +236,16 @@ function Chatbot({ user }) {
                     onClick={() => setOuvert(false)}
                   >
                     <strong>{o.titre}</strong>
+
                     <span>{o.organisation}</span>
+
                     <span>
                       {o.ville || "Ville non précisée"}
                     </span>
-                    <b>Compatibilité : {o.score}%</b>
+
+                    <b>
+                      Compatibilité : {o.score}%
+                    </b>
                   </Link>
                 ))}
 
@@ -205,9 +253,12 @@ function Chatbot({ user }) {
                 {i === messages.length - 1 &&
                   m.auteur === "bot" &&
                   m.suggestions?.length > 0 && (
+
                     <div className="chatbot-suggestions">
+
                       {m.suggestions.map(s => (
                         <button
+                          type="button"
                           key={s}
                           onClick={() => envoyer(s)}
                           disabled={chargement}
@@ -215,19 +266,23 @@ function Chatbot({ user }) {
                           {s}
                         </button>
                       ))}
+
                     </div>
                   )}
+
               </div>
             ))}
 
+            {/* Indicateur de chargement */}
             {chargement && (
               <p className="typing">
                 L'assistant écrit...
               </p>
             )}
+
           </div>
 
-          {/* Formulaire */}
+          {/* Formulaire d'envoi */}
           <form
             className="chatbot-form"
             onSubmit={e => {
@@ -235,20 +290,29 @@ function Chatbot({ user }) {
               envoyer(saisie);
             }}
           >
+
             <input
+              type="text"
               value={saisie}
               onChange={e => setSaisie(e.target.value)}
               placeholder="Posez votre question..."
               maxLength={300}
+              disabled={chargement}
             />
 
-            <button type="submit" disabled={chargement}>
+            <button
+              type="submit"
+              disabled={chargement || !saisie.trim()}
+              aria-label="Envoyer le message"
+            >
               ➤
             </button>
+
           </form>
 
         </div>
       )}
+
     </div>
   );
 }
